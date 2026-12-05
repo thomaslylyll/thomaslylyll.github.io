@@ -294,7 +294,7 @@ L(P, f) &amp;= \sum_{i=0}^{M-1} \Big(\inf_{[x_{n_i}, x_{n_{i+1}}]} f\Big) \sum_{
 L(P, f) \leq L(R, f) \leq U(R, f) \leq U(Q, f).
 \]</span> Taking the sup over <span class="math inline">\(P\)</span> and the inf over <span class="math inline">\(Q\)</span>, <span class="math inline">\(\sup_P L(P, f) \leq \inf_Q U(Q, f)\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
 </div>
-<p>Hence being Riemann integrable means that the lower integral is not strictly smaller than the upper integral. The following criterion makes this easier to check.</p>
+<p>So the lower integral is always less than or equal to the upper integral, and <span class="math inline">\(f\)</span> is Riemann integrable exactly when the two are equal. The following criterion makes this easier to check.</p>
 <div id="prp-darboux-criterion" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 6.6 (Darboux criterion)</strong></span> A bounded <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> is Riemann integrable if and only if <span class="math inline">\(\forall \varepsilon &gt; 0\)</span>, <span class="math inline">\(\exists\)</span> a partition <span class="math inline">\(P\)</span> s.t. <span class="math display">\[
 U(P, f) - L(P, f) &lt; \varepsilon.

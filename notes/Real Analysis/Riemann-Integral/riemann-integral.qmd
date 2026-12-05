@@ -105,7 +105,7 @@ $$
 Taking the sup over $P$ and the inf over $Q$, $\sup_P L(P, f) \leq \inf_Q U(Q, f)$. [$\square$]{style="float: right;"}
 :::
 
-Hence being Riemann integrable means that the lower integral is not strictly smaller than the upper integral. The following criterion makes this easier to check.
+So the lower integral is always less than or equal to the upper integral, and $f$ is Riemann integrable exactly when the two are equal. The following criterion makes this easier to check.
 
 ::: {#prp-darboux-criterion name="Darboux criterion"}
 A bounded $f : [a,b] \to \mathbb{R}$ is Riemann integrable if and only if $\forall \varepsilon > 0$, $\exists$ a partition $P$ s.t.
