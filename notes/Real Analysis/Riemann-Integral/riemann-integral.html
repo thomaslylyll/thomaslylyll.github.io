@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Riemann Integral – Real Analysis</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../Derivative/derivative.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-4e53ae900c1b057c5051123e6d4b2ab7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Riemann-Integral/riemann-integral.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Riemann Integral</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Real Analysis</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Contents</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Sets/sets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Sets</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Real-Numbers/real-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Real Numbers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Sequences-Series/sequences-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sequences and Series</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Continuous-Functions/continuous-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Continuous Functions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Derivative/derivative.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Derivative</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Riemann-Integral/riemann-integral.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Riemann Integral</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#integration" id="toc-integration" class="nav-link active" data-scroll-target="#integration"><span class="header-section-number">6.1</span> Integration</a></li>
+  <li><a href="#riemann-integrable-functions" id="toc-riemann-integrable-functions" class="nav-link" data-scroll-target="#riemann-integrable-functions"><span class="header-section-number">6.2</span> Riemann integrable functions</a></li>
+  <li><a href="#continuous-functions-are-riemann-integrable" id="toc-continuous-functions-are-riemann-integrable" class="nav-link" data-scroll-target="#continuous-functions-are-riemann-integrable"><span class="header-section-number">6.3</span> Continuous functions are Riemann integrable</a></li>
+  <li><a href="#properties-of-the-integral" id="toc-properties-of-the-integral" class="nav-link" data-scroll-target="#properties-of-the-integral"><span class="header-section-number">6.4</span> Properties of the integral</a></li>
+  <li><a href="#the-fundamental-theorem-of-calculus" id="toc-the-fundamental-theorem-of-calculus" class="nav-link" data-scroll-target="#the-fundamental-theorem-of-calculus"><span class="header-section-number">6.5</span> The Fundamental Theorem of Calculus</a></li>
+  <li><a href="#change-of-variables" id="toc-change-of-variables" class="nav-link" data-scroll-target="#change-of-variables"><span class="header-section-number">6.6</span> Change of variables</a></li>
+  <li><a href="#riemann-sums" id="toc-riemann-sums" class="nav-link" data-scroll-target="#riemann-sums"><span class="header-section-number">6.7</span> Riemann sums</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Riemann Integral</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="integration" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="integration"><span class="header-section-number">6.1</span> Integration</h2>
+<p>Motivation: riding in a car from <span class="math inline">\(t = 0\)</span> to <span class="math inline">\(t = T\)</span>, we record the velocity <span class="math inline">\(v(t)\)</span> at several closely spaced times <span class="math inline">\(t_0, t_1, \dots\)</span>. We want to find the total displacement <span class="math inline">\(x(T) - x(0)\)</span> of the trip.</p>
+<p>Between two recordings, <span class="math inline">\(x(t_{i+1}) - x(t_i) \approx v(t_i)\,(t_{i+1} - t_i)\)</span>, so <span class="math display">\[
+x(T) - x(0) \approx \sum_{i=0}^{N-1} v(t_i)\,(t_{i+1} - t_i).
+\]</span></p>
+<p>To make this precise, suppose <span class="math inline">\(x' = v\)</span> with <span class="math inline">\(v\)</span> continuous. By the <a href="../Derivative/derivative.html#thm-mvt" class="quarto-xref">MVT</a>, <span class="math inline">\(x(t_{i+1}) - x(t_i) = v(\xi_i)\,(t_{i+1} - t_i)\)</span> for some <span class="math inline">\(\xi_i \in (t_i, t_{i+1})\)</span>, so <span class="math display">\[
+(t_{i+1} - t_i)\Big(\min_{[t_i, t_{i+1}]} v\Big) \leq x(t_{i+1}) - x(t_i) \leq (t_{i+1} - t_i)\Big(\max_{[t_i, t_{i+1}]} v\Big).
+\]</span></p>
+<p>Let <span class="math inline">\(0 = t_0 &lt; t_1 &lt; \dots &lt; t_N = T\)</span> be a partition of <span class="math inline">\([0, T]\)</span>, <span class="math inline">\(P = \{t_0, t_1, \dots, t_N\}\)</span>. Define the upper sum and the lower sum <span class="math display">\[
+U(P, v) = \sum_{i=0}^{N-1} (t_{i+1} - t_i)\Big(\max_{[t_i, t_{i+1}]} v\Big), \qquad L(P, v) = \sum_{i=0}^{N-1} (t_{i+1} - t_i)\Big(\min_{[t_i, t_{i+1}]} v\Big).
+\]</span> Summing the inequalities above, the left and right terms telescope to give <span class="math display">\[
+L(P, v) \leq x(T) - x(0) \leq U(P, v).
+\]</span></p>
+<p>Another interpretation: the sums approximate the area under a curve, <span class="math display">\[
+L(P, f) \leq \text{Area} \leq U(P, f).
+\]</span> If <span class="math inline">\(f\)</span> takes negative values, we count the area below the <span class="math inline">\(x\)</span>-axis as negative (signed area, e.g.&nbsp;<span class="math inline">\(A - B + C\)</span>). The estimate is still true.</p>
+<p>We now do this for any bounded function. Since a bounded function need not attain a maximum or a minimum, we use <span class="math inline">\(\sup\)</span> and <span class="math inline">\(\inf\)</span>.</p>
+<div id="def-upper-lower-sums" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.1 (Upper and lower sums)</strong></span> A partition of <span class="math inline">\([a,b]\)</span> is a finite set <span class="math inline">\(P = \{x_0, x_1, \dots, x_N\}\)</span> with <span class="math inline">\(a = x_0 &lt; x_1 &lt; \dots &lt; x_N = b\)</span>.</p>
+<p>Let <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> be bounded. The upper sum and the lower sum of <span class="math inline">\(f\)</span> with respect to <span class="math inline">\(P\)</span> are <span class="math display">\[
+U(P, f) := \sum_{i=0}^{N-1} (x_{i+1} - x_i) \sup_{[x_i, x_{i+1}]} f, \qquad L(P, f) := \sum_{i=0}^{N-1} (x_{i+1} - x_i) \inf_{[x_i, x_{i+1}]} f.
+\]</span></p>
+</div>
+<p>Since <span class="math inline">\(\inf \leq \sup\)</span> on every subinterval, <span class="math inline">\(L(P, f) \leq U(P, f)\)</span>.</p>
+</section>
+<section id="riemann-integrable-functions" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="riemann-integrable-functions"><span class="header-section-number">6.2</span> Riemann integrable functions</h2>
+<div id="def-riemann-integrable" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.2 (Riemann integral)</strong></span> Given <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> bounded, we say <span class="math inline">\(f\)</span> is Riemann integrable if <span class="math display">\[
+\sup_P L(P, f) = \inf_P U(P, f),
+\]</span> where <span class="math inline">\(P\)</span> ranges over all partitions of <span class="math inline">\([a,b]\)</span>.</p>
+</div>
+<p>Notation:</p>
+<ul>
+<li><span class="math inline">\(\underline{\displaystyle\int}_a^b f := \sup_P L(P, f)\)</span> is the lower integral, and <span class="math inline">\(\overline{\displaystyle\int}_a^b f := \inf_P U(P, f)\)</span> is the upper integral.</li>
+<li>When <span class="math inline">\(\underline{\displaystyle\int}_a^b f = \overline{\displaystyle\int}_a^b f\)</span>, we write <span class="math inline">\(\displaystyle\int_a^b f\)</span> for the common value.</li>
+<li><span class="math inline">\(R([a,b])\)</span> is the set of all Riemann integrable functions on <span class="math inline">\([a,b]\)</span>.</li>
+</ul>
+<p>To compare different partitions, we use refinements.</p>
+<div id="def-refinement" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.3 (Refinement)</strong></span> Given partitions <span class="math inline">\(P, \tilde P\)</span> of <span class="math inline">\([a,b]\)</span>, we say <span class="math inline">\(\tilde P\)</span> is a refinement of <span class="math inline">\(P\)</span> if <span class="math inline">\(P \subseteq \tilde P\)</span>.</p>
+</div>
+<div id="lem-refinement" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 6.4</strong></span> If <span class="math inline">\(\tilde P\)</span> is a refinement of <span class="math inline">\(P\)</span>, then <span class="math display">\[
+L(P, f) \leq L(\tilde P, f) \quad \text{and} \quad U(P, f) \geq U(\tilde P, f).
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Say <span class="math inline">\(\tilde P = \{x_0, x_1, \dots, x_N\}\)</span> is increasing, and <span class="math inline">\(P = \{x_{n_0}, x_{n_1}, \dots, x_{n_M}\}\)</span> is a subsequence of <span class="math inline">\(\tilde P\)</span>, with <span class="math inline">\(n_0 = 0\)</span> and <span class="math inline">\(n_M = N\)</span>.</p>
+<p>Each interval of <span class="math inline">\(P\)</span> is cut by the points of <span class="math inline">\(\tilde P\)</span> not in <span class="math inline">\(P\)</span>: <span class="math display">\[
+x_{n_{i+1}} - x_{n_i} = \sum_{k = n_i}^{n_{i+1} - 1} (x_{k+1} - x_k).
+\]</span> Then, <span class="math display">\[
+\begin{aligned}
+L(P, f) &amp;= \sum_{i=0}^{M-1} \Big(\inf_{[x_{n_i}, x_{n_{i+1}}]} f\Big) \sum_{k = n_i}^{n_{i+1} - 1} (x_{k+1} - x_k) \\
+&amp;= \sum_{i=0}^{M-1} \sum_{k = n_i}^{n_{i+1} - 1} (x_{k+1} - x_k) \Big(\inf_{[x_{n_i}, x_{n_{i+1}}]} f\Big) \\
+&amp;\leq \sum_{i=0}^{M-1} \sum_{k = n_i}^{n_{i+1} - 1} (x_{k+1} - x_k) \Big(\inf_{[x_k, x_{k+1}]} f\Big) = L(\tilde P, f)
+\end{aligned}
+\]</span> since <span class="math inline">\([x_k, x_{k+1}] \subseteq [x_{n_i}, x_{n_{i+1}}]\)</span>, so the infimum over the smaller interval is larger. The double sum runs over every <span class="math inline">\(k = 0, \dots, N-1\)</span> exactly once.</p>
+<p>The statement for <span class="math inline">\(U\)</span> is similar, with the inequalities reversed. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div id="lem-lower-upper" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 6.5</strong></span> For any partitions <span class="math inline">\(P, Q\)</span> of <span class="math inline">\([a,b]\)</span>, <span class="math inline">\(L(P, f) \leq U(Q, f)\)</span>. In particular, <span class="math inline">\(\underline{\displaystyle\int}_a^b f \leq \overline{\displaystyle\int}_a^b f\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(R = P \cup Q\)</span>, a refinement of both <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>. By the <a href="#lem-refinement" class="quarto-xref">lemma</a>, <span class="math display">\[
+L(P, f) \leq L(R, f) \leq U(R, f) \leq U(Q, f).
+\]</span> Taking the sup over <span class="math inline">\(P\)</span> and the inf over <span class="math inline">\(Q\)</span>, <span class="math inline">\(\sup_P L(P, f) \leq \inf_Q U(Q, f)\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<p>Hence being Riemann integrable means that the lower integral is not strictly smaller than the upper integral. The following criterion makes this easier to check.</p>
+<div id="prp-darboux-criterion" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.6 (Darboux criterion)</strong></span> A bounded <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> is Riemann integrable if and only if <span class="math inline">\(\forall \varepsilon &gt; 0\)</span>, <span class="math inline">\(\exists\)</span> a partition <span class="math inline">\(P\)</span> s.t. <span class="math display">\[
+U(P, f) - L(P, f) &lt; \varepsilon.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>(<span class="math inline">\(\Rightarrow\)</span>) Let <span class="math inline">\(I := \int_a^b f\)</span> and <span class="math inline">\(\varepsilon &gt; 0\)</span>. By the definition of sup and inf, there are partitions <span class="math inline">\(P_1, P_2\)</span> s.t. <span class="math display">\[
+L(P_1, f) &gt; I - \tfrac{\varepsilon}{2}, \qquad U(P_2, f) &lt; I + \tfrac{\varepsilon}{2}.
+\]</span> Let <span class="math inline">\(P = P_1 \cup P_2\)</span>. By the <a href="#lem-refinement" class="quarto-xref">lemma</a>, <span class="math inline">\(L(P, f) \geq L(P_1, f)\)</span> and <span class="math inline">\(U(P, f) \leq U(P_2, f)\)</span>, so <span class="math inline">\(U(P, f) - L(P, f) &lt; \varepsilon\)</span>.</p>
+<p>(<span class="math inline">\(\Leftarrow\)</span>) Let <span class="math inline">\(A = \{L(P, f) : P \text{ a partition}\}\)</span> and <span class="math inline">\(B = \{U(P, f) : P \text{ a partition}\}\)</span>. We know:</p>
+<ol type="1">
+<li><span class="math inline">\(\forall a \in A\)</span>, <span class="math inline">\(b \in B\)</span>, <span class="math inline">\(a \leq b\)</span> by the <a href="#lem-lower-upper" class="quarto-xref">lemma above</a>, so <span class="math inline">\(\sup A \leq \inf B\)</span>.</li>
+<li><span class="math inline">\(\forall \varepsilon &gt; 0\)</span>, <span class="math inline">\(\exists\, a \in A\)</span>, <span class="math inline">\(b \in B\)</span> s.t. <span class="math inline">\(a + \varepsilon &gt; b\)</span>.</li>
+</ol>
+<p>By 2, <span class="math inline">\(\inf B \leq b &lt; a + \varepsilon \leq \sup A + \varepsilon\)</span>. Since this holds <span class="math inline">\(\forall \varepsilon &gt; 0\)</span>, <span class="math inline">\(\inf B \leq \sup A\)</span>. Together with 1, <span class="math inline">\(\sup A = \inf B\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div id="exm-dirichlet-integral" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6.7 (Dirichlet function)</strong></span> Let <span class="math inline">\(f(x) = \begin{cases} 1, &amp; x \in \mathbb{Q} \\ 0, &amp; \text{otherwise} \end{cases}\)</span> on <span class="math inline">\([0, 1]\)</span>. We compute the lower and upper integrals. For any partition <span class="math inline">\(P\)</span> of <span class="math inline">\([0,1]\)</span>:</p>
+<ul>
+<li><span class="math inline">\(L(P, f) = 0\)</span>, since <span class="math inline">\(\mathbb{R} \setminus \mathbb{Q}\)</span> is dense, so every interval contains a point where <span class="math inline">\(f = 0\)</span>.</li>
+<li><span class="math inline">\(U(P, f) = 1\)</span>, since <span class="math inline">\(\mathbb{Q}\)</span> is <a href="../Real-Numbers/real-numbers.html#thm-density-of-q" class="quarto-xref">dense</a>, so <span class="math display">\[
+U(P, f) = \sum_{i=1}^{N} (x_i - x_{i-1}) \cdot 1 = x_N - x_0 = 1 - 0 = 1.
+\]</span></li>
+</ul>
+<p>Thus <span class="math inline">\(\underline{\displaystyle\int}_0^1 f = 0\)</span> and <span class="math inline">\(\overline{\displaystyle\int}_0^1 f = 1\)</span>, so <span class="math inline">\(f\)</span> is not Riemann integrable. (Recall the <a href="../Continuous-Functions/continuous-functions.html#dirichlet-function">Dirichlet function</a> is discontinuous everywhere.)</p>
+</div>
+</section>
+<section id="continuous-functions-are-riemann-integrable" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="continuous-functions-are-riemann-integrable"><span class="header-section-number">6.3</span> Continuous functions are Riemann integrable</h2>
+<div id="prp-continuous-integrable" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.8</strong></span> Continuous functions are Riemann integrable. i.e.&nbsp;<span class="math inline">\(C([a,b]) \subseteq R([a,b])\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> be continuous. Then <span class="math inline">\(f\)</span> is <a href="../Continuous-Functions/continuous-functions.html#thm-bounded-on-interval" class="quarto-xref">bounded</a>, so <span class="math inline">\(U\)</span> and <span class="math inline">\(L\)</span> are defined. By the <a href="#prp-darboux-criterion" class="quarto-xref">Darboux criterion</a>, we want to find, for any <span class="math inline">\(\varepsilon &gt; 0\)</span>, a partition <span class="math inline">\(P\)</span> s.t. <span class="math inline">\(U(P, f) - L(P, f) &lt; \varepsilon\)</span>.</p>
+<p>Take the evenly spaced partition <span class="math inline">\(P_N\)</span> with <span class="math inline">\(x_i = a + \dfrac{i(b-a)}{N}\)</span>, <span class="math inline">\(i = 0, \dots, N\)</span>. <span class="math display">\[
+U(P_N, f) - L(P_N, f) = \sum_{i=0}^{N-1} \frac{b-a}{N} \Big(\sup_{[x_i, x_{i+1}]} f - \inf_{[x_i, x_{i+1}]} f\Big).
+\]</span> We want each term in the bracket to be at most <span class="math inline">\(\eta := \dfrac{\varepsilon}{2(b-a)}\)</span>.</p>
+<p><span class="math inline">\(f\)</span> is <a href="../Continuous-Functions/continuous-functions.html#thm-uniform-continuity-interval" class="quarto-xref">uniformly continuous</a> on <span class="math inline">\([a,b]\)</span>. Let <span class="math inline">\(\delta_\eta &gt; 0\)</span> be s.t. <span class="math inline">\(\forall x, y \in [a,b]\)</span>, <span class="math inline">\(|x - y| &lt; \delta_\eta \Rightarrow |f(x) - f(y)| &lt; \eta\)</span>. Choose <span class="math inline">\(N\)</span> s.t. <span class="math inline">\(\dfrac{b-a}{N} &lt; \delta_\eta\)</span>, i.e.&nbsp;<span class="math inline">\(N &gt; \dfrac{b-a}{\delta_\eta}\)</span>. Then any two points <span class="math inline">\(x, y \in [x_i, x_{i+1}]\)</span> have <span class="math inline">\(|f(x) - f(y)| &lt; \eta\)</span>, so <span class="math display">\[
+\sup_{[x_i, x_{i+1}]} f - \inf_{[x_i, x_{i+1}]} f = \sup_{x, y \in [x_i, x_{i+1}]} \big(f(x) - f(y)\big) \leq \eta.
+\]</span> Thus <span class="math display">\[
+U(P_N, f) - L(P_N, f) \leq \sum_{i=0}^{N-1} \frac{b-a}{N}\, \eta = (b-a)\, \eta = \frac{\varepsilon}{2} &lt; \varepsilon.
+\]</span> <span style="display: block; text-align: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>In fact, a bounded function with finitely many discontinuities is also Riemann integrable. We will not need this.</p>
+</div>
+</section>
+<section id="properties-of-the-integral" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="properties-of-the-integral"><span class="header-section-number">6.4</span> Properties of the integral</h2>
+<div id="prp-monotonicity-integral" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.9 (Monotonicity)</strong></span> Let <span class="math inline">\(f, g : [a,b] \to \mathbb{R}\)</span> be bounded. If <span class="math inline">\(f(x) \leq g(x)\)</span> for all <span class="math inline">\(x \in [a,b]\)</span>, then <span class="math display">\[
+\underline{\int}_a^b f \leq \underline{\int}_a^b g \quad \text{and} \quad \overline{\int}_a^b f \leq \overline{\int}_a^b g.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For every partition <span class="math inline">\(P\)</span> and every subinterval, <span class="math inline">\(\inf f \leq \inf g\)</span> and <span class="math inline">\(\sup f \leq \sup g\)</span>, so <span class="math inline">\(L(P, f) \leq L(P, g)\)</span> and <span class="math inline">\(U(P, f) \leq U(P, g)\)</span>. Take the sup over <span class="math inline">\(P\)</span> on the lower sums, and the inf over <span class="math inline">\(P\)</span> on the upper sums. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div id="cor-bound-integral" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 6.10</strong></span> If <span class="math inline">\(f \in R([a,b])\)</span> and <span class="math inline">\(m \leq f(x) \leq M\)</span> for all <span class="math inline">\(x \in [a,b]\)</span>, then <span class="math display">\[
+m(b - a) \leq \int_a^b f \leq M(b-a).
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For a constant function <span class="math inline">\(c\)</span>, <span class="math inline">\(L(P, c) = U(P, c) = c \sum (x_{i+1} - x_i) = c(b-a)\)</span> for every <span class="math inline">\(P\)</span>, so <span class="math inline">\(\int_a^b c = c(b-a)\)</span>. Apply <a href="#prp-monotonicity-integral" class="quarto-xref">monotonicity</a> with the constants <span class="math inline">\(m\)</span> and <span class="math inline">\(M\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<p>Next we show that the integral is linear. We need a way to turn upper integrals into lower integrals.</p>
+<div id="lem-negation" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 6.11</strong></span> Let <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> be bounded. Then <span class="math display">\[
+\underline{\int}_a^b (-f) = -\overline{\int}_a^b f \quad \text{and} \quad \overline{\int}_a^b (-f) = -\underline{\int}_a^b f.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><span class="math inline">\(\sup(-f) = -\inf f\)</span> on every subinterval, so <span class="math inline">\(U(P, -f) = -L(P, f)\)</span>. Then <span class="math display">\[
+\overline{\int}_a^b (-f) = \inf_P U(P, -f) = \inf_P \big(-L(P, f)\big) = -\sup_P L(P, f) = -\underline{\int}_a^b f.
+\]</span> The other equality follows by applying this to <span class="math inline">\(-f\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div id="prp-linearity-integral" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.12 (Linearity)</strong></span> Let <span class="math inline">\(f, g : [a,b] \to \mathbb{R}\)</span> be bounded. Then for any <span class="math inline">\(\alpha \geq 0\)</span>,</p>
+<ol type="1">
+<li><span class="math inline">\(\underline{\displaystyle\int}_a^b (\alpha f) = \alpha \underline{\displaystyle\int}_a^b f\)</span> and <span class="math inline">\(\overline{\displaystyle\int}_a^b (\alpha f) = \alpha \overline{\displaystyle\int}_a^b f\)</span>.</li>
+<li><span class="math inline">\(\underline{\displaystyle\int}_a^b (f+g) \geq \underline{\displaystyle\int}_a^b f + \underline{\displaystyle\int}_a^b g\)</span>, and <span class="math inline">\(\overline{\displaystyle\int}_a^b (f+g) \leq \overline{\displaystyle\int}_a^b f + \overline{\displaystyle\int}_a^b g\)</span>.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span></p>
+<ol type="1">
+<li><p>For <span class="math inline">\(\alpha \geq 0\)</span>, <span class="math inline">\(\inf(\alpha f) = \alpha \inf f\)</span> and <span class="math inline">\(\sup(\alpha f) = \alpha \sup f\)</span>, so <span class="math inline">\(L(P, \alpha f) = \alpha L(P, f)\)</span> and <span class="math inline">\(U(P, \alpha f) = \alpha U(P, f)\)</span>. Take the sup and the inf over <span class="math inline">\(P\)</span>.</p></li>
+<li><p>We first do the lower integral. WTS <span class="math display">\[
+\sup_P L(P, f+g) \geq \sup_P L(P, f) + \sup_P L(P, g).
+\]</span></p>
+<p>To show <span class="math inline">\(\sup A \geq \sup B + \sup C\)</span>, it is enough to show: <span class="math inline">\(\forall b \in B\)</span>, <span class="math inline">\(c \in C\)</span>, <span class="math inline">\(\exists\, a \in A\)</span> s.t. <span class="math inline">\(a \geq b + c\)</span>. Then <span class="math inline">\(\sup A \geq a \geq b + c\)</span>, and taking the sup over <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span> gives the claim.</p>
+<p>So given partitions <span class="math inline">\(P_f\)</span> and <span class="math inline">\(P_g\)</span>, we need another partition <span class="math inline">\(P_{f+g}\)</span> s.t. <span class="math inline">\(L(P_{f+g}, f+g) \geq L(P_f, f) + L(P_g, g)\)</span>. (The partitions <span class="math inline">\(P_f\)</span> and <span class="math inline">\(P_g\)</span> may be different, so we pass to a common one.)</p>
+<p>Let <span class="math inline">\(P_{f+g} := P_f \cup P_g\)</span>. Since it is a <a href="#lem-refinement" class="quarto-xref">refinement</a> of both, <span class="math inline">\(L(P_f, f) \leq L(P_{f+g}, f)\)</span> and <span class="math inline">\(L(P_g, g) \leq L(P_{f+g}, g)\)</span>. On each subinterval, <span class="math inline">\(\inf (f+g) \geq \inf f + \inf g\)</span> (the right-hand side has one more degree of freedom to choose the point), so <span class="math inline">\(L(P, f+g) \geq L(P, f) + L(P, g)\)</span> for every <span class="math inline">\(P\)</span>. Then <span class="math display">\[
+L(P_f, f) + L(P_g, g) \leq L(P_{f+g}, f) + L(P_{f+g}, g) \leq L(P_{f+g}, f+g).
+\]</span></p>
+<p>For the upper integral, use the <a href="#lem-negation" class="quarto-xref">lemma</a> and the lower integral inequality applied to <span class="math inline">\(-f\)</span> and <span class="math inline">\(-g\)</span>: <span class="math display">\[
+\begin{aligned}
+\overline{\int}_a^b (f+g) &amp;= -\underline{\int}_a^b \big(-(f+g)\big) = -\underline{\int}_a^b \big((-f) + (-g)\big) \\
+&amp;\leq -\left(\underline{\int}_a^b (-f) + \underline{\int}_a^b (-g)\right) = \overline{\int}_a^b f + \overline{\int}_a^b g.
+\end{aligned}
+\]</span> Hence the upper integral is subadditive. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p></li>
+</ol>
+</div>
+<div id="cor-integral-linear" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 6.13</strong></span> If <span class="math inline">\(f, g\)</span> are Riemann integrable, then so is <span class="math inline">\(f + g\)</span>, and <span class="math display">\[
+\int_a^b (f+g) = \int_a^b f + \int_a^b g.
+\]</span> Moreover, <span class="math inline">\(\int_a^b (\alpha f) = \alpha \int_a^b f\)</span> for all <span class="math inline">\(\alpha \in \mathbb{R}\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By the <a href="#prp-linearity-integral" class="quarto-xref">linearity</a> and the <a href="#lem-lower-upper" class="quarto-xref">lemma</a>, <span class="math display">\[
+\underline{\int}_a^b (f+g) \geq \int_a^b f + \int_a^b g \geq \overline{\int}_a^b (f+g) \geq \underline{\int}_a^b (f+g),
+\]</span> so all of these are equal. For <span class="math inline">\(\alpha &lt; 0\)</span>, the <a href="#lem-negation" class="quarto-xref">negation lemma</a> gives that <span class="math inline">\(-f\)</span> is Riemann integrable with <span class="math inline">\(\int (-f) = -\int f\)</span>, and we combine with the case <span class="math inline">\(\alpha \geq 0\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div id="exm-linearity-strict" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6.14 (Sanity check)</strong></span> The inequalities in the <a href="#prp-linearity-integral" class="quarto-xref">linearity</a> can be strict. Let <span class="math inline">\(f\)</span> be the <a href="#exm-dirichlet-integral" class="quarto-xref">Dirichlet function</a> on <span class="math inline">\([0,1]\)</span>, so <span class="math inline">\(\underline{\int}_0^1 f = 0\)</span> and <span class="math inline">\(\overline{\int}_0^1 f = 1\)</span>. By the <a href="#lem-negation" class="quarto-xref">negation lemma</a>, <span class="math inline">\(\underline{\int}_0^1 (-f) = -1\)</span> and <span class="math inline">\(\overline{\int}_0^1 (-f) = 0\)</span>. But <span class="math inline">\(f + (-f) = 0\)</span>, so <span class="math display">\[
+0 = \underline{\int}_0^1 (f - f) \geq \underline{\int}_0^1 f + \underline{\int}_0^1 (-f) = 0 + (-1) = -1,
+\]</span> <span class="math display">\[
+0 = \overline{\int}_0^1 (f - f) \leq \overline{\int}_0^1 f + \overline{\int}_0^1 (-f) = 1 + 0 = 1.
+\]</span></p>
+</div>
+<div id="prp-additivity" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.15 (Additivity)</strong></span> Let <span class="math inline">\(f : [a,c] \to \mathbb{R}\)</span> be bounded and <span class="math inline">\(a &lt; b &lt; c\)</span>. Then <span class="math display">\[
+\underline{\int}_a^b f + \underline{\int}_b^c f = \underline{\int}_a^c f, \quad \text{and} \quad \overline{\int}_a^b f + \overline{\int}_b^c f = \overline{\int}_a^c f.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>We do the lower integral.</p>
+<p>(<span class="math inline">\(\leq\)</span>) Given partitions <span class="math inline">\(P_1\)</span> of <span class="math inline">\([a,b]\)</span> and <span class="math inline">\(P_2\)</span> of <span class="math inline">\([b,c]\)</span>, <span class="math inline">\(P_3 = P_1 \cup P_2\)</span> is a partition of <span class="math inline">\([a,c]\)</span> containing <span class="math inline">\(b\)</span>, and <span class="math inline">\(L(P_3, f) = L(P_1, f) + L(P_2, f)\)</span>. So <span class="math inline">\(L(P_1, f) + L(P_2, f) \leq \underline{\int}_a^c f\)</span>. Take the sup over <span class="math inline">\(P_1\)</span> and <span class="math inline">\(P_2\)</span>.</p>
+<p>(<span class="math inline">\(\geq\)</span>) Given a partition <span class="math inline">\(P\)</span> of <span class="math inline">\([a,c]\)</span>, it may not contain <span class="math inline">\(b\)</span>, but adding a point only makes <span class="math inline">\(L\)</span> larger. Let <span class="math inline">\(\tilde P = P \cup \{b\}\)</span>. Then <span class="math inline">\(\tilde P\)</span> splits into partitions <span class="math inline">\(\tilde P_1\)</span> of <span class="math inline">\([a,b]\)</span> and <span class="math inline">\(\tilde P_2\)</span> of <span class="math inline">\([b,c]\)</span>, and <span class="math display">\[
+L(P, f) \leq L(\tilde P, f) = L(\tilde P_1, f) + L(\tilde P_2, f) \leq \underline{\int}_a^b f + \underline{\int}_b^c f.
+\]</span> Take the sup over <span class="math inline">\(P\)</span>.</p>
+<p>The upper integral is similar. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div id="cor-additivity-integral" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 6.16</strong></span> Let <span class="math inline">\(f : [a,c] \to \mathbb{R}\)</span> be bounded and <span class="math inline">\(a &lt; b &lt; c\)</span>. Then <span class="math inline">\(f\)</span> is Riemann integrable on <span class="math inline">\([a,c]\)</span> if and only if it is Riemann integrable on <span class="math inline">\([a,b]\)</span> and on <span class="math inline">\([b,c]\)</span>, and in that case <span class="math display">\[
+\int_a^c f = \int_a^b f + \int_b^c f.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(\underline{I}_{[\cdot]}\)</span> and <span class="math inline">\(\overline{I}_{[\cdot]}\)</span> for the lower and upper integrals over an interval. By <a href="#prp-additivity" class="quarto-xref">additivity</a>, <span class="math display">\[
+\underline{I}_{[a,c]} = \underline{I}_{[a,b]} + \underline{I}_{[b,c]} \leq \overline{I}_{[a,b]} + \overline{I}_{[b,c]} = \overline{I}_{[a,c]}
+\]</span> by the <a href="#lem-lower-upper" class="quarto-xref">lemma</a> on each piece. If <span class="math inline">\(f\)</span> is integrable on <span class="math inline">\([a,c]\)</span>, then the two ends are equal, so both inequalities <span class="math inline">\(\underline{I}_{[a,b]} \leq \overline{I}_{[a,b]}\)</span> and <span class="math inline">\(\underline{I}_{[b,c]} \leq \overline{I}_{[b,c]}\)</span> are equalities. Conversely, if both pieces are integrable, then the two ends are equal. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<p>Convention: <span class="math inline">\(\displaystyle\int_a^a f := 0\)</span>, and for <span class="math inline">\(a &lt; b\)</span>, <span class="math inline">\(\displaystyle\int_b^a f := -\int_a^b f\)</span>. With this convention, <span class="math inline">\(\int_a^c f = \int_a^b f + \int_b^c f\)</span> holds for <span class="math inline">\(a, b, c\)</span> in any order.</p>
+</section>
+<section id="the-fundamental-theorem-of-calculus" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="the-fundamental-theorem-of-calculus"><span class="header-section-number">6.5</span> The Fundamental Theorem of Calculus</h2>
+<p>There are two ways to combine differentiation and integration. “Differentiate, then integrate”:</p>
+<div id="thm-ftc1" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6.17 (Fundamental Theorem of Calculus, I)</strong></span> Let <span class="math inline">\(F : [a,b] \to \mathbb{R}\)</span> be continuous, and differentiable on <span class="math inline">\((a,b)\)</span>. Let <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> be Riemann integrable with <span class="math inline">\(F'(x) = f(x)\)</span> for all <span class="math inline">\(x \in (a,b)\)</span>. Then <span class="math display">\[
+F(b) - F(a) = \int_a^b f.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Take any partition <span class="math inline">\(a = x_0 &lt; \dots &lt; x_N = b\)</span>. Then <span class="math display">\[
+F(b) - F(a) = \sum_{i=0}^{N-1} \big[F(x_{i+1}) - F(x_i)\big].
+\]</span> By the <a href="../Derivative/derivative.html#thm-mvt" class="quarto-xref">MVT</a> on each <span class="math inline">\([x_i, x_{i+1}]\)</span>, there is a <span class="math inline">\(y_i \in (x_i, x_{i+1})\)</span> s.t. <span class="math display">\[
+\frac{F(x_{i+1}) - F(x_i)}{x_{i+1} - x_i} = F'(y_i) = f(y_i),
+\]</span> so <span class="math inline">\(F(b) - F(a) = \sum_{i=0}^{N-1} (x_{i+1} - x_i)\, f(y_i)\)</span>. Since <span class="math inline">\(f(y_i)\)</span> is between <span class="math inline">\(\inf_{[x_i, x_{i+1}]} f\)</span> and <span class="math inline">\(\sup_{[x_i, x_{i+1}]} f\)</span>, <span class="math display">\[
+L(P, f) \leq F(b) - F(a) \leq U(P, f).
+\]</span> Take the sup over <span class="math inline">\(P\)</span> on the left and the inf over <span class="math inline">\(P\)</span> on the right: <span class="math display">\[
+\underline{\int}_a^b f \leq F(b) - F(a) \leq \overline{\int}_a^b f.
+\]</span> Since <span class="math inline">\(f\)</span> is Riemann integrable, <span class="math inline">\(F(b) - F(a) = \displaystyle\int_a^b f\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<p>“Integrate, then differentiate”:</p>
+<div id="thm-ftc2" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6.18 (Fundamental Theorem of Calculus, II)</strong></span> Let <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> be Riemann integrable. Define <span class="math inline">\(F(x) := \displaystyle\int_a^x f(t)\, dt\)</span>. Then</p>
+<ol type="1">
+<li><span class="math inline">\(F\)</span> is continuous.</li>
+<li>If <span class="math inline">\(f\)</span> is continuous at <span class="math inline">\(x \in (a,b)\)</span>, then <span class="math inline">\(F\)</span> is differentiable at <span class="math inline">\(x\)</span> with <span class="math inline">\(F'(x) = f(x)\)</span>.</li>
+</ol>
+</div>
+<p>(By <a href="#cor-additivity-integral" class="quarto-xref">additivity</a>, <span class="math inline">\(f\)</span> is Riemann integrable on <span class="math inline">\([a,x]\)</span> for every <span class="math inline">\(x\)</span>, so <span class="math inline">\(F\)</span> is defined.)</p>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span></p>
+<ol type="1">
+<li><p>Let <span class="math inline">\(x, y \in [a,b]\)</span> with <span class="math inline">\(y \leq x\)</span>. By additivity, <span class="math display">\[
+F(x) - F(y) = \int_a^x f - \int_a^y f = \int_y^x f.
+\]</span> Let <span class="math inline">\(M := \sup_{[a,b]} |f|\)</span>, which is finite since <span class="math inline">\(f\)</span> is bounded. Since <span class="math inline">\(-M \leq f \leq M\)</span>, the <a href="#cor-bound-integral" class="quarto-xref">bound</a> gives <span class="math inline">\(-M(x-y) \leq F(x) - F(y) \leq M(x-y)\)</span>, i.e. <span class="math display">\[
+|F(x) - F(y)| \leq M\,|x - y|.
+\]</span> Given <span class="math inline">\(\varepsilon &gt; 0\)</span>, let <span class="math inline">\(\delta = \dfrac{\varepsilon}{M+1}\)</span>. Then <span class="math inline">\(|x - y| &lt; \delta \Rightarrow |F(x) - F(y)| &lt; \varepsilon\)</span>. So <span class="math inline">\(F\)</span> is (uniformly) continuous.</p></li>
+<li><p>Let <span class="math inline">\(f\)</span> be continuous at <span class="math inline">\(x \in (a,b)\)</span>, and <span class="math inline">\(\varepsilon &gt; 0\)</span>. There is a <span class="math inline">\(\delta &gt; 0\)</span> s.t. <span class="math inline">\((x - \delta, x + \delta) \subseteq (a,b)\)</span> and <span class="math display">\[
+|y - x| &lt; \delta \Rightarrow f(x) - \varepsilon &lt; f(y) &lt; f(x) + \varepsilon.
+\]</span> Let <span class="math inline">\(0 &lt; |y - x| &lt; \delta\)</span>. If <span class="math inline">\(y &gt; x\)</span>, then by additivity and the <a href="#cor-bound-integral" class="quarto-xref">bound</a> on <span class="math inline">\([x, y]\)</span>, <span class="math display">\[
+(f(x) - \varepsilon)(y - x) \leq F(y) - F(x) = \int_x^y f \leq (f(x) + \varepsilon)(y - x).
+\]</span> If <span class="math inline">\(y &lt; x\)</span>, then <span class="math inline">\(F(x) - F(y) = \int_y^x f\)</span> is between <span class="math inline">\((f(x) - \varepsilon)(x - y)\)</span> and <span class="math inline">\((f(x) + \varepsilon)(x - y)\)</span>. In both cases, after dividing, <span class="math display">\[
+f(x) - \varepsilon \leq \frac{F(y) - F(x)}{y - x} \leq f(x) + \varepsilon.
+\]</span> Thus <span class="math inline">\(\displaystyle\lim_{y \to x} \frac{F(y) - F(x)}{y - x} = f(x)\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p></li>
+</ol>
+</div>
+</section>
+<section id="change-of-variables" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="change-of-variables"><span class="header-section-number">6.6</span> Change of variables</h2>
+<div id="thm-change-of-variables" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6.19 (Change of variables)</strong></span> Let <span class="math inline">\(g \in C^1(I)\)</span> on an open interval <span class="math inline">\(I \supseteq [a,b]\)</span>, and let <span class="math inline">\(h\)</span> be a continuous function on an open interval <span class="math inline">\(J \supseteq g([a,b])\)</span>. Then <span class="math display">\[
+\int_a^b h(g(x))\, g'(x)\, dx = \int_{g(a)}^{g(b)} h(u)\, du.
+\]</span></p>
+</div>
+<p>(i.e.&nbsp;the chain rule form, with <span class="math inline">\(h = f'\)</span>: <span class="math inline">\(\int_a^b f'(g(x))\, g'(x)\, dx = \int_{g(a)}^{g(b)} f'(u)\, du\)</span>.)</p>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Define <span class="math display">\[
+H(t) := \int_{g(a)}^t h(u)\, du, \quad t \in J.
+\]</span> By <a href="#thm-ftc2" class="quarto-xref">FTC II</a>, since <span class="math inline">\(h\)</span> is continuous, <span class="math inline">\(H'(t) = h(t)\)</span> for all <span class="math inline">\(t \in J\)</span>. (Around <span class="math inline">\(t\)</span>, <span class="math inline">\(H\)</span> differs from <span class="math inline">\(s \mapsto \int_\alpha^s h\)</span> by a constant, for a closed interval <span class="math inline">\([\alpha, \beta] \subseteq J\)</span> containing <span class="math inline">\(g(a)\)</span> with <span class="math inline">\(t\)</span> in its interior.)</p>
+<p>Now let <span class="math inline">\(G(x) := H(g(x))\)</span> for <span class="math inline">\(x \in [a,b]\)</span>. <span class="math inline">\(G\)</span> is continuous, and by the <a href="../Derivative/derivative.html#thm-chain-rule" class="quarto-xref">chain rule</a>, for <span class="math inline">\(x \in (a,b)\)</span>, <span class="math display">\[
+G'(x) = H'(g(x))\, g'(x) = h(g(x))\, g'(x).
+\]</span> The function <span class="math inline">\(x \mapsto h(g(x))\, g'(x)\)</span> is continuous, hence <a href="#prp-continuous-integrable" class="quarto-xref">Riemann integrable</a>. By <a href="#thm-ftc1" class="quarto-xref">FTC I</a>, <span class="math display">\[
+G(b) - G(a) = \int_a^b h(g(x))\, g'(x)\, dx.
+\]</span> Finally, <span class="math inline">\(G(a) = H(g(a)) = \int_{g(a)}^{g(a)} h = 0\)</span> and, by the definition of <span class="math inline">\(H\)</span>, <span class="math inline">\(G(b) = H(g(b)) = \int_{g(a)}^{g(b)} h(u)\, du\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<p>(By the convention <span class="math inline">\(\int_b^a = -\int_a^b\)</span>, the formula also holds if <span class="math inline">\(a &gt; b\)</span>.)</p>
+<div id="exm-log" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6.20 (<span class="math inline">\(\log(xy) = \log x + \log y\)</span>)</strong></span> Define, for <span class="math inline">\(x &gt; 0\)</span>, <span class="math inline">\(\log(x) := \displaystyle\int_1^x \frac{1}{t}\, dt\)</span>. By <a href="#thm-ftc2" class="quarto-xref">FTC II</a>, <span class="math inline">\(\log'(x) = \dfrac1x\)</span> on <span class="math inline">\((0, \infty)\)</span>. We show that <span class="math inline">\(\log(xy) = \log(x) + \log(y)\)</span> for <span class="math inline">\(x, y &gt; 0\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By additivity, <span class="math display">\[
+\log(xy) = \int_1^{xy} \frac{1}{t}\, dt = \int_1^x \frac{1}{t}\, dt + \int_x^{xy} \frac{1}{t}\, dt.
+\]</span> For the second term, we want to use the <a href="#thm-change-of-variables" class="quarto-xref">change of variables</a> with <span class="math inline">\(h(u) = \dfrac1u\)</span> on <span class="math inline">\(J = (0, \infty)\)</span>, and some <span class="math inline">\(g\)</span> s.t. <span class="math inline">\(h(g(t))\, g'(t) = \dfrac1t\)</span>. Let <span class="math inline">\(g(t) = xt\)</span>. Then <span class="math inline">\(g'(t) = x\)</span> and <span class="math display">\[
+h(g(t))\, g'(t) = \frac{1}{xt} \cdot x = \frac1t.
+\]</span> Since <span class="math inline">\(g(1) = x\)</span> and <span class="math inline">\(g(y) = xy\)</span>, <span class="math display">\[
+\int_x^{xy} \frac{1}{u}\, du = \int_{g(1)}^{g(y)} h(u)\, du = \int_1^y h(g(t))\, g'(t)\, dt = \int_1^y \frac{1}{t}\, dt.
+\]</span> Thus <span class="math inline">\(\log(xy) = \log(x) + \log(y)\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+</section>
+<section id="riemann-sums" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="riemann-sums"><span class="header-section-number">6.7</span> Riemann sums</h2>
+<p>How well do the upper and lower sums approximate the integral when the partition is fine?</p>
+<div id="def-mesh-size" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.21 (Mesh size)</strong></span> The mesh size of a partition <span class="math inline">\(P = \{x_0, \dots, x_N\}\)</span> is <span class="math display">\[
+\|P\| := \max\{x_{i+1} - x_i : i = 0, 1, \dots, N-1\},
+\]</span> i.e.&nbsp;the size of the largest gap.</p>
+</div>
+<div id="lem-mesh-size" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 6.22</strong></span> If <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> is Riemann integrable, then for every <span class="math inline">\(\varepsilon &gt; 0\)</span> there is a <span class="math inline">\(\delta &gt; 0\)</span> s.t. if <span class="math inline">\(P\)</span> is a partition with <span class="math inline">\(\|P\| &lt; \delta\)</span>, then <span class="math display">\[
+U(P, f) - L(P, f) \leq \varepsilon.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(M := \sup_{[a,b]} f - \inf_{[a,b]} f\)</span>. If <span class="math inline">\(M = 0\)</span>, then <span class="math inline">\(f\)</span> is constant and <span class="math inline">\(U(P, f) = L(P, f)\)</span> for all <span class="math inline">\(P\)</span>.</p>
+<p>Otherwise, by the <a href="#prp-darboux-criterion" class="quarto-xref">Darboux criterion</a>, there is a partition <span class="math inline">\(P_0 = \{t_0, \dots, t_m\}\)</span> with <span class="math display">\[
+U(P_0, f) - L(P_0, f) &lt; \frac{\varepsilon}{2}.
+\]</span> Let <span class="math inline">\(\delta := \dfrac{\varepsilon}{4mM}\)</span>.</p>
+<p>Take any partition <span class="math inline">\(P\)</span> with <span class="math inline">\(\|P\| &lt; \delta\)</span>, and let <span class="math inline">\(\tilde P = P \cup P_0\)</span>. Since <span class="math inline">\(\tilde P\)</span> is a refinement of <span class="math inline">\(P_0\)</span>, by the <a href="#lem-refinement" class="quarto-xref">lemma</a>, <span class="math display">\[
+U(\tilde P, f) - L(\tilde P, f) \leq U(P_0, f) - L(P_0, f) &lt; \frac{\varepsilon}{2}.
+\]</span></p>
+<p>Going from <span class="math inline">\(P\)</span> to <span class="math inline">\(\tilde P\)</span>, we added at most <span class="math inline">\(m - 1\)</span> points (<span class="math inline">\(t_1, \dots, t_{m-1}\)</span>). So there are at most <span class="math inline">\(m-1\)</span> intervals of <span class="math inline">\(P\)</span> where the sums change. On such an interval <span class="math inline">\([x_i, x_{i+1}]\)</span>, the contribution to <span class="math inline">\(U(P, f)\)</span> is <span class="math inline">\((x_{i+1} - x_i) \sup f\)</span>, and after adding points it is still at least <span class="math inline">\((x_{i+1} - x_i) \inf f\)</span>. Since <span class="math inline">\(\sup f - \inf f \leq M\)</span> and <span class="math inline">\(x_{i+1} - x_i &lt; \delta\)</span>, the contribution changes by at most <span class="math inline">\(M\delta\)</span>. Thus <span class="math display">\[
+U(P, f) - U(\tilde P, f) \leq mM\delta \quad \text{and} \quad L(\tilde P, f) - L(P, f) \leq mM\delta.
+\]</span> Therefore <span class="math display">\[
+\begin{aligned}
+U(P, f) - L(P, f) &amp;= \big[U(P, f) - U(\tilde P, f)\big] + \big[U(\tilde P, f) - L(\tilde P, f)\big] \\
+&amp;\quad + \big[L(\tilde P, f) - L(P, f)\big] \\
+&amp;\leq mM\delta + \frac{\varepsilon}{2} + mM\delta = \varepsilon.
+\end{aligned}
+\]</span> <span style="display: block; text-align: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div id="prp-riemann-sums" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.23 (Riemann sums)</strong></span> Let <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> be Riemann integrable. For each <span class="math inline">\(n\)</span>, let <span class="math inline">\(x_i^n\)</span> be a point in the <span class="math inline">\(i\)</span>-th block, i.e. <span class="math display">\[
+a + \frac{(i-1)(b-a)}{n} \leq x_i^n \leq a + \frac{i(b-a)}{n}.
+\]</span> Then <span class="math display">\[
+\lim_{n \to \infty} \sum_{i=1}^{n} \left(\frac{b-a}{n}\right) f(x_i^n) = \int_a^b f(x)\, dx.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(P_n := \left\{a,\ a + \frac{b-a}{n},\ a + \frac{2(b-a)}{n},\ \dots,\ b\right\}\)</span>. Since <span class="math inline">\(f(x_i^n)\)</span> is between the <span class="math inline">\(\inf\)</span> and <span class="math inline">\(\sup\)</span> of <span class="math inline">\(f\)</span> on the <span class="math inline">\(i\)</span>-th block, <span class="math display">\[
+L(P_n, f) \leq \sum_{i=1}^{n} \left(\frac{b-a}{n}\right) f(x_i^n) \leq U(P_n, f).
+\]</span> Also <span class="math inline">\(L(P_n, f) \leq \int_a^b f \leq U(P_n, f)\)</span>. So the sum and the integral are both in an interval of length <span class="math inline">\(U(P_n, f) - L(P_n, f)\)</span>, and <span class="math display">\[
+\left|\sum_{i=1}^{n} \left(\frac{b-a}{n}\right) f(x_i^n) - \int_a^b f\right| \leq U(P_n, f) - L(P_n, f).
+\]</span> Since <span class="math inline">\(\|P_n\| = \dfrac{b-a}{n} \to 0\)</span>, the right-hand side <span class="math inline">\(\to 0\)</span> by the <a href="#lem-mesh-size" class="quarto-xref">mesh size lemma</a>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<p>Sums of this form are called Riemann sums. For example, taking <span class="math inline">\(x_i^n\)</span> to be the left endpoint of each block gives <span class="math display">\[
+\sum_{i=1}^{n} \left(\frac{b-a}{n}\right) f\!\left(a + \frac{(i-1)(b-a)}{n}\right) \longrightarrow \int_a^b f.
+\]</span></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../Derivative/derivative.html" class="pagination-link" aria-label="Derivative">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Derivative</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><a href="https://thomaslylyll.github.io/">Thomas’ homepage</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

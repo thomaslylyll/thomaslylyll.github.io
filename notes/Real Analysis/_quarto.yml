@@ -12,6 +12,8 @@ book:
     - Real-Numbers/real-numbers.qmd
     - Sequences-Series/sequences-series.qmd
     - Continuous-Functions/continuous-functions.qmd
+    - Derivative/derivative.qmd
+    - Riemann-Integral/riemann-integral.qmd
   sidebar:
     style: docked
   page-footer:

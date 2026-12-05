@@ -10,5 +10,7 @@ toc: false
 2. [Real Numbers](Real-Numbers/real-numbers.qmd)
 3. [Sequences and Series](Sequences-Series/sequences-series.qmd)
 4. [Continuous Functions](Continuous-Functions/continuous-functions.qmd)
+5. [Derivative](Derivative/derivative.qmd)
+6. [Riemann Integral](Riemann-Integral/riemann-integral.qmd)
 
 :::

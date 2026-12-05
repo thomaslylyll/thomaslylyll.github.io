@@ -1,0 +1,538 @@
+---
+title: "Derivative"
+---
+
+## The derivative
+
+Throughout, $I$ denotes an open interval.
+
+::: {#def-derivative name="Derivative"}
+Given a function $f : I \to \mathbb{R}$, the derivative of $f$ at $x \in I$ is
+$$
+f'(x) := \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
+$$
+whenever the limit exists. The quotient $\dfrac{f(x+h) - f(x)}{h}$ is called the difference quotient.
+
+If the limit exists, $f$ is differentiable at $x$. If $f$ is differentiable at every $x \in I$, we say $f$ is differentiable on $I$, and we obtain a function $f' : I \to \mathbb{R}$.
+:::
+
+::: {.remark}
+The limit is a [limit of a function](../Continuous-Functions/continuous-functions.qmd#def-limit-of-function){.quarto-xref} in the variable $h$, where $h$ ranges over $\{h \neq 0 : x + h \in I\}$. Since $I$ is open, $0$ is a cluster point of this set.
+:::
+
+The derivative is the slope of the best linear approximation to $f$ at $x$. This means that
+$$
+f(x+h) = f(x) + h \cdot f'(x) + E(x,h)
+$$
+where $E(x,h)$ is the error, and by the definition of the derivative,
+$$
+\frac{E(x,h)}{h} = \frac{f(x+h) - f(x)}{h} - f'(x) \longrightarrow 0 \quad \text{as } h \to 0.
+$$
+
+i.e. the error goes to $0$ even after dividing by $h$. We make "best" precise: the error made by the linear approximation goes to $0$ in comparison to the error of any other line.
+
+::: {#prp-best-linear-approximation name="Best linear approximation"}
+Let $f$ be differentiable at $x_0$ and let $L(x) := f(x_0) + f'(x_0)(x - x_0)$. If $\tilde L(x) = mx + b$ is any other line, $\tilde L \neq L$, then
+$$
+\lim_{x \to x_0} \frac{|f(x) - L(x)|}{|f(x) - \tilde L(x)|} = 0.
+$$
+:::
+
+::: {.proof}
+Let $E(x) := f(x) - L(x)$. By the definition of the derivative, $\dfrac{E(x)}{x - x_0} \to 0$ as $x \to x_0$, so also $E(x) \to 0$.
+
+Write $\tilde L(x) = f(x_0) + c + m(x - x_0)$ where $c := \tilde L(x_0) - f(x_0)$. Then
+$$
+f(x) - \tilde L(x) = E(x) + (f'(x_0) - m)(x - x_0) - c.
+$$
+
+- If $c \neq 0$: the denominator $|f(x) - \tilde L(x)| \to |c| \neq 0$, while the numerator $|E(x)| \to 0$.
+- If $c = 0$: then $m \neq f'(x_0)$, since $\tilde L \neq L$. Dividing the numerator and the denominator by $|x - x_0|$,
+  $$
+  \frac{|f(x) - L(x)|}{|f(x) - \tilde L(x)|} = \frac{\left|\frac{E(x)}{x - x_0}\right|}{\left|\frac{E(x)}{x - x_0} + f'(x_0) - m\right|} \longrightarrow \frac{0}{|f'(x_0) - m|} = 0.
+  $$
+
+In both cases the denominator is nonzero for $x \neq x_0$ close to $x_0$, and the ratio $\to 0$. [$\square$]{style="float: right;"}
+:::
+
+::: {#thm-differentiable-continuous}
+If $f$ is differentiable at $x$, then $f$ is continuous at $x$.
+:::
+
+::: {.proof}
+WTS $\lim\limits_{h \to 0} f(x+h) = f(x)$, which is equivalent to $\lim\limits_{h \to 0} \big(f(x+h) - f(x)\big) = 0$.
+
+We know that $\lim\limits_{h \to 0} h = 0$ and $\lim\limits_{h \to 0} \dfrac{f(x+h) - f(x)}{h} = f'(x)$. Using the limit of a product,
+$$
+\lim_{h \to 0} h \cdot \frac{f(x+h) - f(x)}{h} = 0 \cdot f'(x) = 0
+$$
+$$
+\Rightarrow \lim_{h \to 0} \big(f(x+h) - f(x)\big) = 0.
+$$
+[$\square$]{style="display: block; text-align: right;"}
+:::
+
+::: {#exm-derivative-basic}
+1. $f(x) = c$: $\ f'(x) = \displaystyle\lim_{h \to 0} \frac{c - c}{h} = 0$.
+2. $f(x) = x$: $\ f'(x) = \displaystyle\lim_{h \to 0} \frac{(x+h) - x}{h} = 1$.
+3. $f(x) = mx + c$: $\ f'(x) = \displaystyle\lim_{h \to 0} \frac{\big(m(x+h) + c\big) - (mx + c)}{h} = m$.
+:::
+
+## Computational tools
+
+::: {#prp-linearity-derivative name="Linearity"}
+Let $f, g$ be differentiable at $x$. Then
+
+1. $(f + g)'(x) = f'(x) + g'(x)$.
+2. $(\alpha f)'(x) = \alpha f'(x)$ for all $\alpha \in \mathbb{R}$.
+:::
+
+::: {.proof}
+Recall $(f+g)(x) := f(x) + g(x)$.
+
+1.
+$$
+\begin{aligned}
+(f+g)'(x) &= \lim_{h \to 0} \frac{(f+g)(x+h) - (f+g)(x)}{h} \\
+&= \lim_{h \to 0} \frac{f(x+h) - f(x)}{h} + \frac{g(x+h) - g(x)}{h} \\
+&= f'(x) + g'(x).
+\end{aligned}
+$$
+2. $(\alpha f)'(x) = \displaystyle\lim_{h \to 0} \alpha \cdot \frac{f(x+h) - f(x)}{h} = \alpha f'(x)$. [$\square$]{style="float: right;"}
+:::
+
+::: {#thm-product-rule name="Product rule"}
+Let $f, g$ be differentiable at $x$. Then $fg$ is also differentiable at $x$, and
+$$
+(fg)'(x) = f'(x)\, g(x) + f(x)\, g'(x).
+$$
+:::
+
+```{=html}
+<div style="text-align: center; margin: 1.2rem 0;">
+<svg viewBox="0 0 340 210" width="340" role="img" aria-label="Rectangle with sides f(x), g(x) growing to f(x+h), g(x+h)" style="font-family: inherit; font-size: 12px;">
+  <rect x="60" y="80" width="130" height="90" fill="rgba(61,95,128,0.12)" stroke="#2b2925"/>
+  <rect x="190" y="80" width="56" height="90" fill="rgba(154,107,63,0.28)" stroke="#2b2925"/>
+  <rect x="60" y="40" width="186" height="40" fill="rgba(154,107,63,0.14)" stroke="#2b2925"/>
+  <rect x="190" y="40" width="56" height="40" fill="none" stroke="#2b2925" stroke-dasharray="3 3"/>
+  <text x="125" y="130" text-anchor="middle">f(x) g(x)</text>
+  <text x="125" y="64" text-anchor="middle">Δg · f(x+h)</text>
+  <text x="218" y="128" text-anchor="middle" transform="rotate(-90 218 128)">Δf · g(x)</text>
+  <text x="218" y="64" text-anchor="middle" style="font-size: 10px;">Δf Δg</text>
+  <line x1="60" y1="182" x2="190" y2="182" stroke="#2b2925"/>
+  <text x="125" y="198" text-anchor="middle">f(x)</text>
+  <line x1="60" y1="28" x2="246" y2="28" stroke="#2b2925"/>
+  <text x="153" y="20" text-anchor="middle">f(x+h)</text>
+  <line x1="50" y1="80" x2="50" y2="170" stroke="#2b2925"/>
+  <text x="44" y="128" text-anchor="end">g(x)</text>
+  <line x1="258" y1="40" x2="258" y2="170" stroke="#2b2925"/>
+  <text x="264" y="108" text-anchor="start">g(x+h)</text>
+</svg>
+<div style="font-size: 0.9em;">Δf := f(x+h) − f(x), &nbsp; Δg := g(x+h) − g(x)</div>
+</div>
+```
+
+::: {.proof}
+The increase in area is the sum of the two strips,
+$$
+\begin{aligned}
+(fg)(x+h) - (fg)(x) &= \big[f(x+h) - f(x)\big]\, g(x) \\
+&\quad + \big[g(x+h) - g(x)\big]\, f(x+h).
+\end{aligned}
+$$
+Dividing by $h$,
+$$
+\begin{aligned}
+\frac{(fg)(x+h) - (fg)(x)}{h} &= \frac{f(x+h) - f(x)}{h}\, g(x) \\
+&\quad + \frac{g(x+h) - g(x)}{h}\, f(x+h).
+\end{aligned}
+$$
+As $h \to 0$, the first term $\to f'(x)\, g(x)$. For the second term, $\dfrac{g(x+h) - g(x)}{h} \to g'(x)$ and $f(x+h) \to f(x)$ since $f$ is [continuous at $x$](#thm-differentiable-continuous){.quarto-xref}. Thus the second term $\to g'(x)\, f(x)$. [$\square$]{style="float: right;"}
+:::
+
+::: {#thm-chain-rule name="Chain rule"}
+Let $g$ be differentiable at $x$ and $f$ be differentiable at $g(x)$. Then $f \circ g$ is differentiable at $x$, and
+$$
+(f \circ g)'(x) = f'(g(x))\, g'(x).
+$$
+:::
+
+::: {.callout-note appearance="simple" icon=false}
+## Intuition
+
+- $f(y + k) \approx f(y) + f'(y)\, k$.
+- Applying linear approximations gives us the chain rule:
+  $$
+  f(g(x+h)) \approx f(g(x)) + f'(g(x))\, g'(x)\, h.
+  $$
+:::
+
+::: {.proof}
+For a point $y$, define
+$$
+u_y(k) := \begin{cases} \dfrac{f(y+k) - f(y)}{k}, & k \neq 0 \\[2mm] f'(y), & k = 0 \end{cases}
+\qquad
+v_x(h) := \begin{cases} \dfrac{g(x+h) - g(x)}{h}, & h \neq 0 \\[2mm] g'(x), & h = 0. \end{cases}
+$$
+$u_y$ is continuous at $k = 0$ (when $y = g(x)$) and $v_x$ is continuous at $h = 0$, by the definition of the derivative. Also, for all $k$ and $h$ (including $0$),
+$$
+f(y + k) - f(y) = u_y(k)\, k \qquad \text{and} \qquad g(x+h) - g(x) = v_x(h)\, h.
+$$
+
+Put $y = g(x)$ and $k = g(x+h) - g(x)$. Then, for $h \neq 0$,
+$$
+\begin{aligned}
+\frac{f(g(x+h)) - f(g(x))}{h} &= \frac{u_{g(x)}\big(g(x+h) - g(x)\big)\, \big(g(x+h) - g(x)\big)}{h} \\
+&= u_{g(x)}\big(g(x+h) - g(x)\big)\; v_x(h).
+\end{aligned}
+$$
+
+As $h \to 0$, $g(x+h) - g(x) \to 0$ since $g$ is [continuous at $x$](#thm-differentiable-continuous){.quarto-xref}. As $u_{g(x)}$ is continuous at $0$, $u_{g(x)}\big(g(x+h) - g(x)\big) \to u_{g(x)}(0) = f'(g(x))$. Also $v_x(h) \to v_x(0) = g'(x)$. Hence the limit of the product is $f'(g(x))\, g'(x)$. [$\square$]{style="float: right;"}
+:::
+
+::: {#prp-power-rule name="Power rule"}
+For all $n \in \mathbb{N}$, $(x^n)' = n x^{n-1}$.
+:::
+
+::: {.proof}
+By induction. For $n = 1$, $(x)' = 1 = 1 \cdot x^0$ by [the example above](#exm-derivative-basic){.quarto-xref}.
+
+Suppose $(x^n)' = n x^{n-1}$. Use the [product rule](#thm-product-rule){.quarto-xref} with $f = x^n$ and $g = x$:
+$$
+\begin{aligned}
+(x^{n+1})' &= (x^n)'\, x + x'\, x^n \\
+&= (x^n)'\, x + x^n \\
+&= (n x^{n-1})\, x + x^n && [\text{induction hypothesis}] \\
+&= (n+1)\, x^n.
+\end{aligned}
+$$
+[$\square$]{style="display: block; text-align: right;"}
+:::
+
+By linearity (for finite sums), the derivative of a polynomial is
+$$
+(a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0)' = n a_n x^{n-1} + (n-1) a_{n-1} x^{n-2} + \dots + a_1.
+$$
+
+::: {.remark}
+Linearity only applies to finite sums. For a power series $\sum_{n=0}^\infty a_n x^n$, differentiating term by term needs an additional argument (uniform convergence), so we do not use it here.
+:::
+
+First we compute the derivative of $\varphi(x) = \dfrac{1}{x}$, $x \neq 0$:
+$$
+\varphi'(x) = \lim_{h \to 0} \frac{\frac{1}{x+h} - \frac{1}{x}}{h} = \lim_{h \to 0} \frac{-h}{h\, x(x+h)} = \lim_{h \to 0} \frac{-1}{x(x+h)} = \frac{-1}{x^2}.
+$$
+
+::: {#prp-quotient-rule name="Quotient rule"}
+Let $f, g$ be differentiable at $x$, and $g(x) \neq 0$. Then
+$$
+\left(\frac{f}{g}\right)'(x) = \frac{g(x)\, f'(x) - f(x)\, g'(x)}{\big(g(x)\big)^2}.
+$$
+:::
+
+::: {.proof}
+$\dfrac{f(x)}{g(x)} = f(x) \cdot \dfrac{1}{g(x)}$, which allows us to apply the product and chain rules. Since $g$ is continuous at $x$ and $g(x) \neq 0$, $g \neq 0$ near $x$, so the quotient is defined near $x$.
+
+Let $\varphi(y) = \dfrac1y$, so $\dfrac{1}{g} = \varphi \circ g$. Then, by the [chain rule](#thm-chain-rule){.quarto-xref} ($\varphi$ is differentiable at $g(x) \neq 0$),
+$$
+\left(\frac{1}{g}\right)'(x) = \varphi'(g(x))\, g'(x) = \frac{-1}{\big(g(x)\big)^2}\, g'(x).
+$$
+By the [product rule](#thm-product-rule){.quarto-xref},
+$$
+\begin{aligned}
+\left(\frac{f}{g}\right)'(x) &= f(x) \left(\frac{-1}{\big(g(x)\big)^2}\, g'(x)\right) + \frac{1}{g(x)}\, f'(x) \\
+&= \frac{g(x)\, f'(x) - f(x)\, g'(x)}{\big(g(x)\big)^2}.
+\end{aligned}
+$$
+[$\square$]{style="display: block; text-align: right;"}
+:::
+
+## Mean value theorem
+
+The derivative is a local concept: like "walking around in a fog" (Lebl), it cannot tell us whether we are on the highest peak, but it can tell us whether we are at the top of some peak.
+
+::: {#def-relative-extremum name="Relative extremum"}
+Let $f : S \to \mathbb{R}$. $f$ has a relative maximum at $c \in S$ if $\exists\, \delta > 0$ s.t. $f(x) \leq f(c)$ for all $x \in S$ with $|x - c| < \delta$. A relative minimum is defined similarly, with $f(x) \geq f(c)$.
+:::
+
+::: {#lem-interior-extremum}
+Let $f : (a,b) \to \mathbb{R}$ be differentiable at $c \in (a,b)$, and suppose $f$ has a relative minimum or a relative maximum at $c$. Then $f'(c) = 0$.
+:::
+
+::: {.proof}
+Suppose $c$ is a relative minimum. Assume for contradiction that $f'(c) \neq 0$.
+
+Shrink the $\delta$ of the [relative minimum](#def-relative-extremum){.quarto-xref} so that $(c - \delta, c + \delta) \subseteq (a,b)$ and $f(x) \geq f(c)$ for all $x \in (c-\delta, c+\delta)$.
+
+Suppose $f'(c) > 0$. Since $f'(c) = \lim\limits_{h \to 0} \dfrac{f(c+h) - f(c)}{h}$, taking $\varepsilon = \dfrac{f'(c)}{2}$ gives a $\delta' > 0$ (take $\delta' \leq \delta$) s.t.
+$$
+0 < |h| < \delta' \Rightarrow \frac{f(c+h) - f(c)}{h} > f'(c) - \varepsilon = \frac{f'(c)}{2} > 0.
+$$
+Take $h = -\delta'/2$. Then $\dfrac{f(c+h) - f(c)}{h} > 0$ with $h < 0$, so
+$$
+f(c - \delta'/2) - f(c) < 0 \Rightarrow f(c - \delta'/2) < f(c),
+$$
+which contradicts that $c$ is a relative minimum.
+
+If $f'(c) < 0$, take $\varepsilon = -\dfrac{f'(c)}{2}$ and $h = \delta'/2 > 0$ to get $f(c + \delta'/2) < f(c)$, a contradiction. The case of a relative maximum is similar. [$\square$]{style="float: right;"}
+:::
+
+::: {#thm-rolle name="Rolle's Theorem"}
+Let $f : [a,b] \to \mathbb{R}$ be continuous, and differentiable on $(a,b)$. If $f(a) = f(b)$, then $\exists\, c \in (a,b)$ s.t. $f'(c) = 0$.
+:::
+
+::: {.proof}
+By the [Extreme Value Theorem](../Continuous-Functions/continuous-functions.qmd#thm-extreme-value){.quarto-xref}, $f$ achieves a maximum and a minimum on $[a,b]$.
+
+- If $f$ is constant, then $f'(c) = 0$ for all $c \in (a,b)$.
+- Otherwise, $\exists\, x \in [a,b]$ with $f(x) \neq f(a) = f(b)$. If $f(x) > f(a)$, then the maximum is larger than the values at the endpoints, so it is achieved at some $c \in (a,b)$. If $f(x) < f(a)$, the same holds for the minimum.
+
+In both cases, $f$ has an absolute, hence relative, extremum at an interior point $c \in (a,b)$, so $f'(c) = 0$ by the [lemma](#lem-interior-extremum){.quarto-xref}. [$\square$]{style="float: right;"}
+:::
+
+::: {#thm-mvt name="Mean Value Theorem"}
+Let $f : [a,b] \to \mathbb{R}$ be continuous, and differentiable on $(a,b)$. Then $\exists\, c \in (a,b)$ s.t.
+$$
+f'(c) = \frac{f(b) - f(a)}{b - a}.
+$$
+:::
+
+The MVT is Rolle's theorem when $f(a) = f(b)$, since then $\dfrac{f(b) - f(a)}{b-a} = 0$.
+
+::: {.proof}
+Given $f$, define
+$$
+g(x) = f(x) - \left(\frac{f(b) - f(a)}{b - a}\right) x.
+$$
+$g$ is continuous on $[a,b]$ and differentiable on $(a,b)$, by [linearity](#prp-linearity-derivative){.quarto-xref}. Moreover,
+$$
+g(b) - g(a) = \big[f(b) - f(a)\big] - \left(\frac{f(b) - f(a)}{b - a}\right)(b - a) = 0,
+$$
+so $g(b) = g(a)$. By [Rolle's theorem](#thm-rolle){.quarto-xref}, $\exists\, c \in (a,b)$ s.t.
+$$
+0 = g'(c) = f'(c) - \frac{f(b) - f(a)}{b - a}
+$$
+$$
+\Rightarrow f'(c) = \frac{f(b) - f(a)}{b - a}.
+$$
+[$\square$]{style="display: block; text-align: right;"}
+:::
+
+## Monotonicity
+
+$f$ is increasing if $x \leq y \Rightarrow f(x) \leq f(y)$, and decreasing if $x \leq y \Rightarrow f(x) \geq f(y)$.
+
+::: {#prp-monotonicity}
+Let $f$ be differentiable on $I$. Then
+
+- $f$ is increasing $\iff$ $f'(x) \geq 0$ for all $x \in I$.
+- $f$ is decreasing $\iff$ $f'(x) \leq 0$ for all $x \in I$.
+
+In particular, if $f'(x) = 0$ for all $x \in I$, then $f$ is increasing and decreasing, so $f$ is constant.
+:::
+
+::: {.proof}
+($\Rightarrow$) If $f$ is increasing, then for $h \neq 0$, $f(x+h) - f(x)$ and $h$ have the same sign (or the numerator is $0$), so
+$$
+\frac{f(x+h) - f(x)}{h} \geq 0 \Rightarrow f'(x) \geq 0.
+$$
+
+($\Leftarrow$) By contrapositive. If $f$ is not increasing, $\exists\, x < y$ in $I$ with $f(x) > f(y)$. Apply the [MVT](#thm-mvt){.quarto-xref} on $[x,y]$ ($f$ is continuous there since it is differentiable): $\exists\, z \in (x,y)$ s.t.
+$$
+f'(z) = \frac{f(y) - f(x)}{y - x} < 0.
+$$
+So if $f$ is not increasing, there is a point with derivative $< 0$.
+
+The statement for decreasing follows by applying the above to $-f$. If $f' = 0$ on $I$, then for $x \leq y$, $f(x) \leq f(y) \leq f(x)$, so $f(x) = f(y)$. [$\square$]{style="float: right;"}
+:::
+
+## Taylor's theorem
+
+Recall that the derivative is the slope of the "best" linear approximation. We want to approximate $f$ near a point $x_0$ by a polynomial of higher degree. For a polynomial, the coefficients are determined by the derivatives at $0$:
+
+::: {#prp-polynomial-coefficients}
+If $p(x) = a_n x^n + \dots + a_1 x + a_0$, then for the $k^{th}$ coefficient,
+$$
+a_k = \frac{p^{(k)}(0)}{k!}.
+$$
+:::
+
+::: {.proof}
+By the power rule and linearity, differentiating $k$ times,
+$$
+p^{(k)}(x) = \sum_{j=k}^{n} j(j-1)\cdots(j-k+1)\, a_j\, x^{j-k}.
+$$
+At $x = 0$, only the term $j = k$ survives, which is $k!\, a_k$. [$\square$]{style="float: right;"}
+:::
+
+If we apply this formula to a non-polynomial, we get approximations. Given $f : I \to \mathbb{R}$, we approximate $f$ near some point $x_0 \in I$ by a polynomial $p^k_{x_0}$. Let us see what happens for small $k$.
+
+For $k = 0$, this is the MVT: for $x \neq x_0$, $\exists\, c$ between $x_0$ and $x$ s.t. $\dfrac{f(x) - f(x_0)}{x - x_0} = f'(c)$, i.e.
+$$
+f(x) = f(x_0) + (x - x_0)\, f'(c).
+$$
+If $f'$ is continuous, then $f'(c) \approx f'(x_0)$ when $|x - x_0|$ is small, so
+$$
+f(x) = f(x_0) + (x - x_0)\, f'(x_0) + \underbrace{(x - x_0)\big(f'(c) - f'(x_0)\big)}_{\text{error term}}.
+$$
+
+Suppose $f'$ is differentiable. Applying the MVT again,
+$$
+\frac{f'(c) - f'(x_0)}{c - x_0} = f''(d), \quad d \text{ between } x_0 \text{ and } c
+$$
+$$
+\Rightarrow f(x) = f(x_0) + (x - x_0)\, f'(x_0) + (x - x_0)(c - x_0)\, f''(d).
+$$
+If $f''$ is continuous, then it is bounded near $x_0$, and since $|c - x_0| \leq |x - x_0|$, the error is $\leq C|x - x_0|^2$.
+
+Repeating this gives Taylor's theorem. We first fix the notation.
+
+::: {#def-ck name="$C^k$"}
+Let $f^{(k)}$ denote the $k^{th}$ derivative of $f$. We say $f$ is $C^k(I)$ if $f, f', \dots, f^{(k)}$ exist and are continuous.
+
+i.e. $f$ is $k$ times continuously differentiable. e.g. $C^0$ just means continuous.
+:::
+
+::: {#def-taylor-polynomial name="Taylor polynomial"}
+Let $f$ be $k$ times differentiable, and $x_0 \in I$. The Taylor polynomial of order $k$ at $x_0$ is
+$$
+p^k_{x_0}(x) := \sum_{i=0}^{k} \frac{f^{(i)}(x_0)}{i!}\,(x - x_0)^i
+$$
+$$
+= f(x_0) + f'(x_0)(x - x_0) + \tfrac{1}{2} f''(x_0)(x - x_0)^2 + \tfrac{1}{6} f'''(x_0)(x - x_0)^3 + \dots
+$$
+:::
+
+::: {.remark}
+If $f$ is a polynomial of degree $\leq k$, then $f = p^k_{x_0}$ for all $x_0$. This follows by applying the [formula for the coefficients](#prp-polynomial-coefficients){.quarto-xref} to $y \mapsto f(x_0 + y)$.
+:::
+
+::: {#thm-taylor name="Taylor"}
+Let $f \in C^{k+1}(I)$ and $x_0 \in I$. Then for every $x \in I$, $x \neq x_0$, there is a $c$ between $x_0$ and $x$ s.t.
+$$
+f(x) = p^k_{x_0}(x) + \frac{f^{(k+1)}(c)}{(k+1)!}\,(x - x_0)^{k+1}.
+$$
+:::
+
+::: {.proof}
+Let $M$ be the number s.t. $f(x) = p^k_{x_0}(x) + M (x - x_0)^{k+1}$ (it exists since $x \neq x_0$). Define
+$$
+g(s) := f(s) - p^k_{x_0}(s) - M (s - x_0)^{k+1}.
+$$
+
+Observe that $\big(p^k_{x_0}\big)^{(j)}(x_0) = f^{(j)}(x_0)$ for $j = 0, \dots, k$, and the first $k$ derivatives of $(s - x_0)^{k+1}$ vanish at $x_0$. Hence
+$$
+0 = g(x_0) = g'(x_0) = \dots = g^{(k)}(x_0).
+$$
+Also $g(x) = 0$ by the choice of $M$.
+
+By the [MVT](#thm-mvt){.quarto-xref} for $g$ on the interval between $x_0$ and $x$ (where $g(x_0) = g(x) = 0$), there is an $x_1$ strictly between them s.t. $g'(x_1) = 0$. Applying the MVT to $g'$, which vanishes at $x_0$ and $x_1$, there is an $x_2$ between $x_0$ and $x_1$ (hence between $x_0$ and $x$) s.t. $g''(x_2) = 0$. Repeating $k+1$ times (each $g^{(j)}$ with $j \leq k$ is differentiable, hence continuous), we get an $x_{k+1}$ between $x_0$ and $x$ s.t. $g^{(k+1)}(x_{k+1}) = 0$.
+
+Since $p^k_{x_0}$ has degree $\leq k$, $g^{(k+1)}(s) = f^{(k+1)}(s) - (k+1)!\, M$. Let $c := x_{k+1}$. Then $0 = f^{(k+1)}(c) - (k+1)!\, M$, so $M = \dfrac{f^{(k+1)}(c)}{(k+1)!}$. [$\square$]{style="float: right;"}
+:::
+
+To state the size of the error, we use asymptotic notation.
+
+::: {#def-little-o name="Little $o$"}
+Let $x_0 \in I$ and $f, g : I \to \mathbb{R}$. We say $f = o(g)$ (as $x \to x_0$) to mean
+$$
+\lim_{x \to x_0} \frac{f(x)}{g(x)} = 0.
+$$
+:::
+
+i.e. near $x_0$, $f$ is much smaller than $g$.
+
+::: {#cor-taylor-estimate}
+Let $f \in C^{k+1}(I)$, $x_0 \in I$ and $r > 0$ s.t. $[x_0 - r, x_0 + r] \subseteq I$. Let
+$$
+C := \max_{[x_0 - r,\, x_0 + r]} \frac{\left|f^{(k+1)}\right|}{(k+1)!}.
+$$
+Then
+$$
+\left|f(x) - p^k_{x_0}(x)\right| \leq C\,|x - x_0|^{k+1} \quad \text{for } |x - x_0| \leq r,
+$$
+and in particular $f(x) = p^k_{x_0}(x) + o\big(|x - x_0|^k\big)$.
+:::
+
+::: {.proof}
+$C$ exists by the [Extreme Value Theorem](../Continuous-Functions/continuous-functions.qmd#thm-extreme-value){.quarto-xref}, since $f^{(k+1)}$ is continuous. The inequality follows from [Taylor's theorem](#thm-taylor){.quarto-xref}, since $c$ is between $x_0$ and $x$, so $c \in [x_0 - r, x_0 + r]$. Then
+$$
+\frac{\left|f(x) - p^k_{x_0}(x)\right|}{|x - x_0|^k} \leq C\,|x - x_0| \longrightarrow 0 \quad \text{as } x \to x_0.
+$$
+[$\square$]{style="display: block; text-align: right;"}
+:::
+
+::: {.remark}
+The constant $C$ depends on $f$, $x_0$ and $r$. In general there is no single $C$ that works on all of $I$: for $f(x) = 1/x$ on $(0,1)$, $k = 0$ and $x_0 = \tfrac12$, $|f(x) - f(x_0)| = \left|\tfrac1x - 2\right| \to \infty$ as $x \to 0$, but $C|x - x_0| \leq C/2$.
+:::
+
+### A strict local minimum
+
+::: {#prp-strict-local-minimum name="Sufficient condition for a strict local minimum"}
+Let $f \in C^3(I)$, $x_0 \in I$, $f'(x_0) = 0$ and $f''(x_0) > 0$. Then $\exists\, \varepsilon > 0$ s.t. $f(x) > f(x_0)$ for all $x \in (x_0 - \varepsilon, x_0 + \varepsilon) \setminus \{x_0\}$.
+:::
+
+i.e. $x_0$ is a strict (the inequality is strict) local (only near $x_0$) minimum.
+
+::: {.proof}
+By the [Taylor estimate](#cor-taylor-estimate){.quarto-xref} with $k = 2$, and $f'(x_0) = 0$,
+$$
+f(x) = f(x_0) + \tfrac12 f''(x_0)(x - x_0)^2 + E(x), \qquad E(x) = o\big(|x - x_0|^2\big).
+$$
+i.e. $\displaystyle\lim_{x \to x_0} \frac{E(x)}{|x - x_0|^2} = 0$. By definition of the limit with tolerance $\tfrac14 f''(x_0) > 0$, $\exists\, \delta > 0$ s.t. for all $x \in (x_0 - \delta, x_0 + \delta) \setminus \{x_0\}$,
+$$
+\left|\frac{E(x)}{|x - x_0|^2}\right| < \tfrac14 f''(x_0).
+$$
+Take $\varepsilon := \delta$ (shrunk so that the interval is inside $I$). WTS $f(x) - f(x_0) > 0$ there:
+$$
+\begin{aligned}
+f(x) - f(x_0) &= \tfrac12 f''(x_0)(x - x_0)^2 + E(x) \\
+&\geq \tfrac12 f''(x_0)(x - x_0)^2 - \tfrac14 f''(x_0)(x - x_0)^2 \\
+&= \tfrac14 f''(x_0)\,|x - x_0|^2 > 0.
+\end{aligned}
+$$
+[$\square$]{style="display: block; text-align: right;"}
+:::
+
+::: {.remark}
+$f \in C^2(I)$ is enough: by [Taylor's theorem](#thm-taylor){.quarto-xref} with $k = 1$, $f(x) = f(x_0) + \tfrac12 f''(c)(x - x_0)^2$ for some $c$ between $x_0$ and $x$, and $f''(c) > 0$ for $x$ close to $x_0$ by continuity of $f''$.
+:::
+
+### The exponential function
+
+Let $e^x$ be the function with $e^0 = 1$ and $\dfrac{d}{dx} e^x = e^x$. Then $\dfrac{d^i}{dx^i} e^x = e^x$ for all $i$, so $e^x \in C^{k+1}(\mathbb{R})$ for all $k$ (differentiable functions are continuous), and its Taylor polynomials are
+$$
+p^k_{x_0}(x) = \sum_{i=0}^{k} \frac{e^{x_0}}{i!}\,(x - x_0)^i = e^{x_0}\, p^k_0(x - x_0).
+$$
+
+For $x_0 = 0$, $p^k_0(x) = 1 + x + \dfrac{x^2}{2} + \dfrac{x^3}{6} + \dots + \dfrac{x^k}{k!}$. We define
+$$
+p^\infty_0(x) := \sum_{i=0}^{\infty} \frac{1}{i!}\, x^i.
+$$
+
+::: {#prp-exp-series}
+For all $x \in \mathbb{R}$, the series $p^\infty_0(x)$ converges, and
+$$
+e^x = \sum_{i=0}^{\infty} \frac{1}{i!}\, x^i.
+$$
+:::
+
+::: {.proof}
+(Convergence) The radius of convergence is $\infty$: by the [ratio test](../Sequences-Series/sequences-series.qmd#tests-for-convergence), for $x \neq 0$,
+$$
+\limsup_{i \to \infty} \frac{|x|^{i+1}/(i+1)!}{|x|^i / i!} = \limsup_{i \to \infty} \frac{|x|}{i+1} = 0 < 1.
+$$
+So the series converges (absolutely) for all $x \in \mathbb{R}$, and in particular its terms $\dfrac{|x|^{k+1}}{(k+1)!} \to 0$.
+
+(Equality) Let $x \neq 0$. By [Taylor's theorem](#thm-taylor){.quarto-xref}, $\exists\, c$ between $0$ and $x$ s.t.
+$$
+e^x - p^k_0(x) = \frac{e^c}{(k+1)!}\, x^{k+1}.
+$$
+Let $B := \max\limits_{[-|x|,\, |x|]} |e^t|$, which exists by the [Extreme Value Theorem](../Continuous-Functions/continuous-functions.qmd#thm-extreme-value){.quarto-xref}. Then
+$$
+\left|e^x - p^k_0(x)\right| \leq B\, \frac{|x|^{k+1}}{(k+1)!} \longrightarrow 0 \quad \text{as } k \to \infty.
+$$
+Thus $p^k_0(x) \to e^x$, i.e. $e^x = p^\infty_0(x)$. [$\square$]{style="float: right;"}
+:::
+
+The same argument works around any $x_0$: $e^x = \displaystyle\sum_{i=0}^\infty \frac{e^{x_0}}{i!}(x - x_0)^i$ for all $x \in \mathbb{R}$.

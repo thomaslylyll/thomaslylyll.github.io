@@ -1,0 +1,506 @@
+---
+title: "Riemann Integral"
+---
+
+## Integration
+
+Motivation: riding in a car from $t = 0$ to $t = T$, we record the velocity $v(t)$ at several closely spaced times $t_0, t_1, \dots$. We want to find the total displacement $x(T) - x(0)$ of the trip.
+
+Between two recordings, $x(t_{i+1}) - x(t_i) \approx v(t_i)\,(t_{i+1} - t_i)$, so
+$$
+x(T) - x(0) \approx \sum_{i=0}^{N-1} v(t_i)\,(t_{i+1} - t_i).
+$$
+
+To make this precise, suppose $x' = v$ with $v$ continuous. By the [MVT](../Derivative/derivative.qmd#thm-mvt){.quarto-xref}, $x(t_{i+1}) - x(t_i) = v(\xi_i)\,(t_{i+1} - t_i)$ for some $\xi_i \in (t_i, t_{i+1})$, so
+$$
+(t_{i+1} - t_i)\Big(\min_{[t_i, t_{i+1}]} v\Big) \leq x(t_{i+1}) - x(t_i) \leq (t_{i+1} - t_i)\Big(\max_{[t_i, t_{i+1}]} v\Big).
+$$
+
+Let $0 = t_0 < t_1 < \dots < t_N = T$ be a partition of $[0, T]$, $P = \{t_0, t_1, \dots, t_N\}$. Define the upper sum and the lower sum
+$$
+U(P, v) = \sum_{i=0}^{N-1} (t_{i+1} - t_i)\Big(\max_{[t_i, t_{i+1}]} v\Big), \qquad L(P, v) = \sum_{i=0}^{N-1} (t_{i+1} - t_i)\Big(\min_{[t_i, t_{i+1}]} v\Big).
+$$
+Summing the inequalities above, the left and right terms telescope to give
+$$
+L(P, v) \leq x(T) - x(0) \leq U(P, v).
+$$
+
+Another interpretation: the sums approximate the area under a curve,
+$$
+L(P, f) \leq \text{Area} \leq U(P, f).
+$$
+If $f$ takes negative values, we count the area below the $x$-axis as negative (signed area, e.g. $A - B + C$). The estimate is still true.
+
+We now do this for any bounded function. Since a bounded function need not attain a maximum or a minimum, we use $\sup$ and $\inf$.
+
+::: {#def-upper-lower-sums name="Upper and lower sums"}
+A partition of $[a,b]$ is a finite set $P = \{x_0, x_1, \dots, x_N\}$ with $a = x_0 < x_1 < \dots < x_N = b$.
+
+Let $f : [a,b] \to \mathbb{R}$ be bounded. The upper sum and the lower sum of $f$ with respect to $P$ are
+$$
+U(P, f) := \sum_{i=0}^{N-1} (x_{i+1} - x_i) \sup_{[x_i, x_{i+1}]} f, \qquad L(P, f) := \sum_{i=0}^{N-1} (x_{i+1} - x_i) \inf_{[x_i, x_{i+1}]} f.
+$$
+:::
+
+Since $\inf \leq \sup$ on every subinterval, $L(P, f) \leq U(P, f)$.
+
+## Riemann integrable functions
+
+::: {#def-riemann-integrable name="Riemann integral"}
+Given $f : [a,b] \to \mathbb{R}$ bounded, we say $f$ is Riemann integrable if
+$$
+\sup_P L(P, f) = \inf_P U(P, f),
+$$
+where $P$ ranges over all partitions of $[a,b]$.
+:::
+
+Notation:
+
+- $\underline{\displaystyle\int}_a^b f := \sup_P L(P, f)$ is the lower integral, and $\overline{\displaystyle\int}_a^b f := \inf_P U(P, f)$ is the upper integral.
+- When $\underline{\displaystyle\int}_a^b f = \overline{\displaystyle\int}_a^b f$, we write $\displaystyle\int_a^b f$ for the common value.
+- $R([a,b])$ is the set of all Riemann integrable functions on $[a,b]$.
+
+To compare different partitions, we use refinements.
+
+::: {#def-refinement name="Refinement"}
+Given partitions $P, \tilde P$ of $[a,b]$, we say $\tilde P$ is a refinement of $P$ if $P \subseteq \tilde P$.
+:::
+
+::: {#lem-refinement}
+If $\tilde P$ is a refinement of $P$, then
+$$
+L(P, f) \leq L(\tilde P, f) \quad \text{and} \quad U(P, f) \geq U(\tilde P, f).
+$$
+:::
+
+::: {.proof}
+Say $\tilde P = \{x_0, x_1, \dots, x_N\}$ is increasing, and $P = \{x_{n_0}, x_{n_1}, \dots, x_{n_M}\}$ is a subsequence of $\tilde P$, with $n_0 = 0$ and $n_M = N$.
+
+Each interval of $P$ is cut by the points of $\tilde P$ not in $P$:
+$$
+x_{n_{i+1}} - x_{n_i} = \sum_{k = n_i}^{n_{i+1} - 1} (x_{k+1} - x_k).
+$$
+Then,
+$$
+\begin{aligned}
+L(P, f) &= \sum_{i=0}^{M-1} \Big(\inf_{[x_{n_i}, x_{n_{i+1}}]} f\Big) \sum_{k = n_i}^{n_{i+1} - 1} (x_{k+1} - x_k) \\
+&= \sum_{i=0}^{M-1} \sum_{k = n_i}^{n_{i+1} - 1} (x_{k+1} - x_k) \Big(\inf_{[x_{n_i}, x_{n_{i+1}}]} f\Big) \\
+&\leq \sum_{i=0}^{M-1} \sum_{k = n_i}^{n_{i+1} - 1} (x_{k+1} - x_k) \Big(\inf_{[x_k, x_{k+1}]} f\Big) = L(\tilde P, f)
+\end{aligned}
+$$
+since $[x_k, x_{k+1}] \subseteq [x_{n_i}, x_{n_{i+1}}]$, so the infimum over the smaller interval is larger. The double sum runs over every $k = 0, \dots, N-1$ exactly once.
+
+The statement for $U$ is similar, with the inequalities reversed. [$\square$]{style="float: right;"}
+:::
+
+::: {#lem-lower-upper}
+For any partitions $P, Q$ of $[a,b]$, $L(P, f) \leq U(Q, f)$. In particular, $\underline{\displaystyle\int}_a^b f \leq \overline{\displaystyle\int}_a^b f$.
+:::
+
+::: {.proof}
+Let $R = P \cup Q$, a refinement of both $P$ and $Q$. By the [lemma](#lem-refinement){.quarto-xref},
+$$
+L(P, f) \leq L(R, f) \leq U(R, f) \leq U(Q, f).
+$$
+Taking the sup over $P$ and the inf over $Q$, $\sup_P L(P, f) \leq \inf_Q U(Q, f)$. [$\square$]{style="float: right;"}
+:::
+
+Hence being Riemann integrable means that the lower integral is not strictly smaller than the upper integral. The following criterion makes this easier to check.
+
+::: {#prp-darboux-criterion name="Darboux criterion"}
+A bounded $f : [a,b] \to \mathbb{R}$ is Riemann integrable if and only if $\forall \varepsilon > 0$, $\exists$ a partition $P$ s.t.
+$$
+U(P, f) - L(P, f) < \varepsilon.
+$$
+:::
+
+::: {.proof}
+($\Rightarrow$) Let $I := \int_a^b f$ and $\varepsilon > 0$. By the definition of sup and inf, there are partitions $P_1, P_2$ s.t.
+$$
+L(P_1, f) > I - \tfrac{\varepsilon}{2}, \qquad U(P_2, f) < I + \tfrac{\varepsilon}{2}.
+$$
+Let $P = P_1 \cup P_2$. By the [lemma](#lem-refinement){.quarto-xref}, $L(P, f) \geq L(P_1, f)$ and $U(P, f) \leq U(P_2, f)$, so $U(P, f) - L(P, f) < \varepsilon$.
+
+($\Leftarrow$) Let $A = \{L(P, f) : P \text{ a partition}\}$ and $B = \{U(P, f) : P \text{ a partition}\}$. We know:
+
+1. $\forall a \in A$, $b \in B$, $a \leq b$ by the [lemma above](#lem-lower-upper){.quarto-xref}, so $\sup A \leq \inf B$.
+2. $\forall \varepsilon > 0$, $\exists\, a \in A$, $b \in B$ s.t. $a + \varepsilon > b$.
+
+By 2, $\inf B \leq b < a + \varepsilon \leq \sup A + \varepsilon$. Since this holds $\forall \varepsilon > 0$, $\inf B \leq \sup A$. Together with 1, $\sup A = \inf B$. [$\square$]{style="float: right;"}
+:::
+
+::: {#exm-dirichlet-integral name="Dirichlet function"}
+Let $f(x) = \begin{cases} 1, & x \in \mathbb{Q} \\ 0, & \text{otherwise} \end{cases}$ on $[0, 1]$. We compute the lower and upper integrals. For any partition $P$ of $[0,1]$:
+
+- $L(P, f) = 0$, since $\mathbb{R} \setminus \mathbb{Q}$ is dense, so every interval contains a point where $f = 0$.
+- $U(P, f) = 1$, since $\mathbb{Q}$ is [dense](../Real-Numbers/real-numbers.qmd#thm-density-of-q){.quarto-xref}, so
+  $$
+  U(P, f) = \sum_{i=1}^{N} (x_i - x_{i-1}) \cdot 1 = x_N - x_0 = 1 - 0 = 1.
+  $$
+
+Thus $\underline{\displaystyle\int}_0^1 f = 0$ and $\overline{\displaystyle\int}_0^1 f = 1$, so $f$ is not Riemann integrable. (Recall the [Dirichlet function](../Continuous-Functions/continuous-functions.qmd#dirichlet-function) is discontinuous everywhere.)
+:::
+
+## Continuous functions are Riemann integrable
+
+::: {#prp-continuous-integrable}
+Continuous functions are Riemann integrable. i.e. $C([a,b]) \subseteq R([a,b])$.
+:::
+
+::: {.proof}
+Let $f : [a,b] \to \mathbb{R}$ be continuous. Then $f$ is [bounded](../Continuous-Functions/continuous-functions.qmd#thm-bounded-on-interval){.quarto-xref}, so $U$ and $L$ are defined. By the [Darboux criterion](#prp-darboux-criterion){.quarto-xref}, we want to find, for any $\varepsilon > 0$, a partition $P$ s.t. $U(P, f) - L(P, f) < \varepsilon$.
+
+Take the evenly spaced partition $P_N$ with $x_i = a + \dfrac{i(b-a)}{N}$, $i = 0, \dots, N$.
+$$
+U(P_N, f) - L(P_N, f) = \sum_{i=0}^{N-1} \frac{b-a}{N} \Big(\sup_{[x_i, x_{i+1}]} f - \inf_{[x_i, x_{i+1}]} f\Big).
+$$
+We want each term in the bracket to be at most $\eta := \dfrac{\varepsilon}{2(b-a)}$.
+
+$f$ is [uniformly continuous](../Continuous-Functions/continuous-functions.qmd#thm-uniform-continuity-interval){.quarto-xref} on $[a,b]$. Let $\delta_\eta > 0$ be s.t. $\forall x, y \in [a,b]$, $|x - y| < \delta_\eta \Rightarrow |f(x) - f(y)| < \eta$. Choose $N$ s.t. $\dfrac{b-a}{N} < \delta_\eta$, i.e. $N > \dfrac{b-a}{\delta_\eta}$. Then any two points $x, y \in [x_i, x_{i+1}]$ have $|f(x) - f(y)| < \eta$, so
+$$
+\sup_{[x_i, x_{i+1}]} f - \inf_{[x_i, x_{i+1}]} f = \sup_{x, y \in [x_i, x_{i+1}]} \big(f(x) - f(y)\big) \leq \eta.
+$$
+Thus
+$$
+U(P_N, f) - L(P_N, f) \leq \sum_{i=0}^{N-1} \frac{b-a}{N}\, \eta = (b-a)\, \eta = \frac{\varepsilon}{2} < \varepsilon.
+$$
+[$\square$]{style="display: block; text-align: right;"}
+:::
+
+::: {.remark}
+In fact, a bounded function with finitely many discontinuities is also Riemann integrable. We will not need this.
+:::
+
+## Properties of the integral
+
+::: {#prp-monotonicity-integral name="Monotonicity"}
+Let $f, g : [a,b] \to \mathbb{R}$ be bounded. If $f(x) \leq g(x)$ for all $x \in [a,b]$, then
+$$
+\underline{\int}_a^b f \leq \underline{\int}_a^b g \quad \text{and} \quad \overline{\int}_a^b f \leq \overline{\int}_a^b g.
+$$
+:::
+
+::: {.proof}
+For every partition $P$ and every subinterval, $\inf f \leq \inf g$ and $\sup f \leq \sup g$, so $L(P, f) \leq L(P, g)$ and $U(P, f) \leq U(P, g)$. Take the sup over $P$ on the lower sums, and the inf over $P$ on the upper sums. [$\square$]{style="float: right;"}
+:::
+
+::: {#cor-bound-integral}
+If $f \in R([a,b])$ and $m \leq f(x) \leq M$ for all $x \in [a,b]$, then
+$$
+m(b - a) \leq \int_a^b f \leq M(b-a).
+$$
+:::
+
+::: {.proof}
+For a constant function $c$, $L(P, c) = U(P, c) = c \sum (x_{i+1} - x_i) = c(b-a)$ for every $P$, so $\int_a^b c = c(b-a)$. Apply [monotonicity](#prp-monotonicity-integral){.quarto-xref} with the constants $m$ and $M$. [$\square$]{style="float: right;"}
+:::
+
+Next we show that the integral is linear. We need a way to turn upper integrals into lower integrals.
+
+::: {#lem-negation}
+Let $f : [a,b] \to \mathbb{R}$ be bounded. Then
+$$
+\underline{\int}_a^b (-f) = -\overline{\int}_a^b f \quad \text{and} \quad \overline{\int}_a^b (-f) = -\underline{\int}_a^b f.
+$$
+:::
+
+::: {.proof}
+$\sup(-f) = -\inf f$ on every subinterval, so $U(P, -f) = -L(P, f)$. Then
+$$
+\overline{\int}_a^b (-f) = \inf_P U(P, -f) = \inf_P \big(-L(P, f)\big) = -\sup_P L(P, f) = -\underline{\int}_a^b f.
+$$
+The other equality follows by applying this to $-f$. [$\square$]{style="float: right;"}
+:::
+
+::: {#prp-linearity-integral name="Linearity"}
+Let $f, g : [a,b] \to \mathbb{R}$ be bounded. Then for any $\alpha \geq 0$,
+
+1. $\underline{\displaystyle\int}_a^b (\alpha f) = \alpha \underline{\displaystyle\int}_a^b f$ and $\overline{\displaystyle\int}_a^b (\alpha f) = \alpha \overline{\displaystyle\int}_a^b f$.
+2. $\underline{\displaystyle\int}_a^b (f+g) \geq \underline{\displaystyle\int}_a^b f + \underline{\displaystyle\int}_a^b g$, and $\overline{\displaystyle\int}_a^b (f+g) \leq \overline{\displaystyle\int}_a^b f + \overline{\displaystyle\int}_a^b g$.
+:::
+
+::: {.proof}
+1. For $\alpha \geq 0$, $\inf(\alpha f) = \alpha \inf f$ and $\sup(\alpha f) = \alpha \sup f$, so $L(P, \alpha f) = \alpha L(P, f)$ and $U(P, \alpha f) = \alpha U(P, f)$. Take the sup and the inf over $P$.
+
+2. We first do the lower integral. WTS
+   $$
+   \sup_P L(P, f+g) \geq \sup_P L(P, f) + \sup_P L(P, g).
+   $$
+
+   To show $\sup A \geq \sup B + \sup C$, it is enough to show: $\forall b \in B$, $c \in C$, $\exists\, a \in A$ s.t. $a \geq b + c$. Then $\sup A \geq a \geq b + c$, and taking the sup over $b$ and $c$ gives the claim.
+
+   So given partitions $P_f$ and $P_g$, we need another partition $P_{f+g}$ s.t. $L(P_{f+g}, f+g) \geq L(P_f, f) + L(P_g, g)$. (The partitions $P_f$ and $P_g$ may be different, so we pass to a common one.)
+
+   Let $P_{f+g} := P_f \cup P_g$. Since it is a [refinement](#lem-refinement){.quarto-xref} of both, $L(P_f, f) \leq L(P_{f+g}, f)$ and $L(P_g, g) \leq L(P_{f+g}, g)$. On each subinterval, $\inf (f+g) \geq \inf f + \inf g$ (the right-hand side has one more degree of freedom to choose the point), so $L(P, f+g) \geq L(P, f) + L(P, g)$ for every $P$. Then
+   $$
+   L(P_f, f) + L(P_g, g) \leq L(P_{f+g}, f) + L(P_{f+g}, g) \leq L(P_{f+g}, f+g).
+   $$
+
+   For the upper integral, use the [lemma](#lem-negation){.quarto-xref} and the lower integral inequality applied to $-f$ and $-g$:
+   $$
+   \begin{aligned}
+   \overline{\int}_a^b (f+g) &= -\underline{\int}_a^b \big(-(f+g)\big) = -\underline{\int}_a^b \big((-f) + (-g)\big) \\
+   &\leq -\left(\underline{\int}_a^b (-f) + \underline{\int}_a^b (-g)\right) = \overline{\int}_a^b f + \overline{\int}_a^b g.
+   \end{aligned}
+   $$
+   Hence the upper integral is subadditive. [$\square$]{style="float: right;"}
+:::
+
+::: {#cor-integral-linear}
+If $f, g$ are Riemann integrable, then so is $f + g$, and
+$$
+\int_a^b (f+g) = \int_a^b f + \int_a^b g.
+$$
+Moreover, $\int_a^b (\alpha f) = \alpha \int_a^b f$ for all $\alpha \in \mathbb{R}$.
+:::
+
+::: {.proof}
+By the [linearity](#prp-linearity-integral){.quarto-xref} and the [lemma](#lem-lower-upper){.quarto-xref},
+$$
+\underline{\int}_a^b (f+g) \geq \int_a^b f + \int_a^b g \geq \overline{\int}_a^b (f+g) \geq \underline{\int}_a^b (f+g),
+$$
+so all of these are equal. For $\alpha < 0$, the [negation lemma](#lem-negation){.quarto-xref} gives that $-f$ is Riemann integrable with $\int (-f) = -\int f$, and we combine with the case $\alpha \geq 0$. [$\square$]{style="float: right;"}
+:::
+
+::: {#exm-linearity-strict name="Sanity check"}
+The inequalities in the [linearity](#prp-linearity-integral){.quarto-xref} can be strict. Let $f$ be the [Dirichlet function](#exm-dirichlet-integral){.quarto-xref} on $[0,1]$, so $\underline{\int}_0^1 f = 0$ and $\overline{\int}_0^1 f = 1$. By the [negation lemma](#lem-negation){.quarto-xref}, $\underline{\int}_0^1 (-f) = -1$ and $\overline{\int}_0^1 (-f) = 0$. But $f + (-f) = 0$, so
+$$
+0 = \underline{\int}_0^1 (f - f) \geq \underline{\int}_0^1 f + \underline{\int}_0^1 (-f) = 0 + (-1) = -1,
+$$
+$$
+0 = \overline{\int}_0^1 (f - f) \leq \overline{\int}_0^1 f + \overline{\int}_0^1 (-f) = 1 + 0 = 1.
+$$
+:::
+
+::: {#prp-additivity name="Additivity"}
+Let $f : [a,c] \to \mathbb{R}$ be bounded and $a < b < c$. Then
+$$
+\underline{\int}_a^b f + \underline{\int}_b^c f = \underline{\int}_a^c f, \quad \text{and} \quad \overline{\int}_a^b f + \overline{\int}_b^c f = \overline{\int}_a^c f.
+$$
+:::
+
+::: {.proof}
+We do the lower integral.
+
+($\leq$) Given partitions $P_1$ of $[a,b]$ and $P_2$ of $[b,c]$, $P_3 = P_1 \cup P_2$ is a partition of $[a,c]$ containing $b$, and $L(P_3, f) = L(P_1, f) + L(P_2, f)$. So $L(P_1, f) + L(P_2, f) \leq \underline{\int}_a^c f$. Take the sup over $P_1$ and $P_2$.
+
+($\geq$) Given a partition $P$ of $[a,c]$, it may not contain $b$, but adding a point only makes $L$ larger. Let $\tilde P = P \cup \{b\}$. Then $\tilde P$ splits into partitions $\tilde P_1$ of $[a,b]$ and $\tilde P_2$ of $[b,c]$, and
+$$
+L(P, f) \leq L(\tilde P, f) = L(\tilde P_1, f) + L(\tilde P_2, f) \leq \underline{\int}_a^b f + \underline{\int}_b^c f.
+$$
+Take the sup over $P$.
+
+The upper integral is similar. [$\square$]{style="float: right;"}
+:::
+
+::: {#cor-additivity-integral}
+Let $f : [a,c] \to \mathbb{R}$ be bounded and $a < b < c$. Then $f$ is Riemann integrable on $[a,c]$ if and only if it is Riemann integrable on $[a,b]$ and on $[b,c]$, and in that case
+$$
+\int_a^c f = \int_a^b f + \int_b^c f.
+$$
+:::
+
+::: {.proof}
+Write $\underline{I}_{[\cdot]}$ and $\overline{I}_{[\cdot]}$ for the lower and upper integrals over an interval. By [additivity](#prp-additivity){.quarto-xref},
+$$
+\underline{I}_{[a,c]} = \underline{I}_{[a,b]} + \underline{I}_{[b,c]} \leq \overline{I}_{[a,b]} + \overline{I}_{[b,c]} = \overline{I}_{[a,c]}
+$$
+by the [lemma](#lem-lower-upper){.quarto-xref} on each piece. If $f$ is integrable on $[a,c]$, then the two ends are equal, so both inequalities $\underline{I}_{[a,b]} \leq \overline{I}_{[a,b]}$ and $\underline{I}_{[b,c]} \leq \overline{I}_{[b,c]}$ are equalities. Conversely, if both pieces are integrable, then the two ends are equal. [$\square$]{style="float: right;"}
+:::
+
+Convention: $\displaystyle\int_a^a f := 0$, and for $a < b$, $\displaystyle\int_b^a f := -\int_a^b f$. With this convention, $\int_a^c f = \int_a^b f + \int_b^c f$ holds for $a, b, c$ in any order.
+
+## The Fundamental Theorem of Calculus
+
+There are two ways to combine differentiation and integration. "Differentiate, then integrate":
+
+::: {#thm-ftc1 name="Fundamental Theorem of Calculus, I"}
+Let $F : [a,b] \to \mathbb{R}$ be continuous, and differentiable on $(a,b)$. Let $f : [a,b] \to \mathbb{R}$ be Riemann integrable with $F'(x) = f(x)$ for all $x \in (a,b)$. Then
+$$
+F(b) - F(a) = \int_a^b f.
+$$
+:::
+
+::: {.proof}
+Take any partition $a = x_0 < \dots < x_N = b$. Then
+$$
+F(b) - F(a) = \sum_{i=0}^{N-1} \big[F(x_{i+1}) - F(x_i)\big].
+$$
+By the [MVT](../Derivative/derivative.qmd#thm-mvt){.quarto-xref} on each $[x_i, x_{i+1}]$, there is a $y_i \in (x_i, x_{i+1})$ s.t.
+$$
+\frac{F(x_{i+1}) - F(x_i)}{x_{i+1} - x_i} = F'(y_i) = f(y_i),
+$$
+so $F(b) - F(a) = \sum_{i=0}^{N-1} (x_{i+1} - x_i)\, f(y_i)$. Since $f(y_i)$ is between $\inf_{[x_i, x_{i+1}]} f$ and $\sup_{[x_i, x_{i+1}]} f$,
+$$
+L(P, f) \leq F(b) - F(a) \leq U(P, f).
+$$
+Take the sup over $P$ on the left and the inf over $P$ on the right:
+$$
+\underline{\int}_a^b f \leq F(b) - F(a) \leq \overline{\int}_a^b f.
+$$
+Since $f$ is Riemann integrable, $F(b) - F(a) = \displaystyle\int_a^b f$. [$\square$]{style="float: right;"}
+:::
+
+"Integrate, then differentiate":
+
+::: {#thm-ftc2 name="Fundamental Theorem of Calculus, II"}
+Let $f : [a,b] \to \mathbb{R}$ be Riemann integrable. Define $F(x) := \displaystyle\int_a^x f(t)\, dt$. Then
+
+1. $F$ is continuous.
+2. If $f$ is continuous at $x \in (a,b)$, then $F$ is differentiable at $x$ with $F'(x) = f(x)$.
+:::
+
+(By [additivity](#cor-additivity-integral){.quarto-xref}, $f$ is Riemann integrable on $[a,x]$ for every $x$, so $F$ is defined.)
+
+::: {.proof}
+1. Let $x, y \in [a,b]$ with $y \leq x$. By additivity,
+   $$
+   F(x) - F(y) = \int_a^x f - \int_a^y f = \int_y^x f.
+   $$
+   Let $M := \sup_{[a,b]} |f|$, which is finite since $f$ is bounded. Since $-M \leq f \leq M$, the [bound](#cor-bound-integral){.quarto-xref} gives $-M(x-y) \leq F(x) - F(y) \leq M(x-y)$, i.e.
+   $$
+   |F(x) - F(y)| \leq M\,|x - y|.
+   $$
+   Given $\varepsilon > 0$, let $\delta = \dfrac{\varepsilon}{M+1}$. Then $|x - y| < \delta \Rightarrow |F(x) - F(y)| < \varepsilon$. So $F$ is (uniformly) continuous.
+
+2. Let $f$ be continuous at $x \in (a,b)$, and $\varepsilon > 0$. There is a $\delta > 0$ s.t. $(x - \delta, x + \delta) \subseteq (a,b)$ and
+   $$
+   |y - x| < \delta \Rightarrow f(x) - \varepsilon < f(y) < f(x) + \varepsilon.
+   $$
+   Let $0 < |y - x| < \delta$. If $y > x$, then by additivity and the [bound](#cor-bound-integral){.quarto-xref} on $[x, y]$,
+   $$
+   (f(x) - \varepsilon)(y - x) \leq F(y) - F(x) = \int_x^y f \leq (f(x) + \varepsilon)(y - x).
+   $$
+   If $y < x$, then $F(x) - F(y) = \int_y^x f$ is between $(f(x) - \varepsilon)(x - y)$ and $(f(x) + \varepsilon)(x - y)$. In both cases, after dividing,
+   $$
+   f(x) - \varepsilon \leq \frac{F(y) - F(x)}{y - x} \leq f(x) + \varepsilon.
+   $$
+   Thus $\displaystyle\lim_{y \to x} \frac{F(y) - F(x)}{y - x} = f(x)$. [$\square$]{style="float: right;"}
+:::
+
+## Change of variables
+
+::: {#thm-change-of-variables name="Change of variables"}
+Let $g \in C^1(I)$ on an open interval $I \supseteq [a,b]$, and let $h$ be a continuous function on an open interval $J \supseteq g([a,b])$. Then
+$$
+\int_a^b h(g(x))\, g'(x)\, dx = \int_{g(a)}^{g(b)} h(u)\, du.
+$$
+:::
+
+(i.e. the chain rule form, with $h = f'$: $\int_a^b f'(g(x))\, g'(x)\, dx = \int_{g(a)}^{g(b)} f'(u)\, du$.)
+
+::: {.proof}
+Define
+$$
+H(t) := \int_{g(a)}^t h(u)\, du, \quad t \in J.
+$$
+By [FTC II](#thm-ftc2){.quarto-xref}, since $h$ is continuous, $H'(t) = h(t)$ for all $t \in J$. (Around $t$, $H$ differs from $s \mapsto \int_\alpha^s h$ by a constant, for a closed interval $[\alpha, \beta] \subseteq J$ containing $g(a)$ with $t$ in its interior.)
+
+Now let $G(x) := H(g(x))$ for $x \in [a,b]$. $G$ is continuous, and by the [chain rule](../Derivative/derivative.qmd#thm-chain-rule){.quarto-xref}, for $x \in (a,b)$,
+$$
+G'(x) = H'(g(x))\, g'(x) = h(g(x))\, g'(x).
+$$
+The function $x \mapsto h(g(x))\, g'(x)$ is continuous, hence [Riemann integrable](#prp-continuous-integrable){.quarto-xref}. By [FTC I](#thm-ftc1){.quarto-xref},
+$$
+G(b) - G(a) = \int_a^b h(g(x))\, g'(x)\, dx.
+$$
+Finally, $G(a) = H(g(a)) = \int_{g(a)}^{g(a)} h = 0$ and, by the definition of $H$, $G(b) = H(g(b)) = \int_{g(a)}^{g(b)} h(u)\, du$. [$\square$]{style="float: right;"}
+:::
+
+(By the convention $\int_b^a = -\int_a^b$, the formula also holds if $a > b$.)
+
+::: {#exm-log name="$\log(xy) = \log x + \log y$"}
+Define, for $x > 0$, $\log(x) := \displaystyle\int_1^x \frac{1}{t}\, dt$. By [FTC II](#thm-ftc2){.quarto-xref}, $\log'(x) = \dfrac1x$ on $(0, \infty)$. We show that $\log(xy) = \log(x) + \log(y)$ for $x, y > 0$.
+:::
+
+::: {.proof}
+By additivity,
+$$
+\log(xy) = \int_1^{xy} \frac{1}{t}\, dt = \int_1^x \frac{1}{t}\, dt + \int_x^{xy} \frac{1}{t}\, dt.
+$$
+For the second term, we want to use the [change of variables](#thm-change-of-variables){.quarto-xref} with $h(u) = \dfrac1u$ on $J = (0, \infty)$, and some $g$ s.t. $h(g(t))\, g'(t) = \dfrac1t$. Let $g(t) = xt$. Then $g'(t) = x$ and
+$$
+h(g(t))\, g'(t) = \frac{1}{xt} \cdot x = \frac1t.
+$$
+Since $g(1) = x$ and $g(y) = xy$,
+$$
+\int_x^{xy} \frac{1}{u}\, du = \int_{g(1)}^{g(y)} h(u)\, du = \int_1^y h(g(t))\, g'(t)\, dt = \int_1^y \frac{1}{t}\, dt.
+$$
+Thus $\log(xy) = \log(x) + \log(y)$. [$\square$]{style="float: right;"}
+:::
+
+## Riemann sums
+
+How well do the upper and lower sums approximate the integral when the partition is fine?
+
+::: {#def-mesh-size name="Mesh size"}
+The mesh size of a partition $P = \{x_0, \dots, x_N\}$ is
+$$
+\|P\| := \max\{x_{i+1} - x_i : i = 0, 1, \dots, N-1\},
+$$
+i.e. the size of the largest gap.
+:::
+
+::: {#lem-mesh-size}
+If $f : [a,b] \to \mathbb{R}$ is Riemann integrable, then for every $\varepsilon > 0$ there is a $\delta > 0$ s.t. if $P$ is a partition with $\|P\| < \delta$, then
+$$
+U(P, f) - L(P, f) \leq \varepsilon.
+$$
+:::
+
+::: {.proof}
+Let $M := \sup_{[a,b]} f - \inf_{[a,b]} f$. If $M = 0$, then $f$ is constant and $U(P, f) = L(P, f)$ for all $P$.
+
+Otherwise, by the [Darboux criterion](#prp-darboux-criterion){.quarto-xref}, there is a partition $P_0 = \{t_0, \dots, t_m\}$ with
+$$
+U(P_0, f) - L(P_0, f) < \frac{\varepsilon}{2}.
+$$
+Let $\delta := \dfrac{\varepsilon}{4mM}$.
+
+Take any partition $P$ with $\|P\| < \delta$, and let $\tilde P = P \cup P_0$. Since $\tilde P$ is a refinement of $P_0$, by the [lemma](#lem-refinement){.quarto-xref},
+$$
+U(\tilde P, f) - L(\tilde P, f) \leq U(P_0, f) - L(P_0, f) < \frac{\varepsilon}{2}.
+$$
+
+Going from $P$ to $\tilde P$, we added at most $m - 1$ points ($t_1, \dots, t_{m-1}$). So there are at most $m-1$ intervals of $P$ where the sums change. On such an interval $[x_i, x_{i+1}]$, the contribution to $U(P, f)$ is $(x_{i+1} - x_i) \sup f$, and after adding points it is still at least $(x_{i+1} - x_i) \inf f$. Since $\sup f - \inf f \leq M$ and $x_{i+1} - x_i < \delta$, the contribution changes by at most $M\delta$. Thus
+$$
+U(P, f) - U(\tilde P, f) \leq mM\delta \quad \text{and} \quad L(\tilde P, f) - L(P, f) \leq mM\delta.
+$$
+Therefore
+$$
+\begin{aligned}
+U(P, f) - L(P, f) &= \big[U(P, f) - U(\tilde P, f)\big] + \big[U(\tilde P, f) - L(\tilde P, f)\big] \\
+&\quad + \big[L(\tilde P, f) - L(P, f)\big] \\
+&\leq mM\delta + \frac{\varepsilon}{2} + mM\delta = \varepsilon.
+\end{aligned}
+$$
+[$\square$]{style="display: block; text-align: right;"}
+:::
+
+::: {#prp-riemann-sums name="Riemann sums"}
+Let $f : [a,b] \to \mathbb{R}$ be Riemann integrable. For each $n$, let $x_i^n$ be a point in the $i$-th block, i.e.
+$$
+a + \frac{(i-1)(b-a)}{n} \leq x_i^n \leq a + \frac{i(b-a)}{n}.
+$$
+Then
+$$
+\lim_{n \to \infty} \sum_{i=1}^{n} \left(\frac{b-a}{n}\right) f(x_i^n) = \int_a^b f(x)\, dx.
+$$
+:::
+
+::: {.proof}
+Let $P_n := \left\{a,\ a + \frac{b-a}{n},\ a + \frac{2(b-a)}{n},\ \dots,\ b\right\}$. Since $f(x_i^n)$ is between the $\inf$ and $\sup$ of $f$ on the $i$-th block,
+$$
+L(P_n, f) \leq \sum_{i=1}^{n} \left(\frac{b-a}{n}\right) f(x_i^n) \leq U(P_n, f).
+$$
+Also $L(P_n, f) \leq \int_a^b f \leq U(P_n, f)$. So the sum and the integral are both in an interval of length $U(P_n, f) - L(P_n, f)$, and
+$$
+\left|\sum_{i=1}^{n} \left(\frac{b-a}{n}\right) f(x_i^n) - \int_a^b f\right| \leq U(P_n, f) - L(P_n, f).
+$$
+Since $\|P_n\| = \dfrac{b-a}{n} \to 0$, the right-hand side $\to 0$ by the [mesh size lemma](#lem-mesh-size){.quarto-xref}. [$\square$]{style="float: right;"}
+:::
+
+Sums of this form are called Riemann sums. For example, taking $x_i^n$ to be the left endpoint of each block gives
+$$
+\sum_{i=1}^{n} \left(\frac{b-a}{n}\right) f\!\left(a + \frac{(i-1)(b-a)}{n}\right) \longrightarrow \int_a^b f.
+$$

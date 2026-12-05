@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; Derivative – Real Analysis</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../Riemann-Integral/riemann-integral.html" rel="next">
+<link href="../Continuous-Functions/continuous-functions.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-4e53ae900c1b057c5051123e6d4b2ab7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Derivative/derivative.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Derivative</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Real Analysis</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Contents</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Sets/sets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Sets</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Real-Numbers/real-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Real Numbers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Sequences-Series/sequences-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sequences and Series</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Continuous-Functions/continuous-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Continuous Functions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Derivative/derivative.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Derivative</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Riemann-Integral/riemann-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Riemann Integral</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-derivative" id="toc-the-derivative" class="nav-link active" data-scroll-target="#the-derivative"><span class="header-section-number">5.1</span> The derivative</a></li>
+  <li><a href="#computational-tools" id="toc-computational-tools" class="nav-link" data-scroll-target="#computational-tools"><span class="header-section-number">5.2</span> Computational tools</a></li>
+  <li><a href="#mean-value-theorem" id="toc-mean-value-theorem" class="nav-link" data-scroll-target="#mean-value-theorem"><span class="header-section-number">5.3</span> Mean value theorem</a></li>
+  <li><a href="#monotonicity" id="toc-monotonicity" class="nav-link" data-scroll-target="#monotonicity"><span class="header-section-number">5.4</span> Monotonicity</a></li>
+  <li><a href="#taylors-theorem" id="toc-taylors-theorem" class="nav-link" data-scroll-target="#taylors-theorem"><span class="header-section-number">5.5</span> Taylor’s theorem</a>
+  <ul class="collapse">
+  <li><a href="#a-strict-local-minimum" id="toc-a-strict-local-minimum" class="nav-link" data-scroll-target="#a-strict-local-minimum"><span class="header-section-number">5.5.1</span> A strict local minimum</a></li>
+  <li><a href="#the-exponential-function" id="toc-the-exponential-function" class="nav-link" data-scroll-target="#the-exponential-function"><span class="header-section-number">5.5.2</span> The exponential function</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Derivative</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-derivative" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="the-derivative"><span class="header-section-number">5.1</span> The derivative</h2>
+<p>Throughout, <span class="math inline">\(I\)</span> denotes an open interval.</p>
+<div id="def-derivative" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5.1 (Derivative)</strong></span> Given a function <span class="math inline">\(f : I \to \mathbb{R}\)</span>, the derivative of <span class="math inline">\(f\)</span> at <span class="math inline">\(x \in I\)</span> is <span class="math display">\[
+f'(x) := \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
+\]</span> whenever the limit exists. The quotient <span class="math inline">\(\dfrac{f(x+h) - f(x)}{h}\)</span> is called the difference quotient.</p>
+<p>If the limit exists, <span class="math inline">\(f\)</span> is differentiable at <span class="math inline">\(x\)</span>. If <span class="math inline">\(f\)</span> is differentiable at every <span class="math inline">\(x \in I\)</span>, we say <span class="math inline">\(f\)</span> is differentiable on <span class="math inline">\(I\)</span>, and we obtain a function <span class="math inline">\(f' : I \to \mathbb{R}\)</span>.</p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>The limit is a <a href="../Continuous-Functions/continuous-functions.html#def-limit-of-function" class="quarto-xref">limit of a function</a> in the variable <span class="math inline">\(h\)</span>, where <span class="math inline">\(h\)</span> ranges over <span class="math inline">\(\{h \neq 0 : x + h \in I\}\)</span>. Since <span class="math inline">\(I\)</span> is open, <span class="math inline">\(0\)</span> is a cluster point of this set.</p>
+</div>
+<p>The derivative is the slope of the best linear approximation to <span class="math inline">\(f\)</span> at <span class="math inline">\(x\)</span>. This means that <span class="math display">\[
+f(x+h) = f(x) + h \cdot f'(x) + E(x,h)
+\]</span> where <span class="math inline">\(E(x,h)\)</span> is the error, and by the definition of the derivative, <span class="math display">\[
+\frac{E(x,h)}{h} = \frac{f(x+h) - f(x)}{h} - f'(x) \longrightarrow 0 \quad \text{as } h \to 0.
+\]</span></p>
+<p>i.e.&nbsp;the error goes to <span class="math inline">\(0\)</span> even after dividing by <span class="math inline">\(h\)</span>. We make “best” precise: the error made by the linear approximation goes to <span class="math inline">\(0\)</span> in comparison to the error of any other line.</p>
+<div id="prp-best-linear-approximation" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 5.2 (Best linear approximation)</strong></span> Let <span class="math inline">\(f\)</span> be differentiable at <span class="math inline">\(x_0\)</span> and let <span class="math inline">\(L(x) := f(x_0) + f'(x_0)(x - x_0)\)</span>. If <span class="math inline">\(\tilde L(x) = mx + b\)</span> is any other line, <span class="math inline">\(\tilde L \neq L\)</span>, then <span class="math display">\[
+\lim_{x \to x_0} \frac{|f(x) - L(x)|}{|f(x) - \tilde L(x)|} = 0.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(E(x) := f(x) - L(x)\)</span>. By the definition of the derivative, <span class="math inline">\(\dfrac{E(x)}{x - x_0} \to 0\)</span> as <span class="math inline">\(x \to x_0\)</span>, so also <span class="math inline">\(E(x) \to 0\)</span>.</p>
+<p>Write <span class="math inline">\(\tilde L(x) = f(x_0) + c + m(x - x_0)\)</span> where <span class="math inline">\(c := \tilde L(x_0) - f(x_0)\)</span>. Then <span class="math display">\[
+f(x) - \tilde L(x) = E(x) + (f'(x_0) - m)(x - x_0) - c.
+\]</span></p>
+<ul>
+<li>If <span class="math inline">\(c \neq 0\)</span>: the denominator <span class="math inline">\(|f(x) - \tilde L(x)| \to |c| \neq 0\)</span>, while the numerator <span class="math inline">\(|E(x)| \to 0\)</span>.</li>
+<li>If <span class="math inline">\(c = 0\)</span>: then <span class="math inline">\(m \neq f'(x_0)\)</span>, since <span class="math inline">\(\tilde L \neq L\)</span>. Dividing the numerator and the denominator by <span class="math inline">\(|x - x_0|\)</span>, <span class="math display">\[
+\frac{|f(x) - L(x)|}{|f(x) - \tilde L(x)|} = \frac{\left|\frac{E(x)}{x - x_0}\right|}{\left|\frac{E(x)}{x - x_0} + f'(x_0) - m\right|} \longrightarrow \frac{0}{|f'(x_0) - m|} = 0.
+\]</span></li>
+</ul>
+<p>In both cases the denominator is nonzero for <span class="math inline">\(x \neq x_0\)</span> close to <span class="math inline">\(x_0\)</span>, and the ratio <span class="math inline">\(\to 0\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div id="thm-differentiable-continuous" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5.3</strong></span> If <span class="math inline">\(f\)</span> is differentiable at <span class="math inline">\(x\)</span>, then <span class="math inline">\(f\)</span> is continuous at <span class="math inline">\(x\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>WTS <span class="math inline">\(\lim\limits_{h \to 0} f(x+h) = f(x)\)</span>, which is equivalent to <span class="math inline">\(\lim\limits_{h \to 0} \big(f(x+h) - f(x)\big) = 0\)</span>.</p>
+<p>We know that <span class="math inline">\(\lim\limits_{h \to 0} h = 0\)</span> and <span class="math inline">\(\lim\limits_{h \to 0} \dfrac{f(x+h) - f(x)}{h} = f'(x)\)</span>. Using the limit of a product, <span class="math display">\[
+\lim_{h \to 0} h \cdot \frac{f(x+h) - f(x)}{h} = 0 \cdot f'(x) = 0
+\]</span> <span class="math display">\[
+\Rightarrow \lim_{h \to 0} \big(f(x+h) - f(x)\big) = 0.
+\]</span> <span style="display: block; text-align: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div id="exm-derivative-basic" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5.4</strong></span> &nbsp;</p>
+<ol type="1">
+<li><span class="math inline">\(f(x) = c\)</span>: <span class="math inline">\(\ f'(x) = \displaystyle\lim_{h \to 0} \frac{c - c}{h} = 0\)</span>.</li>
+<li><span class="math inline">\(f(x) = x\)</span>: <span class="math inline">\(\ f'(x) = \displaystyle\lim_{h \to 0} \frac{(x+h) - x}{h} = 1\)</span>.</li>
+<li><span class="math inline">\(f(x) = mx + c\)</span>: <span class="math inline">\(\ f'(x) = \displaystyle\lim_{h \to 0} \frac{\big(m(x+h) + c\big) - (mx + c)}{h} = m\)</span>.</li>
+</ol>
+</div>
+</section>
+<section id="computational-tools" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="computational-tools"><span class="header-section-number">5.2</span> Computational tools</h2>
+<div id="prp-linearity-derivative" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 5.5 (Linearity)</strong></span> Let <span class="math inline">\(f, g\)</span> be differentiable at <span class="math inline">\(x\)</span>. Then</p>
+<ol type="1">
+<li><span class="math inline">\((f + g)'(x) = f'(x) + g'(x)\)</span>.</li>
+<li><span class="math inline">\((\alpha f)'(x) = \alpha f'(x)\)</span> for all <span class="math inline">\(\alpha \in \mathbb{R}\)</span>.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Recall <span class="math inline">\((f+g)(x) := f(x) + g(x)\)</span>.</p>
+<ol type="1">
+<li><span class="math display">\[
+\begin{aligned}
+(f+g)'(x) &amp;= \lim_{h \to 0} \frac{(f+g)(x+h) - (f+g)(x)}{h} \\
+&amp;= \lim_{h \to 0} \frac{f(x+h) - f(x)}{h} + \frac{g(x+h) - g(x)}{h} \\
+&amp;= f'(x) + g'(x).
+\end{aligned}
+\]</span></li>
+<li><span class="math inline">\((\alpha f)'(x) = \displaystyle\lim_{h \to 0} \alpha \cdot \frac{f(x+h) - f(x)}{h} = \alpha f'(x)\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></li>
+</ol>
+</div>
+<div id="thm-product-rule" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5.6 (Product rule)</strong></span> Let <span class="math inline">\(f, g\)</span> be differentiable at <span class="math inline">\(x\)</span>. Then <span class="math inline">\(fg\)</span> is also differentiable at <span class="math inline">\(x\)</span>, and <span class="math display">\[
+(fg)'(x) = f'(x)\, g(x) + f(x)\, g'(x).
+\]</span></p>
+</div>
+<div style="text-align: center; margin: 1.2rem 0;">
+<svg viewbox="0 0 340 210" width="340" role="img" aria-label="Rectangle with sides f(x), g(x) growing to f(x+h), g(x+h)" style="font-family: inherit; font-size: 12px;">
+  <rect x="60" y="80" width="130" height="90" fill="rgba(61,95,128,0.12)" stroke="#2b2925"></rect>
+  <rect x="190" y="80" width="56" height="90" fill="rgba(154,107,63,0.28)" stroke="#2b2925"></rect>
+  <rect x="60" y="40" width="186" height="40" fill="rgba(154,107,63,0.14)" stroke="#2b2925"></rect>
+  <rect x="190" y="40" width="56" height="40" fill="none" stroke="#2b2925" stroke-dasharray="3 3"></rect>
+  <text x="125" y="130" text-anchor="middle">f(x) g(x)</text>
+  <text x="125" y="64" text-anchor="middle">Δg · f(x+h)</text>
+  <text x="218" y="128" text-anchor="middle" transform="rotate(-90 218 128)">Δf · g(x)</text>
+  <text x="218" y="64" text-anchor="middle" style="font-size: 10px;">Δf Δg</text>
+  <line x1="60" y1="182" x2="190" y2="182" stroke="#2b2925"></line>
+  <text x="125" y="198" text-anchor="middle">f(x)</text>
+  <line x1="60" y1="28" x2="246" y2="28" stroke="#2b2925"></line>
+  <text x="153" y="20" text-anchor="middle">f(x+h)</text>
+  <line x1="50" y1="80" x2="50" y2="170" stroke="#2b2925"></line>
+  <text x="44" y="128" text-anchor="end">g(x)</text>
+  <line x1="258" y1="40" x2="258" y2="170" stroke="#2b2925"></line>
+  <text x="264" y="108" text-anchor="start">g(x+h)</text>
+</svg>
+<div style="font-size: 0.9em;">Δf := f(x+h) − f(x), &nbsp; Δg := g(x+h) − g(x)</div>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The increase in area is the sum of the two strips, <span class="math display">\[
+\begin{aligned}
+(fg)(x+h) - (fg)(x) &amp;= \big[f(x+h) - f(x)\big]\, g(x) \\
+&amp;\quad + \big[g(x+h) - g(x)\big]\, f(x+h).
+\end{aligned}
+\]</span> Dividing by <span class="math inline">\(h\)</span>, <span class="math display">\[
+\begin{aligned}
+\frac{(fg)(x+h) - (fg)(x)}{h} &amp;= \frac{f(x+h) - f(x)}{h}\, g(x) \\
+&amp;\quad + \frac{g(x+h) - g(x)}{h}\, f(x+h).
+\end{aligned}
+\]</span> As <span class="math inline">\(h \to 0\)</span>, the first term <span class="math inline">\(\to f'(x)\, g(x)\)</span>. For the second term, <span class="math inline">\(\dfrac{g(x+h) - g(x)}{h} \to g'(x)\)</span> and <span class="math inline">\(f(x+h) \to f(x)\)</span> since <span class="math inline">\(f\)</span> is <a href="#thm-differentiable-continuous" class="quarto-xref">continuous at <span class="math inline">\(x\)</span></a>. Thus the second term <span class="math inline">\(\to g'(x)\, f(x)\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div id="thm-chain-rule" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5.7 (Chain rule)</strong></span> Let <span class="math inline">\(g\)</span> be differentiable at <span class="math inline">\(x\)</span> and <span class="math inline">\(f\)</span> be differentiable at <span class="math inline">\(g(x)\)</span>. Then <span class="math inline">\(f \circ g\)</span> is differentiable at <span class="math inline">\(x\)</span>, and <span class="math display">\[
+(f \circ g)'(x) = f'(g(x))\, g'(x).
+\]</span></p>
+</div>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Intuition
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="math inline">\(f(y + k) \approx f(y) + f'(y)\, k\)</span>.</li>
+<li>Applying linear approximations gives us the chain rule: <span class="math display">\[
+f(g(x+h)) \approx f(g(x)) + f'(g(x))\, g'(x)\, h.
+\]</span></li>
+</ul>
+</div>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For a point <span class="math inline">\(y\)</span>, define <span class="math display">\[
+u_y(k) := \begin{cases} \dfrac{f(y+k) - f(y)}{k}, &amp; k \neq 0 \\[2mm] f'(y), &amp; k = 0 \end{cases}
+\qquad
+v_x(h) := \begin{cases} \dfrac{g(x+h) - g(x)}{h}, &amp; h \neq 0 \\[2mm] g'(x), &amp; h = 0. \end{cases}
+\]</span> <span class="math inline">\(u_y\)</span> is continuous at <span class="math inline">\(k = 0\)</span> (when <span class="math inline">\(y = g(x)\)</span>) and <span class="math inline">\(v_x\)</span> is continuous at <span class="math inline">\(h = 0\)</span>, by the definition of the derivative. Also, for all <span class="math inline">\(k\)</span> and <span class="math inline">\(h\)</span> (including <span class="math inline">\(0\)</span>), <span class="math display">\[
+f(y + k) - f(y) = u_y(k)\, k \qquad \text{and} \qquad g(x+h) - g(x) = v_x(h)\, h.
+\]</span></p>
+<p>Put <span class="math inline">\(y = g(x)\)</span> and <span class="math inline">\(k = g(x+h) - g(x)\)</span>. Then, for <span class="math inline">\(h \neq 0\)</span>, <span class="math display">\[
+\begin{aligned}
+\frac{f(g(x+h)) - f(g(x))}{h} &amp;= \frac{u_{g(x)}\big(g(x+h) - g(x)\big)\, \big(g(x+h) - g(x)\big)}{h} \\
+&amp;= u_{g(x)}\big(g(x+h) - g(x)\big)\; v_x(h).
+\end{aligned}
+\]</span></p>
+<p>As <span class="math inline">\(h \to 0\)</span>, <span class="math inline">\(g(x+h) - g(x) \to 0\)</span> since <span class="math inline">\(g\)</span> is <a href="#thm-differentiable-continuous" class="quarto-xref">continuous at <span class="math inline">\(x\)</span></a>. As <span class="math inline">\(u_{g(x)}\)</span> is continuous at <span class="math inline">\(0\)</span>, <span class="math inline">\(u_{g(x)}\big(g(x+h) - g(x)\big) \to u_{g(x)}(0) = f'(g(x))\)</span>. Also <span class="math inline">\(v_x(h) \to v_x(0) = g'(x)\)</span>. Hence the limit of the product is <span class="math inline">\(f'(g(x))\, g'(x)\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div id="prp-power-rule" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 5.8 (Power rule)</strong></span> For all <span class="math inline">\(n \in \mathbb{N}\)</span>, <span class="math inline">\((x^n)' = n x^{n-1}\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By induction. For <span class="math inline">\(n = 1\)</span>, <span class="math inline">\((x)' = 1 = 1 \cdot x^0\)</span> by <a href="#exm-derivative-basic" class="quarto-xref">the example above</a>.</p>
+<p>Suppose <span class="math inline">\((x^n)' = n x^{n-1}\)</span>. Use the <a href="#thm-product-rule" class="quarto-xref">product rule</a> with <span class="math inline">\(f = x^n\)</span> and <span class="math inline">\(g = x\)</span>: <span class="math display">\[
+\begin{aligned}
+(x^{n+1})' &amp;= (x^n)'\, x + x'\, x^n \\
+&amp;= (x^n)'\, x + x^n \\
+&amp;= (n x^{n-1})\, x + x^n &amp;&amp; [\text{induction hypothesis}] \\
+&amp;= (n+1)\, x^n.
+\end{aligned}
+\]</span> <span style="display: block; text-align: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<p>By linearity (for finite sums), the derivative of a polynomial is <span class="math display">\[
+(a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0)' = n a_n x^{n-1} + (n-1) a_{n-1} x^{n-2} + \dots + a_1.
+\]</span></p>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>Linearity only applies to finite sums. For a power series <span class="math inline">\(\sum_{n=0}^\infty a_n x^n\)</span>, differentiating term by term needs an additional argument (uniform convergence), so we do not use it here.</p>
+</div>
+<p>First we compute the derivative of <span class="math inline">\(\varphi(x) = \dfrac{1}{x}\)</span>, <span class="math inline">\(x \neq 0\)</span>: <span class="math display">\[
+\varphi'(x) = \lim_{h \to 0} \frac{\frac{1}{x+h} - \frac{1}{x}}{h} = \lim_{h \to 0} \frac{-h}{h\, x(x+h)} = \lim_{h \to 0} \frac{-1}{x(x+h)} = \frac{-1}{x^2}.
+\]</span></p>
+<div id="prp-quotient-rule" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 5.9 (Quotient rule)</strong></span> Let <span class="math inline">\(f, g\)</span> be differentiable at <span class="math inline">\(x\)</span>, and <span class="math inline">\(g(x) \neq 0\)</span>. Then <span class="math display">\[
+\left(\frac{f}{g}\right)'(x) = \frac{g(x)\, f'(x) - f(x)\, g'(x)}{\big(g(x)\big)^2}.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><span class="math inline">\(\dfrac{f(x)}{g(x)} = f(x) \cdot \dfrac{1}{g(x)}\)</span>, which allows us to apply the product and chain rules. Since <span class="math inline">\(g\)</span> is continuous at <span class="math inline">\(x\)</span> and <span class="math inline">\(g(x) \neq 0\)</span>, <span class="math inline">\(g \neq 0\)</span> near <span class="math inline">\(x\)</span>, so the quotient is defined near <span class="math inline">\(x\)</span>.</p>
+<p>Let <span class="math inline">\(\varphi(y) = \dfrac1y\)</span>, so <span class="math inline">\(\dfrac{1}{g} = \varphi \circ g\)</span>. Then, by the <a href="#thm-chain-rule" class="quarto-xref">chain rule</a> (<span class="math inline">\(\varphi\)</span> is differentiable at <span class="math inline">\(g(x) \neq 0\)</span>), <span class="math display">\[
+\left(\frac{1}{g}\right)'(x) = \varphi'(g(x))\, g'(x) = \frac{-1}{\big(g(x)\big)^2}\, g'(x).
+\]</span> By the <a href="#thm-product-rule" class="quarto-xref">product rule</a>, <span class="math display">\[
+\begin{aligned}
+\left(\frac{f}{g}\right)'(x) &amp;= f(x) \left(\frac{-1}{\big(g(x)\big)^2}\, g'(x)\right) + \frac{1}{g(x)}\, f'(x) \\
+&amp;= \frac{g(x)\, f'(x) - f(x)\, g'(x)}{\big(g(x)\big)^2}.
+\end{aligned}
+\]</span> <span style="display: block; text-align: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+</section>
+<section id="mean-value-theorem" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="mean-value-theorem"><span class="header-section-number">5.3</span> Mean value theorem</h2>
+<p>The derivative is a local concept: like “walking around in a fog” (Lebl), it cannot tell us whether we are on the highest peak, but it can tell us whether we are at the top of some peak.</p>
+<div id="def-relative-extremum" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5.10 (Relative extremum)</strong></span> Let <span class="math inline">\(f : S \to \mathbb{R}\)</span>. <span class="math inline">\(f\)</span> has a relative maximum at <span class="math inline">\(c \in S\)</span> if <span class="math inline">\(\exists\, \delta &gt; 0\)</span> s.t. <span class="math inline">\(f(x) \leq f(c)\)</span> for all <span class="math inline">\(x \in S\)</span> with <span class="math inline">\(|x - c| &lt; \delta\)</span>. A relative minimum is defined similarly, with <span class="math inline">\(f(x) \geq f(c)\)</span>.</p>
+</div>
+<div id="lem-interior-extremum" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 5.11</strong></span> Let <span class="math inline">\(f : (a,b) \to \mathbb{R}\)</span> be differentiable at <span class="math inline">\(c \in (a,b)\)</span>, and suppose <span class="math inline">\(f\)</span> has a relative minimum or a relative maximum at <span class="math inline">\(c\)</span>. Then <span class="math inline">\(f'(c) = 0\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Suppose <span class="math inline">\(c\)</span> is a relative minimum. Assume for contradiction that <span class="math inline">\(f'(c) \neq 0\)</span>.</p>
+<p>Shrink the <span class="math inline">\(\delta\)</span> of the <a href="#def-relative-extremum" class="quarto-xref">relative minimum</a> so that <span class="math inline">\((c - \delta, c + \delta) \subseteq (a,b)\)</span> and <span class="math inline">\(f(x) \geq f(c)\)</span> for all <span class="math inline">\(x \in (c-\delta, c+\delta)\)</span>.</p>
+<p>Suppose <span class="math inline">\(f'(c) &gt; 0\)</span>. Since <span class="math inline">\(f'(c) = \lim\limits_{h \to 0} \dfrac{f(c+h) - f(c)}{h}\)</span>, taking <span class="math inline">\(\varepsilon = \dfrac{f'(c)}{2}\)</span> gives a <span class="math inline">\(\delta' &gt; 0\)</span> (take <span class="math inline">\(\delta' \leq \delta\)</span>) s.t. <span class="math display">\[
+0 &lt; |h| &lt; \delta' \Rightarrow \frac{f(c+h) - f(c)}{h} &gt; f'(c) - \varepsilon = \frac{f'(c)}{2} &gt; 0.
+\]</span> Take <span class="math inline">\(h = -\delta'/2\)</span>. Then <span class="math inline">\(\dfrac{f(c+h) - f(c)}{h} &gt; 0\)</span> with <span class="math inline">\(h &lt; 0\)</span>, so <span class="math display">\[
+f(c - \delta'/2) - f(c) &lt; 0 \Rightarrow f(c - \delta'/2) &lt; f(c),
+\]</span> which contradicts that <span class="math inline">\(c\)</span> is a relative minimum.</p>
+<p>If <span class="math inline">\(f'(c) &lt; 0\)</span>, take <span class="math inline">\(\varepsilon = -\dfrac{f'(c)}{2}\)</span> and <span class="math inline">\(h = \delta'/2 &gt; 0\)</span> to get <span class="math inline">\(f(c + \delta'/2) &lt; f(c)\)</span>, a contradiction. The case of a relative maximum is similar. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div id="thm-rolle" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5.12 (Rolle’s Theorem)</strong></span> Let <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> be continuous, and differentiable on <span class="math inline">\((a,b)\)</span>. If <span class="math inline">\(f(a) = f(b)\)</span>, then <span class="math inline">\(\exists\, c \in (a,b)\)</span> s.t. <span class="math inline">\(f'(c) = 0\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By the <a href="../Continuous-Functions/continuous-functions.html#thm-extreme-value" class="quarto-xref">Extreme Value Theorem</a>, <span class="math inline">\(f\)</span> achieves a maximum and a minimum on <span class="math inline">\([a,b]\)</span>.</p>
+<ul>
+<li>If <span class="math inline">\(f\)</span> is constant, then <span class="math inline">\(f'(c) = 0\)</span> for all <span class="math inline">\(c \in (a,b)\)</span>.</li>
+<li>Otherwise, <span class="math inline">\(\exists\, x \in [a,b]\)</span> with <span class="math inline">\(f(x) \neq f(a) = f(b)\)</span>. If <span class="math inline">\(f(x) &gt; f(a)\)</span>, then the maximum is larger than the values at the endpoints, so it is achieved at some <span class="math inline">\(c \in (a,b)\)</span>. If <span class="math inline">\(f(x) &lt; f(a)\)</span>, the same holds for the minimum.</li>
+</ul>
+<p>In both cases, <span class="math inline">\(f\)</span> has an absolute, hence relative, extremum at an interior point <span class="math inline">\(c \in (a,b)\)</span>, so <span class="math inline">\(f'(c) = 0\)</span> by the <a href="#lem-interior-extremum" class="quarto-xref">lemma</a>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div id="thm-mvt" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5.13 (Mean Value Theorem)</strong></span> Let <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> be continuous, and differentiable on <span class="math inline">\((a,b)\)</span>. Then <span class="math inline">\(\exists\, c \in (a,b)\)</span> s.t. <span class="math display">\[
+f'(c) = \frac{f(b) - f(a)}{b - a}.
+\]</span></p>
+</div>
+<p>The MVT is Rolle’s theorem when <span class="math inline">\(f(a) = f(b)\)</span>, since then <span class="math inline">\(\dfrac{f(b) - f(a)}{b-a} = 0\)</span>.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Given <span class="math inline">\(f\)</span>, define <span class="math display">\[
+g(x) = f(x) - \left(\frac{f(b) - f(a)}{b - a}\right) x.
+\]</span> <span class="math inline">\(g\)</span> is continuous on <span class="math inline">\([a,b]\)</span> and differentiable on <span class="math inline">\((a,b)\)</span>, by <a href="#prp-linearity-derivative" class="quarto-xref">linearity</a>. Moreover, <span class="math display">\[
+g(b) - g(a) = \big[f(b) - f(a)\big] - \left(\frac{f(b) - f(a)}{b - a}\right)(b - a) = 0,
+\]</span> so <span class="math inline">\(g(b) = g(a)\)</span>. By <a href="#thm-rolle" class="quarto-xref">Rolle’s theorem</a>, <span class="math inline">\(\exists\, c \in (a,b)\)</span> s.t. <span class="math display">\[
+0 = g'(c) = f'(c) - \frac{f(b) - f(a)}{b - a}
+\]</span> <span class="math display">\[
+\Rightarrow f'(c) = \frac{f(b) - f(a)}{b - a}.
+\]</span> <span style="display: block; text-align: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+</section>
+<section id="monotonicity" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="monotonicity"><span class="header-section-number">5.4</span> Monotonicity</h2>
+<p><span class="math inline">\(f\)</span> is increasing if <span class="math inline">\(x \leq y \Rightarrow f(x) \leq f(y)\)</span>, and decreasing if <span class="math inline">\(x \leq y \Rightarrow f(x) \geq f(y)\)</span>.</p>
+<div id="prp-monotonicity" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 5.14</strong></span> Let <span class="math inline">\(f\)</span> be differentiable on <span class="math inline">\(I\)</span>. Then</p>
+<ul>
+<li><span class="math inline">\(f\)</span> is increasing <span class="math inline">\(\iff\)</span> <span class="math inline">\(f'(x) \geq 0\)</span> for all <span class="math inline">\(x \in I\)</span>.</li>
+<li><span class="math inline">\(f\)</span> is decreasing <span class="math inline">\(\iff\)</span> <span class="math inline">\(f'(x) \leq 0\)</span> for all <span class="math inline">\(x \in I\)</span>.</li>
+</ul>
+<p>In particular, if <span class="math inline">\(f'(x) = 0\)</span> for all <span class="math inline">\(x \in I\)</span>, then <span class="math inline">\(f\)</span> is increasing and decreasing, so <span class="math inline">\(f\)</span> is constant.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>(<span class="math inline">\(\Rightarrow\)</span>) If <span class="math inline">\(f\)</span> is increasing, then for <span class="math inline">\(h \neq 0\)</span>, <span class="math inline">\(f(x+h) - f(x)\)</span> and <span class="math inline">\(h\)</span> have the same sign (or the numerator is <span class="math inline">\(0\)</span>), so <span class="math display">\[
+\frac{f(x+h) - f(x)}{h} \geq 0 \Rightarrow f'(x) \geq 0.
+\]</span></p>
+<p>(<span class="math inline">\(\Leftarrow\)</span>) By contrapositive. If <span class="math inline">\(f\)</span> is not increasing, <span class="math inline">\(\exists\, x &lt; y\)</span> in <span class="math inline">\(I\)</span> with <span class="math inline">\(f(x) &gt; f(y)\)</span>. Apply the <a href="#thm-mvt" class="quarto-xref">MVT</a> on <span class="math inline">\([x,y]\)</span> (<span class="math inline">\(f\)</span> is continuous there since it is differentiable): <span class="math inline">\(\exists\, z \in (x,y)\)</span> s.t. <span class="math display">\[
+f'(z) = \frac{f(y) - f(x)}{y - x} &lt; 0.
+\]</span> So if <span class="math inline">\(f\)</span> is not increasing, there is a point with derivative <span class="math inline">\(&lt; 0\)</span>.</p>
+<p>The statement for decreasing follows by applying the above to <span class="math inline">\(-f\)</span>. If <span class="math inline">\(f' = 0\)</span> on <span class="math inline">\(I\)</span>, then for <span class="math inline">\(x \leq y\)</span>, <span class="math inline">\(f(x) \leq f(y) \leq f(x)\)</span>, so <span class="math inline">\(f(x) = f(y)\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+</section>
+<section id="taylors-theorem" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="taylors-theorem"><span class="header-section-number">5.5</span> Taylor’s theorem</h2>
+<p>Recall that the derivative is the slope of the “best” linear approximation. We want to approximate <span class="math inline">\(f\)</span> near a point <span class="math inline">\(x_0\)</span> by a polynomial of higher degree. For a polynomial, the coefficients are determined by the derivatives at <span class="math inline">\(0\)</span>:</p>
+<div id="prp-polynomial-coefficients" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 5.15</strong></span> If <span class="math inline">\(p(x) = a_n x^n + \dots + a_1 x + a_0\)</span>, then for the <span class="math inline">\(k^{th}\)</span> coefficient, <span class="math display">\[
+a_k = \frac{p^{(k)}(0)}{k!}.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By the power rule and linearity, differentiating <span class="math inline">\(k\)</span> times, <span class="math display">\[
+p^{(k)}(x) = \sum_{j=k}^{n} j(j-1)\cdots(j-k+1)\, a_j\, x^{j-k}.
+\]</span> At <span class="math inline">\(x = 0\)</span>, only the term <span class="math inline">\(j = k\)</span> survives, which is <span class="math inline">\(k!\, a_k\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<p>If we apply this formula to a non-polynomial, we get approximations. Given <span class="math inline">\(f : I \to \mathbb{R}\)</span>, we approximate <span class="math inline">\(f\)</span> near some point <span class="math inline">\(x_0 \in I\)</span> by a polynomial <span class="math inline">\(p^k_{x_0}\)</span>. Let us see what happens for small <span class="math inline">\(k\)</span>.</p>
+<p>For <span class="math inline">\(k = 0\)</span>, this is the MVT: for <span class="math inline">\(x \neq x_0\)</span>, <span class="math inline">\(\exists\, c\)</span> between <span class="math inline">\(x_0\)</span> and <span class="math inline">\(x\)</span> s.t. <span class="math inline">\(\dfrac{f(x) - f(x_0)}{x - x_0} = f'(c)\)</span>, i.e. <span class="math display">\[
+f(x) = f(x_0) + (x - x_0)\, f'(c).
+\]</span> If <span class="math inline">\(f'\)</span> is continuous, then <span class="math inline">\(f'(c) \approx f'(x_0)\)</span> when <span class="math inline">\(|x - x_0|\)</span> is small, so <span class="math display">\[
+f(x) = f(x_0) + (x - x_0)\, f'(x_0) + \underbrace{(x - x_0)\big(f'(c) - f'(x_0)\big)}_{\text{error term}}.
+\]</span></p>
+<p>Suppose <span class="math inline">\(f'\)</span> is differentiable. Applying the MVT again, <span class="math display">\[
+\frac{f'(c) - f'(x_0)}{c - x_0} = f''(d), \quad d \text{ between } x_0 \text{ and } c
+\]</span> <span class="math display">\[
+\Rightarrow f(x) = f(x_0) + (x - x_0)\, f'(x_0) + (x - x_0)(c - x_0)\, f''(d).
+\]</span> If <span class="math inline">\(f''\)</span> is continuous, then it is bounded near <span class="math inline">\(x_0\)</span>, and since <span class="math inline">\(|c - x_0| \leq |x - x_0|\)</span>, the error is <span class="math inline">\(\leq C|x - x_0|^2\)</span>.</p>
+<p>Repeating this gives Taylor’s theorem. We first fix the notation.</p>
+<div id="def-ck" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5.16 (<span class="math inline">\(C^k\)</span>)</strong></span> Let <span class="math inline">\(f^{(k)}\)</span> denote the <span class="math inline">\(k^{th}\)</span> derivative of <span class="math inline">\(f\)</span>. We say <span class="math inline">\(f\)</span> is <span class="math inline">\(C^k(I)\)</span> if <span class="math inline">\(f, f', \dots, f^{(k)}\)</span> exist and are continuous.</p>
+<p>i.e.&nbsp;<span class="math inline">\(f\)</span> is <span class="math inline">\(k\)</span> times continuously differentiable. e.g.&nbsp;<span class="math inline">\(C^0\)</span> just means continuous.</p>
+</div>
+<div id="def-taylor-polynomial" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5.17 (Taylor polynomial)</strong></span> Let <span class="math inline">\(f\)</span> be <span class="math inline">\(k\)</span> times differentiable, and <span class="math inline">\(x_0 \in I\)</span>. The Taylor polynomial of order <span class="math inline">\(k\)</span> at <span class="math inline">\(x_0\)</span> is <span class="math display">\[
+p^k_{x_0}(x) := \sum_{i=0}^{k} \frac{f^{(i)}(x_0)}{i!}\,(x - x_0)^i
+\]</span> <span class="math display">\[
+= f(x_0) + f'(x_0)(x - x_0) + \tfrac{1}{2} f''(x_0)(x - x_0)^2 + \tfrac{1}{6} f'''(x_0)(x - x_0)^3 + \dots
+\]</span></p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>If <span class="math inline">\(f\)</span> is a polynomial of degree <span class="math inline">\(\leq k\)</span>, then <span class="math inline">\(f = p^k_{x_0}\)</span> for all <span class="math inline">\(x_0\)</span>. This follows by applying the <a href="#prp-polynomial-coefficients" class="quarto-xref">formula for the coefficients</a> to <span class="math inline">\(y \mapsto f(x_0 + y)\)</span>.</p>
+</div>
+<div id="thm-taylor" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5.18 (Taylor)</strong></span> Let <span class="math inline">\(f \in C^{k+1}(I)\)</span> and <span class="math inline">\(x_0 \in I\)</span>. Then for every <span class="math inline">\(x \in I\)</span>, <span class="math inline">\(x \neq x_0\)</span>, there is a <span class="math inline">\(c\)</span> between <span class="math inline">\(x_0\)</span> and <span class="math inline">\(x\)</span> s.t. <span class="math display">\[
+f(x) = p^k_{x_0}(x) + \frac{f^{(k+1)}(c)}{(k+1)!}\,(x - x_0)^{k+1}.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(M\)</span> be the number s.t. <span class="math inline">\(f(x) = p^k_{x_0}(x) + M (x - x_0)^{k+1}\)</span> (it exists since <span class="math inline">\(x \neq x_0\)</span>). Define <span class="math display">\[
+g(s) := f(s) - p^k_{x_0}(s) - M (s - x_0)^{k+1}.
+\]</span></p>
+<p>Observe that <span class="math inline">\(\big(p^k_{x_0}\big)^{(j)}(x_0) = f^{(j)}(x_0)\)</span> for <span class="math inline">\(j = 0, \dots, k\)</span>, and the first <span class="math inline">\(k\)</span> derivatives of <span class="math inline">\((s - x_0)^{k+1}\)</span> vanish at <span class="math inline">\(x_0\)</span>. Hence <span class="math display">\[
+0 = g(x_0) = g'(x_0) = \dots = g^{(k)}(x_0).
+\]</span> Also <span class="math inline">\(g(x) = 0\)</span> by the choice of <span class="math inline">\(M\)</span>.</p>
+<p>By the <a href="#thm-mvt" class="quarto-xref">MVT</a> for <span class="math inline">\(g\)</span> on the interval between <span class="math inline">\(x_0\)</span> and <span class="math inline">\(x\)</span> (where <span class="math inline">\(g(x_0) = g(x) = 0\)</span>), there is an <span class="math inline">\(x_1\)</span> strictly between them s.t. <span class="math inline">\(g'(x_1) = 0\)</span>. Applying the MVT to <span class="math inline">\(g'\)</span>, which vanishes at <span class="math inline">\(x_0\)</span> and <span class="math inline">\(x_1\)</span>, there is an <span class="math inline">\(x_2\)</span> between <span class="math inline">\(x_0\)</span> and <span class="math inline">\(x_1\)</span> (hence between <span class="math inline">\(x_0\)</span> and <span class="math inline">\(x\)</span>) s.t. <span class="math inline">\(g''(x_2) = 0\)</span>. Repeating <span class="math inline">\(k+1\)</span> times (each <span class="math inline">\(g^{(j)}\)</span> with <span class="math inline">\(j \leq k\)</span> is differentiable, hence continuous), we get an <span class="math inline">\(x_{k+1}\)</span> between <span class="math inline">\(x_0\)</span> and <span class="math inline">\(x\)</span> s.t. <span class="math inline">\(g^{(k+1)}(x_{k+1}) = 0\)</span>.</p>
+<p>Since <span class="math inline">\(p^k_{x_0}\)</span> has degree <span class="math inline">\(\leq k\)</span>, <span class="math inline">\(g^{(k+1)}(s) = f^{(k+1)}(s) - (k+1)!\, M\)</span>. Let <span class="math inline">\(c := x_{k+1}\)</span>. Then <span class="math inline">\(0 = f^{(k+1)}(c) - (k+1)!\, M\)</span>, so <span class="math inline">\(M = \dfrac{f^{(k+1)}(c)}{(k+1)!}\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<p>To state the size of the error, we use asymptotic notation.</p>
+<div id="def-little-o" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5.19 (Little <span class="math inline">\(o\)</span>)</strong></span> Let <span class="math inline">\(x_0 \in I\)</span> and <span class="math inline">\(f, g : I \to \mathbb{R}\)</span>. We say <span class="math inline">\(f = o(g)\)</span> (as <span class="math inline">\(x \to x_0\)</span>) to mean <span class="math display">\[
+\lim_{x \to x_0} \frac{f(x)}{g(x)} = 0.
+\]</span></p>
+</div>
+<p>i.e.&nbsp;near <span class="math inline">\(x_0\)</span>, <span class="math inline">\(f\)</span> is much smaller than <span class="math inline">\(g\)</span>.</p>
+<div id="cor-taylor-estimate" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 5.20</strong></span> Let <span class="math inline">\(f \in C^{k+1}(I)\)</span>, <span class="math inline">\(x_0 \in I\)</span> and <span class="math inline">\(r &gt; 0\)</span> s.t. <span class="math inline">\([x_0 - r, x_0 + r] \subseteq I\)</span>. Let <span class="math display">\[
+C := \max_{[x_0 - r,\, x_0 + r]} \frac{\left|f^{(k+1)}\right|}{(k+1)!}.
+\]</span> Then <span class="math display">\[
+\left|f(x) - p^k_{x_0}(x)\right| \leq C\,|x - x_0|^{k+1} \quad \text{for } |x - x_0| \leq r,
+\]</span> and in particular <span class="math inline">\(f(x) = p^k_{x_0}(x) + o\big(|x - x_0|^k\big)\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><span class="math inline">\(C\)</span> exists by the <a href="../Continuous-Functions/continuous-functions.html#thm-extreme-value" class="quarto-xref">Extreme Value Theorem</a>, since <span class="math inline">\(f^{(k+1)}\)</span> is continuous. The inequality follows from <a href="#thm-taylor" class="quarto-xref">Taylor’s theorem</a>, since <span class="math inline">\(c\)</span> is between <span class="math inline">\(x_0\)</span> and <span class="math inline">\(x\)</span>, so <span class="math inline">\(c \in [x_0 - r, x_0 + r]\)</span>. Then <span class="math display">\[
+\frac{\left|f(x) - p^k_{x_0}(x)\right|}{|x - x_0|^k} \leq C\,|x - x_0| \longrightarrow 0 \quad \text{as } x \to x_0.
+\]</span> <span style="display: block; text-align: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>The constant <span class="math inline">\(C\)</span> depends on <span class="math inline">\(f\)</span>, <span class="math inline">\(x_0\)</span> and <span class="math inline">\(r\)</span>. In general there is no single <span class="math inline">\(C\)</span> that works on all of <span class="math inline">\(I\)</span>: for <span class="math inline">\(f(x) = 1/x\)</span> on <span class="math inline">\((0,1)\)</span>, <span class="math inline">\(k = 0\)</span> and <span class="math inline">\(x_0 = \tfrac12\)</span>, <span class="math inline">\(|f(x) - f(x_0)| = \left|\tfrac1x - 2\right| \to \infty\)</span> as <span class="math inline">\(x \to 0\)</span>, but <span class="math inline">\(C|x - x_0| \leq C/2\)</span>.</p>
+</div>
+<section id="a-strict-local-minimum" class="level3" data-number="5.5.1">
+<h3 data-number="5.5.1" class="anchored" data-anchor-id="a-strict-local-minimum"><span class="header-section-number">5.5.1</span> A strict local minimum</h3>
+<div id="prp-strict-local-minimum" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 5.21 (Sufficient condition for a strict local minimum)</strong></span> Let <span class="math inline">\(f \in C^3(I)\)</span>, <span class="math inline">\(x_0 \in I\)</span>, <span class="math inline">\(f'(x_0) = 0\)</span> and <span class="math inline">\(f''(x_0) &gt; 0\)</span>. Then <span class="math inline">\(\exists\, \varepsilon &gt; 0\)</span> s.t. <span class="math inline">\(f(x) &gt; f(x_0)\)</span> for all <span class="math inline">\(x \in (x_0 - \varepsilon, x_0 + \varepsilon) \setminus \{x_0\}\)</span>.</p>
+</div>
+<p>i.e.&nbsp;<span class="math inline">\(x_0\)</span> is a strict (the inequality is strict) local (only near <span class="math inline">\(x_0\)</span>) minimum.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By the <a href="#cor-taylor-estimate" class="quarto-xref">Taylor estimate</a> with <span class="math inline">\(k = 2\)</span>, and <span class="math inline">\(f'(x_0) = 0\)</span>, <span class="math display">\[
+f(x) = f(x_0) + \tfrac12 f''(x_0)(x - x_0)^2 + E(x), \qquad E(x) = o\big(|x - x_0|^2\big).
+\]</span> i.e.&nbsp;<span class="math inline">\(\displaystyle\lim_{x \to x_0} \frac{E(x)}{|x - x_0|^2} = 0\)</span>. By definition of the limit with tolerance <span class="math inline">\(\tfrac14 f''(x_0) &gt; 0\)</span>, <span class="math inline">\(\exists\, \delta &gt; 0\)</span> s.t. for all <span class="math inline">\(x \in (x_0 - \delta, x_0 + \delta) \setminus \{x_0\}\)</span>, <span class="math display">\[
+\left|\frac{E(x)}{|x - x_0|^2}\right| &lt; \tfrac14 f''(x_0).
+\]</span> Take <span class="math inline">\(\varepsilon := \delta\)</span> (shrunk so that the interval is inside <span class="math inline">\(I\)</span>). WTS <span class="math inline">\(f(x) - f(x_0) &gt; 0\)</span> there: <span class="math display">\[
+\begin{aligned}
+f(x) - f(x_0) &amp;= \tfrac12 f''(x_0)(x - x_0)^2 + E(x) \\
+&amp;\geq \tfrac12 f''(x_0)(x - x_0)^2 - \tfrac14 f''(x_0)(x - x_0)^2 \\
+&amp;= \tfrac14 f''(x_0)\,|x - x_0|^2 &gt; 0.
+\end{aligned}
+\]</span> <span style="display: block; text-align: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span><span class="math inline">\(f \in C^2(I)\)</span> is enough: by <a href="#thm-taylor" class="quarto-xref">Taylor’s theorem</a> with <span class="math inline">\(k = 1\)</span>, <span class="math inline">\(f(x) = f(x_0) + \tfrac12 f''(c)(x - x_0)^2\)</span> for some <span class="math inline">\(c\)</span> between <span class="math inline">\(x_0\)</span> and <span class="math inline">\(x\)</span>, and <span class="math inline">\(f''(c) &gt; 0\)</span> for <span class="math inline">\(x\)</span> close to <span class="math inline">\(x_0\)</span> by continuity of <span class="math inline">\(f''\)</span>.</p>
+</div>
+</section>
+<section id="the-exponential-function" class="level3" data-number="5.5.2">
+<h3 data-number="5.5.2" class="anchored" data-anchor-id="the-exponential-function"><span class="header-section-number">5.5.2</span> The exponential function</h3>
+<p>Let <span class="math inline">\(e^x\)</span> be the function with <span class="math inline">\(e^0 = 1\)</span> and <span class="math inline">\(\dfrac{d}{dx} e^x = e^x\)</span>. Then <span class="math inline">\(\dfrac{d^i}{dx^i} e^x = e^x\)</span> for all <span class="math inline">\(i\)</span>, so <span class="math inline">\(e^x \in C^{k+1}(\mathbb{R})\)</span> for all <span class="math inline">\(k\)</span> (differentiable functions are continuous), and its Taylor polynomials are <span class="math display">\[
+p^k_{x_0}(x) = \sum_{i=0}^{k} \frac{e^{x_0}}{i!}\,(x - x_0)^i = e^{x_0}\, p^k_0(x - x_0).
+\]</span></p>
+<p>For <span class="math inline">\(x_0 = 0\)</span>, <span class="math inline">\(p^k_0(x) = 1 + x + \dfrac{x^2}{2} + \dfrac{x^3}{6} + \dots + \dfrac{x^k}{k!}\)</span>. We define <span class="math display">\[
+p^\infty_0(x) := \sum_{i=0}^{\infty} \frac{1}{i!}\, x^i.
+\]</span></p>
+<div id="prp-exp-series" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 5.22</strong></span> For all <span class="math inline">\(x \in \mathbb{R}\)</span>, the series <span class="math inline">\(p^\infty_0(x)\)</span> converges, and <span class="math display">\[
+e^x = \sum_{i=0}^{\infty} \frac{1}{i!}\, x^i.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>(Convergence) The radius of convergence is <span class="math inline">\(\infty\)</span>: by the <a href="../Sequences-Series/sequences-series.html#tests-for-convergence">ratio test</a>, for <span class="math inline">\(x \neq 0\)</span>, <span class="math display">\[
+\limsup_{i \to \infty} \frac{|x|^{i+1}/(i+1)!}{|x|^i / i!} = \limsup_{i \to \infty} \frac{|x|}{i+1} = 0 &lt; 1.
+\]</span> So the series converges (absolutely) for all <span class="math inline">\(x \in \mathbb{R}\)</span>, and in particular its terms <span class="math inline">\(\dfrac{|x|^{k+1}}{(k+1)!} \to 0\)</span>.</p>
+<p>(Equality) Let <span class="math inline">\(x \neq 0\)</span>. By <a href="#thm-taylor" class="quarto-xref">Taylor’s theorem</a>, <span class="math inline">\(\exists\, c\)</span> between <span class="math inline">\(0\)</span> and <span class="math inline">\(x\)</span> s.t. <span class="math display">\[
+e^x - p^k_0(x) = \frac{e^c}{(k+1)!}\, x^{k+1}.
+\]</span> Let <span class="math inline">\(B := \max\limits_{[-|x|,\, |x|]} |e^t|\)</span>, which exists by the <a href="../Continuous-Functions/continuous-functions.html#thm-extreme-value" class="quarto-xref">Extreme Value Theorem</a>. Then <span class="math display">\[
+\left|e^x - p^k_0(x)\right| \leq B\, \frac{|x|^{k+1}}{(k+1)!} \longrightarrow 0 \quad \text{as } k \to \infty.
+\]</span> Thus <span class="math inline">\(p^k_0(x) \to e^x\)</span>, i.e.&nbsp;<span class="math inline">\(e^x = p^\infty_0(x)\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<p>The same argument works around any <span class="math inline">\(x_0\)</span>: <span class="math inline">\(e^x = \displaystyle\sum_{i=0}^\infty \frac{e^{x_0}}{i!}(x - x_0)^i\)</span> for all <span class="math inline">\(x \in \mathbb{R}\)</span>.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../Continuous-Functions/continuous-functions.html" class="pagination-link" aria-label="Continuous Functions">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Continuous Functions</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../Riemann-Integral/riemann-integral.html" class="pagination-link" aria-label="Riemann Integral">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Riemann Integral</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><a href="https://thomaslylyll.github.io/">Thomas’ homepage</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
