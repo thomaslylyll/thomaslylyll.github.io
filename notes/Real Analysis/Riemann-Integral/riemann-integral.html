@@ -202,11 +202,11 @@ window.Quarto = {
   <ul>
   <li><a href="#integration" id="toc-integration" class="nav-link active" data-scroll-target="#integration"><span class="header-section-number">6.1</span> Integration</a></li>
   <li><a href="#riemann-integrable-functions" id="toc-riemann-integrable-functions" class="nav-link" data-scroll-target="#riemann-integrable-functions"><span class="header-section-number">6.2</span> Riemann integrable functions</a></li>
-  <li><a href="#continuous-functions-are-riemann-integrable" id="toc-continuous-functions-are-riemann-integrable" class="nav-link" data-scroll-target="#continuous-functions-are-riemann-integrable"><span class="header-section-number">6.3</span> Continuous functions are Riemann integrable</a></li>
-  <li><a href="#properties-of-the-integral" id="toc-properties-of-the-integral" class="nav-link" data-scroll-target="#properties-of-the-integral"><span class="header-section-number">6.4</span> Properties of the integral</a></li>
-  <li><a href="#the-fundamental-theorem-of-calculus" id="toc-the-fundamental-theorem-of-calculus" class="nav-link" data-scroll-target="#the-fundamental-theorem-of-calculus"><span class="header-section-number">6.5</span> The Fundamental Theorem of Calculus</a></li>
-  <li><a href="#change-of-variables" id="toc-change-of-variables" class="nav-link" data-scroll-target="#change-of-variables"><span class="header-section-number">6.6</span> Change of variables</a></li>
-  <li><a href="#riemann-sums" id="toc-riemann-sums" class="nav-link" data-scroll-target="#riemann-sums"><span class="header-section-number">6.7</span> Riemann sums</a></li>
+  <li><a href="#properties-of-the-integral" id="toc-properties-of-the-integral" class="nav-link" data-scroll-target="#properties-of-the-integral"><span class="header-section-number">6.3</span> Properties of the integral</a></li>
+  <li><a href="#continuous-functions-are-riemann-integrable" id="toc-continuous-functions-are-riemann-integrable" class="nav-link" data-scroll-target="#continuous-functions-are-riemann-integrable"><span class="header-section-number">6.4</span> Continuous functions are Riemann integrable</a></li>
+  <li><a href="#riemann-sums" id="toc-riemann-sums" class="nav-link" data-scroll-target="#riemann-sums"><span class="header-section-number">6.5</span> Riemann sums</a></li>
+  <li><a href="#the-fundamental-theorem-of-calculus" id="toc-the-fundamental-theorem-of-calculus" class="nav-link" data-scroll-target="#the-fundamental-theorem-of-calculus"><span class="header-section-number">6.6</span> The Fundamental Theorem of Calculus</a></li>
+  <li><a href="#change-of-variables" id="toc-change-of-variables" class="nav-link" data-scroll-target="#change-of-variables"><span class="header-section-number">6.7</span> Change of variables</a></li>
   </ul>
 </nav>
     </div>
@@ -329,47 +329,36 @@ U(P, f) = \sum_{i=1}^{N} (x_i - x_{i-1}) \cdot 1 = x_N - x_0 = 1 - 0 = 1.
 <p>Thus <span class="math inline">\(\underline{\displaystyle\int}_0^1 f = 0\)</span> and <span class="math inline">\(\overline{\displaystyle\int}_0^1 f = 1\)</span>, so <span class="math inline">\(f\)</span> is not Riemann integrable. (Recall the <a href="../Continuous-Functions/continuous-functions.html#dirichlet-function">Dirichlet function</a> is discontinuous everywhere.)</p>
 </div>
 </section>
-<section id="continuous-functions-are-riemann-integrable" class="level2" data-number="6.3">
-<h2 data-number="6.3" class="anchored" data-anchor-id="continuous-functions-are-riemann-integrable"><span class="header-section-number">6.3</span> Continuous functions are Riemann integrable</h2>
-<div id="prp-continuous-integrable" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 6.8</strong></span> Continuous functions are Riemann integrable. i.e.&nbsp;<span class="math inline">\(C([a,b]) \subseteq R([a,b])\)</span>.</p>
-</div>
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> be continuous. Then <span class="math inline">\(f\)</span> is <a href="../Continuous-Functions/continuous-functions.html#thm-bounded-on-interval" class="quarto-xref">bounded</a>, so <span class="math inline">\(U\)</span> and <span class="math inline">\(L\)</span> are defined. By the <a href="#prp-darboux-criterion" class="quarto-xref">Darboux criterion</a>, we want to find, for any <span class="math inline">\(\varepsilon &gt; 0\)</span>, a partition <span class="math inline">\(P\)</span> s.t. <span class="math inline">\(U(P, f) - L(P, f) &lt; \varepsilon\)</span>.</p>
-<p>Take the evenly spaced partition <span class="math inline">\(P_N\)</span> with <span class="math inline">\(x_i = a + \dfrac{i(b-a)}{N}\)</span>, <span class="math inline">\(i = 0, \dots, N\)</span>. <span class="math display">\[
-U(P_N, f) - L(P_N, f) = \sum_{i=0}^{N-1} \frac{b-a}{N} \Big(\sup_{[x_i, x_{i+1}]} f - \inf_{[x_i, x_{i+1}]} f\Big).
-\]</span> We want each term in the bracket to be at most <span class="math inline">\(\eta := \dfrac{\varepsilon}{2(b-a)}\)</span>.</p>
-<p><span class="math inline">\(f\)</span> is <a href="../Continuous-Functions/continuous-functions.html#thm-uniform-continuity-interval" class="quarto-xref">uniformly continuous</a> on <span class="math inline">\([a,b]\)</span>. Let <span class="math inline">\(\delta_\eta &gt; 0\)</span> be s.t. <span class="math inline">\(\forall x, y \in [a,b]\)</span>, <span class="math inline">\(|x - y| &lt; \delta_\eta \Rightarrow |f(x) - f(y)| &lt; \eta\)</span>. Choose <span class="math inline">\(N\)</span> s.t. <span class="math inline">\(\dfrac{b-a}{N} &lt; \delta_\eta\)</span>, i.e.&nbsp;<span class="math inline">\(N &gt; \dfrac{b-a}{\delta_\eta}\)</span>. Then any two points <span class="math inline">\(x, y \in [x_i, x_{i+1}]\)</span> have <span class="math inline">\(|f(x) - f(y)| &lt; \eta\)</span>, so <span class="math display">\[
-\sup_{[x_i, x_{i+1}]} f - \inf_{[x_i, x_{i+1}]} f = \sup_{x, y \in [x_i, x_{i+1}]} \big(f(x) - f(y)\big) \leq \eta.
-\]</span> Thus <span class="math display">\[
-U(P_N, f) - L(P_N, f) \leq \sum_{i=0}^{N-1} \frac{b-a}{N}\, \eta = (b-a)\, \eta = \frac{\varepsilon}{2} &lt; \varepsilon.
-\]</span> <span style="display: block; text-align: right;"><span class="math inline">\(\square\)</span></span></p>
-</div>
-<div class="proof remark">
-<p><span class="proof-title"><em>Remark</em>. </span>In fact, a bounded function with finitely many discontinuities is also Riemann integrable. We will not need this.</p>
-</div>
-</section>
-<section id="properties-of-the-integral" class="level2" data-number="6.4">
-<h2 data-number="6.4" class="anchored" data-anchor-id="properties-of-the-integral"><span class="header-section-number">6.4</span> Properties of the integral</h2>
-<div id="prp-monotonicity-integral" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 6.9 (Monotonicity)</strong></span> Let <span class="math inline">\(f, g : [a,b] \to \mathbb{R}\)</span> be bounded. If <span class="math inline">\(f(x) \leq g(x)\)</span> for all <span class="math inline">\(x \in [a,b]\)</span>, then <span class="math display">\[
-\underline{\int}_a^b f \leq \underline{\int}_a^b g \quad \text{and} \quad \overline{\int}_a^b f \leq \overline{\int}_a^b g.
+<section id="properties-of-the-integral" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="properties-of-the-integral"><span class="header-section-number">6.3</span> Properties of the integral</h2>
+<p>First, the integral is additive in the interval.</p>
+<div id="prp-additivity" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.8 (Additivity)</strong></span> Let <span class="math inline">\(f : [a,c] \to \mathbb{R}\)</span> be bounded and <span class="math inline">\(a &lt; b &lt; c\)</span>. Then <span class="math display">\[
+\underline{\int}_a^b f + \underline{\int}_b^c f = \underline{\int}_a^c f, \quad \text{and} \quad \overline{\int}_a^b f + \overline{\int}_b^c f = \overline{\int}_a^c f.
 \]</span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>For every partition <span class="math inline">\(P\)</span> and every subinterval, <span class="math inline">\(\inf f \leq \inf g\)</span> and <span class="math inline">\(\sup f \leq \sup g\)</span>, so <span class="math inline">\(L(P, f) \leq L(P, g)\)</span> and <span class="math inline">\(U(P, f) \leq U(P, g)\)</span>. Take the sup over <span class="math inline">\(P\)</span> on the lower sums, and the inf over <span class="math inline">\(P\)</span> on the upper sums. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+<p><span class="proof-title"><em>Proof</em>. </span>We do the lower integral.</p>
+<p>(<span class="math inline">\(\leq\)</span>) Given partitions <span class="math inline">\(P_1\)</span> of <span class="math inline">\([a,b]\)</span> and <span class="math inline">\(P_2\)</span> of <span class="math inline">\([b,c]\)</span>, <span class="math inline">\(P_3 = P_1 \cup P_2\)</span> is a partition of <span class="math inline">\([a,c]\)</span> containing <span class="math inline">\(b\)</span>, and <span class="math inline">\(L(P_3, f) = L(P_1, f) + L(P_2, f)\)</span>. So <span class="math inline">\(L(P_1, f) + L(P_2, f) \leq \underline{\int}_a^c f\)</span>. Take the sup over <span class="math inline">\(P_1\)</span> and <span class="math inline">\(P_2\)</span>.</p>
+<p>(<span class="math inline">\(\geq\)</span>) Given a partition <span class="math inline">\(P\)</span> of <span class="math inline">\([a,c]\)</span>, it may not contain <span class="math inline">\(b\)</span>, but adding a point only makes <span class="math inline">\(L\)</span> larger. Let <span class="math inline">\(\tilde P = P \cup \{b\}\)</span>. Then <span class="math inline">\(\tilde P\)</span> splits into partitions <span class="math inline">\(\tilde P_1\)</span> of <span class="math inline">\([a,b]\)</span> and <span class="math inline">\(\tilde P_2\)</span> of <span class="math inline">\([b,c]\)</span>, and <span class="math display">\[
+L(P, f) \leq L(\tilde P, f) = L(\tilde P_1, f) + L(\tilde P_2, f) \leq \underline{\int}_a^b f + \underline{\int}_b^c f.
+\]</span> Take the sup over <span class="math inline">\(P\)</span>.</p>
+<p>The upper integral is similar. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
 </div>
-<div id="cor-bound-integral" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 6.10</strong></span> If <span class="math inline">\(f \in R([a,b])\)</span> and <span class="math inline">\(m \leq f(x) \leq M\)</span> for all <span class="math inline">\(x \in [a,b]\)</span>, then <span class="math display">\[
-m(b - a) \leq \int_a^b f \leq M(b-a).
+<div id="cor-additivity-integral" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 6.9</strong></span> Let <span class="math inline">\(f : [a,c] \to \mathbb{R}\)</span> be bounded and <span class="math inline">\(a &lt; b &lt; c\)</span>. Then <span class="math inline">\(f\)</span> is Riemann integrable on <span class="math inline">\([a,c]\)</span> if and only if it is Riemann integrable on <span class="math inline">\([a,b]\)</span> and on <span class="math inline">\([b,c]\)</span>, and in that case <span class="math display">\[
+\int_a^c f = \int_a^b f + \int_b^c f.
 \]</span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>For a constant function <span class="math inline">\(c\)</span>, <span class="math inline">\(L(P, c) = U(P, c) = c \sum (x_{i+1} - x_i) = c(b-a)\)</span> for every <span class="math inline">\(P\)</span>, so <span class="math inline">\(\int_a^b c = c(b-a)\)</span>. Apply <a href="#prp-monotonicity-integral" class="quarto-xref">monotonicity</a> with the constants <span class="math inline">\(m\)</span> and <span class="math inline">\(M\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+<p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(\underline{I}_{[\cdot]}\)</span> and <span class="math inline">\(\overline{I}_{[\cdot]}\)</span> for the lower and upper integrals over an interval. By <a href="#prp-additivity" class="quarto-xref">additivity</a>, <span class="math display">\[
+\underline{I}_{[a,c]} = \underline{I}_{[a,b]} + \underline{I}_{[b,c]} \leq \overline{I}_{[a,b]} + \overline{I}_{[b,c]} = \overline{I}_{[a,c]}
+\]</span> by the <a href="#lem-lower-upper" class="quarto-xref">lemma</a> on each piece. If <span class="math inline">\(f\)</span> is integrable on <span class="math inline">\([a,c]\)</span>, then the two ends are equal, so both inequalities <span class="math inline">\(\underline{I}_{[a,b]} \leq \overline{I}_{[a,b]}\)</span> and <span class="math inline">\(\underline{I}_{[b,c]} \leq \overline{I}_{[b,c]}\)</span> are equalities. Conversely, if both pieces are integrable, then the two ends are equal. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
 </div>
+<p>Convention: <span class="math inline">\(\displaystyle\int_a^a f := 0\)</span>, and for <span class="math inline">\(a &lt; b\)</span>, <span class="math inline">\(\displaystyle\int_b^a f := -\int_a^b f\)</span>. With this convention, <span class="math inline">\(\int_a^c f = \int_a^b f + \int_b^c f\)</span> holds for <span class="math inline">\(a, b, c\)</span> in any order.</p>
 <p>Next we show that the integral is linear. We need a way to turn upper integrals into lower integrals.</p>
 <div id="lem-negation" class="theorem lemma">
-<p><span class="theorem-title"><strong>Lemma 6.11</strong></span> Let <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> be bounded. Then <span class="math display">\[
+<p><span class="theorem-title"><strong>Lemma 6.10</strong></span> Let <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> be bounded. Then <span class="math display">\[
 \underline{\int}_a^b (-f) = -\overline{\int}_a^b f \quad \text{and} \quad \overline{\int}_a^b (-f) = -\underline{\int}_a^b f.
 \]</span></p>
 </div>
@@ -379,7 +368,7 @@ m(b - a) \leq \int_a^b f \leq M(b-a).
 \]</span> The other equality follows by applying this to <span class="math inline">\(-f\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
 </div>
 <div id="prp-linearity-integral" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 6.12 (Linearity)</strong></span> Let <span class="math inline">\(f, g : [a,b] \to \mathbb{R}\)</span> be bounded. Then for any <span class="math inline">\(\alpha \geq 0\)</span>,</p>
+<p><span class="theorem-title"><strong>Proposition 6.11 (Linearity)</strong></span> Let <span class="math inline">\(f, g : [a,b] \to \mathbb{R}\)</span> be bounded. Then for any <span class="math inline">\(\alpha \geq 0\)</span>,</p>
 <ol type="1">
 <li><span class="math inline">\(\underline{\displaystyle\int}_a^b (\alpha f) = \alpha \underline{\displaystyle\int}_a^b f\)</span> and <span class="math inline">\(\overline{\displaystyle\int}_a^b (\alpha f) = \alpha \overline{\displaystyle\int}_a^b f\)</span>.</li>
 <li><span class="math inline">\(\underline{\displaystyle\int}_a^b (f+g) \geq \underline{\displaystyle\int}_a^b f + \underline{\displaystyle\int}_a^b g\)</span>, and <span class="math inline">\(\overline{\displaystyle\int}_a^b (f+g) \leq \overline{\displaystyle\int}_a^b f + \overline{\displaystyle\int}_a^b g\)</span>.</li>
@@ -406,7 +395,7 @@ L(P_f, f) + L(P_g, g) \leq L(P_{f+g}, f) + L(P_{f+g}, g) \leq L(P_{f+g}, f+g).
 </ol>
 </div>
 <div id="cor-integral-linear" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 6.13</strong></span> If <span class="math inline">\(f, g\)</span> are Riemann integrable, then so is <span class="math inline">\(f + g\)</span>, and <span class="math display">\[
+<p><span class="theorem-title"><strong>Corollary 6.12</strong></span> If <span class="math inline">\(f, g\)</span> are Riemann integrable, then so is <span class="math inline">\(f + g\)</span>, and <span class="math display">\[
 \int_a^b (f+g) = \int_a^b f + \int_a^b g.
 \]</span> Moreover, <span class="math inline">\(\int_a^b (\alpha f) = \alpha \int_a^b f\)</span> for all <span class="math inline">\(\alpha \in \mathbb{R}\)</span>.</p>
 </div>
@@ -416,42 +405,104 @@ L(P_f, f) + L(P_g, g) \leq L(P_{f+g}, f) + L(P_{f+g}, g) \leq L(P_{f+g}, f+g).
 \]</span> so all of these are equal. For <span class="math inline">\(\alpha &lt; 0\)</span>, the <a href="#lem-negation" class="quarto-xref">negation lemma</a> gives that <span class="math inline">\(-f\)</span> is Riemann integrable with <span class="math inline">\(\int (-f) = -\int f\)</span>, and we combine with the case <span class="math inline">\(\alpha \geq 0\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
 </div>
 <div id="exm-linearity-strict" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6.14 (Sanity check)</strong></span> The inequalities in the <a href="#prp-linearity-integral" class="quarto-xref">linearity</a> can be strict. Let <span class="math inline">\(f\)</span> be the <a href="#exm-dirichlet-integral" class="quarto-xref">Dirichlet function</a> on <span class="math inline">\([0,1]\)</span>, so <span class="math inline">\(\underline{\int}_0^1 f = 0\)</span> and <span class="math inline">\(\overline{\int}_0^1 f = 1\)</span>. By the <a href="#lem-negation" class="quarto-xref">negation lemma</a>, <span class="math inline">\(\underline{\int}_0^1 (-f) = -1\)</span> and <span class="math inline">\(\overline{\int}_0^1 (-f) = 0\)</span>. But <span class="math inline">\(f + (-f) = 0\)</span>, so <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 6.13 (Sanity check)</strong></span> The inequalities in the <a href="#prp-linearity-integral" class="quarto-xref">linearity</a> can be strict. Let <span class="math inline">\(f\)</span> be the <a href="#exm-dirichlet-integral" class="quarto-xref">Dirichlet function</a> on <span class="math inline">\([0,1]\)</span>, so <span class="math inline">\(\underline{\int}_0^1 f = 0\)</span> and <span class="math inline">\(\overline{\int}_0^1 f = 1\)</span>. By the <a href="#lem-negation" class="quarto-xref">negation lemma</a>, <span class="math inline">\(\underline{\int}_0^1 (-f) = -1\)</span> and <span class="math inline">\(\overline{\int}_0^1 (-f) = 0\)</span>. But <span class="math inline">\(f + (-f) = 0\)</span>, so <span class="math display">\[
 0 = \underline{\int}_0^1 (f - f) \geq \underline{\int}_0^1 f + \underline{\int}_0^1 (-f) = 0 + (-1) = -1,
 \]</span> <span class="math display">\[
 0 = \overline{\int}_0^1 (f - f) \leq \overline{\int}_0^1 f + \overline{\int}_0^1 (-f) = 1 + 0 = 1.
 \]</span></p>
 </div>
-<div id="prp-additivity" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 6.15 (Additivity)</strong></span> Let <span class="math inline">\(f : [a,c] \to \mathbb{R}\)</span> be bounded and <span class="math inline">\(a &lt; b &lt; c\)</span>. Then <span class="math display">\[
-\underline{\int}_a^b f + \underline{\int}_b^c f = \underline{\int}_a^c f, \quad \text{and} \quad \overline{\int}_a^b f + \overline{\int}_b^c f = \overline{\int}_a^c f.
+<p>Finally, the integral preserves inequalities.</p>
+<div id="prp-monotonicity-integral" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.14 (Monotonicity)</strong></span> Let <span class="math inline">\(f, g : [a,b] \to \mathbb{R}\)</span> be bounded. If <span class="math inline">\(f(x) \leq g(x)\)</span> for all <span class="math inline">\(x \in [a,b]\)</span>, then <span class="math display">\[
+\underline{\int}_a^b f \leq \underline{\int}_a^b g \quad \text{and} \quad \overline{\int}_a^b f \leq \overline{\int}_a^b g.
 \]</span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>We do the lower integral.</p>
-<p>(<span class="math inline">\(\leq\)</span>) Given partitions <span class="math inline">\(P_1\)</span> of <span class="math inline">\([a,b]\)</span> and <span class="math inline">\(P_2\)</span> of <span class="math inline">\([b,c]\)</span>, <span class="math inline">\(P_3 = P_1 \cup P_2\)</span> is a partition of <span class="math inline">\([a,c]\)</span> containing <span class="math inline">\(b\)</span>, and <span class="math inline">\(L(P_3, f) = L(P_1, f) + L(P_2, f)\)</span>. So <span class="math inline">\(L(P_1, f) + L(P_2, f) \leq \underline{\int}_a^c f\)</span>. Take the sup over <span class="math inline">\(P_1\)</span> and <span class="math inline">\(P_2\)</span>.</p>
-<p>(<span class="math inline">\(\geq\)</span>) Given a partition <span class="math inline">\(P\)</span> of <span class="math inline">\([a,c]\)</span>, it may not contain <span class="math inline">\(b\)</span>, but adding a point only makes <span class="math inline">\(L\)</span> larger. Let <span class="math inline">\(\tilde P = P \cup \{b\}\)</span>. Then <span class="math inline">\(\tilde P\)</span> splits into partitions <span class="math inline">\(\tilde P_1\)</span> of <span class="math inline">\([a,b]\)</span> and <span class="math inline">\(\tilde P_2\)</span> of <span class="math inline">\([b,c]\)</span>, and <span class="math display">\[
-L(P, f) \leq L(\tilde P, f) = L(\tilde P_1, f) + L(\tilde P_2, f) \leq \underline{\int}_a^b f + \underline{\int}_b^c f.
-\]</span> Take the sup over <span class="math inline">\(P\)</span>.</p>
-<p>The upper integral is similar. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+<p><span class="proof-title"><em>Proof</em>. </span>For every partition <span class="math inline">\(P\)</span> and every subinterval, <span class="math inline">\(\inf f \leq \inf g\)</span> and <span class="math inline">\(\sup f \leq \sup g\)</span>, so <span class="math inline">\(L(P, f) \leq L(P, g)\)</span> and <span class="math inline">\(U(P, f) \leq U(P, g)\)</span>. Take the sup over <span class="math inline">\(P\)</span> on the lower sums, and the inf over <span class="math inline">\(P\)</span> on the upper sums. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
 </div>
-<div id="cor-additivity-integral" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 6.16</strong></span> Let <span class="math inline">\(f : [a,c] \to \mathbb{R}\)</span> be bounded and <span class="math inline">\(a &lt; b &lt; c\)</span>. Then <span class="math inline">\(f\)</span> is Riemann integrable on <span class="math inline">\([a,c]\)</span> if and only if it is Riemann integrable on <span class="math inline">\([a,b]\)</span> and on <span class="math inline">\([b,c]\)</span>, and in that case <span class="math display">\[
-\int_a^c f = \int_a^b f + \int_b^c f.
+<div id="cor-bound-integral" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 6.15</strong></span> If <span class="math inline">\(f \in R([a,b])\)</span> and <span class="math inline">\(m \leq f(x) \leq M\)</span> for all <span class="math inline">\(x \in [a,b]\)</span>, then <span class="math display">\[
+m(b - a) \leq \int_a^b f \leq M(b-a).
 \]</span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(\underline{I}_{[\cdot]}\)</span> and <span class="math inline">\(\overline{I}_{[\cdot]}\)</span> for the lower and upper integrals over an interval. By <a href="#prp-additivity" class="quarto-xref">additivity</a>, <span class="math display">\[
-\underline{I}_{[a,c]} = \underline{I}_{[a,b]} + \underline{I}_{[b,c]} \leq \overline{I}_{[a,b]} + \overline{I}_{[b,c]} = \overline{I}_{[a,c]}
-\]</span> by the <a href="#lem-lower-upper" class="quarto-xref">lemma</a> on each piece. If <span class="math inline">\(f\)</span> is integrable on <span class="math inline">\([a,c]\)</span>, then the two ends are equal, so both inequalities <span class="math inline">\(\underline{I}_{[a,b]} \leq \overline{I}_{[a,b]}\)</span> and <span class="math inline">\(\underline{I}_{[b,c]} \leq \overline{I}_{[b,c]}\)</span> are equalities. Conversely, if both pieces are integrable, then the two ends are equal. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+<p><span class="proof-title"><em>Proof</em>. </span>For a constant function <span class="math inline">\(c\)</span>, <span class="math inline">\(L(P, c) = U(P, c) = c \sum (x_{i+1} - x_i) = c(b-a)\)</span> for every <span class="math inline">\(P\)</span>, so <span class="math inline">\(\int_a^b c = c(b-a)\)</span>. Apply <a href="#prp-monotonicity-integral" class="quarto-xref">monotonicity</a> with the constants <span class="math inline">\(m\)</span> and <span class="math inline">\(M\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
 </div>
-<p>Convention: <span class="math inline">\(\displaystyle\int_a^a f := 0\)</span>, and for <span class="math inline">\(a &lt; b\)</span>, <span class="math inline">\(\displaystyle\int_b^a f := -\int_a^b f\)</span>. With this convention, <span class="math inline">\(\int_a^c f = \int_a^b f + \int_b^c f\)</span> holds for <span class="math inline">\(a, b, c\)</span> in any order.</p>
 </section>
-<section id="the-fundamental-theorem-of-calculus" class="level2" data-number="6.5">
-<h2 data-number="6.5" class="anchored" data-anchor-id="the-fundamental-theorem-of-calculus"><span class="header-section-number">6.5</span> The Fundamental Theorem of Calculus</h2>
+<section id="continuous-functions-are-riemann-integrable" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="continuous-functions-are-riemann-integrable"><span class="header-section-number">6.4</span> Continuous functions are Riemann integrable</h2>
+<div id="prp-continuous-integrable" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.16</strong></span> Continuous functions are Riemann integrable. i.e.&nbsp;<span class="math inline">\(C([a,b]) \subseteq R([a,b])\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> be continuous. Then <span class="math inline">\(f\)</span> is <a href="../Continuous-Functions/continuous-functions.html#thm-bounded-on-interval" class="quarto-xref">bounded</a>, so <span class="math inline">\(U\)</span> and <span class="math inline">\(L\)</span> are defined. By the <a href="#prp-darboux-criterion" class="quarto-xref">Darboux criterion</a>, we want to find, for any <span class="math inline">\(\varepsilon &gt; 0\)</span>, a partition <span class="math inline">\(P\)</span> s.t. <span class="math inline">\(U(P, f) - L(P, f) &lt; \varepsilon\)</span>.</p>
+<p>Take the evenly spaced partition <span class="math inline">\(P_N\)</span> with <span class="math inline">\(x_i = a + \dfrac{i(b-a)}{N}\)</span>, <span class="math inline">\(i = 0, \dots, N\)</span>. <span class="math display">\[
+U(P_N, f) - L(P_N, f) = \sum_{i=0}^{N-1} \frac{b-a}{N} \Big(\sup_{[x_i, x_{i+1}]} f - \inf_{[x_i, x_{i+1}]} f\Big).
+\]</span> We want each term in the bracket to be at most <span class="math inline">\(\eta := \dfrac{\varepsilon}{2(b-a)}\)</span>.</p>
+<p><span class="math inline">\(f\)</span> is <a href="../Continuous-Functions/continuous-functions.html#thm-uniform-continuity-interval" class="quarto-xref">uniformly continuous</a> on <span class="math inline">\([a,b]\)</span>. Let <span class="math inline">\(\delta_\eta &gt; 0\)</span> be s.t. <span class="math inline">\(\forall x, y \in [a,b]\)</span>, <span class="math inline">\(|x - y| &lt; \delta_\eta \Rightarrow |f(x) - f(y)| &lt; \eta\)</span>. Choose <span class="math inline">\(N\)</span> s.t. <span class="math inline">\(\dfrac{b-a}{N} &lt; \delta_\eta\)</span>, i.e.&nbsp;<span class="math inline">\(N &gt; \dfrac{b-a}{\delta_\eta}\)</span>. Then any two points <span class="math inline">\(x, y \in [x_i, x_{i+1}]\)</span> have <span class="math inline">\(|f(x) - f(y)| &lt; \eta\)</span>, so <span class="math display">\[
+\sup_{[x_i, x_{i+1}]} f - \inf_{[x_i, x_{i+1}]} f = \sup_{x, y \in [x_i, x_{i+1}]} \big(f(x) - f(y)\big) \leq \eta.
+\]</span> Thus <span class="math display">\[
+U(P_N, f) - L(P_N, f) \leq \sum_{i=0}^{N-1} \frac{b-a}{N}\, \eta = (b-a)\, \eta = \frac{\varepsilon}{2} &lt; \varepsilon.
+\]</span> <span style="display: block; text-align: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>In fact, a bounded function with finitely many discontinuities is also Riemann integrable. We will not need this.</p>
+</div>
+</section>
+<section id="riemann-sums" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="riemann-sums"><span class="header-section-number">6.5</span> Riemann sums</h2>
+<p>How well do the upper and lower sums approximate the integral when the partition is fine?</p>
+<div id="def-mesh-size" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.17 (Mesh size)</strong></span> The mesh size of a partition <span class="math inline">\(P = \{x_0, \dots, x_N\}\)</span> is <span class="math display">\[
+\|P\| := \max\{x_{i+1} - x_i : i = 0, 1, \dots, N-1\},
+\]</span> i.e.&nbsp;the size of the largest gap.</p>
+</div>
+<div id="lem-mesh-size" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 6.18</strong></span> If <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> is Riemann integrable, then for every <span class="math inline">\(\varepsilon &gt; 0\)</span> there is a <span class="math inline">\(\delta &gt; 0\)</span> s.t. if <span class="math inline">\(P\)</span> is a partition with <span class="math inline">\(\|P\| &lt; \delta\)</span>, then <span class="math display">\[
+U(P, f) - L(P, f) \leq \varepsilon.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(M := \sup_{[a,b]} f - \inf_{[a,b]} f\)</span>. If <span class="math inline">\(M = 0\)</span>, then <span class="math inline">\(f\)</span> is constant and <span class="math inline">\(U(P, f) = L(P, f)\)</span> for all <span class="math inline">\(P\)</span>.</p>
+<p>Otherwise, by the <a href="#prp-darboux-criterion" class="quarto-xref">Darboux criterion</a>, there is a partition <span class="math inline">\(P_0 = \{t_0, \dots, t_m\}\)</span> with <span class="math display">\[
+U(P_0, f) - L(P_0, f) &lt; \frac{\varepsilon}{2}.
+\]</span> Let <span class="math inline">\(\delta := \dfrac{\varepsilon}{4mM}\)</span>.</p>
+<p>Take any partition <span class="math inline">\(P\)</span> with <span class="math inline">\(\|P\| &lt; \delta\)</span>, and let <span class="math inline">\(\tilde P = P \cup P_0\)</span>. Since <span class="math inline">\(\tilde P\)</span> is a refinement of <span class="math inline">\(P_0\)</span>, by the <a href="#lem-refinement" class="quarto-xref">lemma</a>, <span class="math display">\[
+U(\tilde P, f) - L(\tilde P, f) \leq U(P_0, f) - L(P_0, f) &lt; \frac{\varepsilon}{2}.
+\]</span></p>
+<p>Going from <span class="math inline">\(P\)</span> to <span class="math inline">\(\tilde P\)</span>, we added at most <span class="math inline">\(m - 1\)</span> points (<span class="math inline">\(t_1, \dots, t_{m-1}\)</span>). So there are at most <span class="math inline">\(m-1\)</span> intervals of <span class="math inline">\(P\)</span> where the sums change. On such an interval <span class="math inline">\([x_i, x_{i+1}]\)</span>, the contribution to <span class="math inline">\(U(P, f)\)</span> is <span class="math inline">\((x_{i+1} - x_i) \sup f\)</span>, and after adding points it is still at least <span class="math inline">\((x_{i+1} - x_i) \inf f\)</span>. Since <span class="math inline">\(\sup f - \inf f \leq M\)</span> and <span class="math inline">\(x_{i+1} - x_i &lt; \delta\)</span>, the contribution changes by at most <span class="math inline">\(M\delta\)</span>. Thus <span class="math display">\[
+U(P, f) - U(\tilde P, f) \leq mM\delta \quad \text{and} \quad L(\tilde P, f) - L(P, f) \leq mM\delta.
+\]</span> Therefore <span class="math display">\[
+\begin{aligned}
+U(P, f) - L(P, f) &amp;= \big[U(P, f) - U(\tilde P, f)\big] + \big[U(\tilde P, f) - L(\tilde P, f)\big] \\
+&amp;\quad + \big[L(\tilde P, f) - L(P, f)\big] \\
+&amp;\leq mM\delta + \frac{\varepsilon}{2} + mM\delta = \varepsilon.
+\end{aligned}
+\]</span> <span style="display: block; text-align: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div id="prp-riemann-sums" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.19 (Riemann sums)</strong></span> Let <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> be Riemann integrable. For each <span class="math inline">\(n\)</span>, let <span class="math inline">\(x_i^n\)</span> be a point in the <span class="math inline">\(i\)</span>-th block, i.e. <span class="math display">\[
+a + \frac{(i-1)(b-a)}{n} \leq x_i^n \leq a + \frac{i(b-a)}{n}.
+\]</span> Then <span class="math display">\[
+\lim_{n \to \infty} \sum_{i=1}^{n} \left(\frac{b-a}{n}\right) f(x_i^n) = \int_a^b f(x)\, dx.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(P_n := \left\{a,\ a + \frac{b-a}{n},\ a + \frac{2(b-a)}{n},\ \dots,\ b\right\}\)</span>. Since <span class="math inline">\(f(x_i^n)\)</span> is between the <span class="math inline">\(\inf\)</span> and <span class="math inline">\(\sup\)</span> of <span class="math inline">\(f\)</span> on the <span class="math inline">\(i\)</span>-th block, <span class="math display">\[
+L(P_n, f) \leq \sum_{i=1}^{n} \left(\frac{b-a}{n}\right) f(x_i^n) \leq U(P_n, f).
+\]</span> Also <span class="math inline">\(L(P_n, f) \leq \int_a^b f \leq U(P_n, f)\)</span>. So the sum and the integral are both in an interval of length <span class="math inline">\(U(P_n, f) - L(P_n, f)\)</span>, and <span class="math display">\[
+\left|\sum_{i=1}^{n} \left(\frac{b-a}{n}\right) f(x_i^n) - \int_a^b f\right| \leq U(P_n, f) - L(P_n, f).
+\]</span> Since <span class="math inline">\(\|P_n\| = \dfrac{b-a}{n} \to 0\)</span>, the right-hand side <span class="math inline">\(\to 0\)</span> by the <a href="#lem-mesh-size" class="quarto-xref">mesh size lemma</a>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<p>Sums of this form are called Riemann sums. For example, taking <span class="math inline">\(x_i^n\)</span> to be the left endpoint of each block gives <span class="math display">\[
+\sum_{i=1}^{n} \left(\frac{b-a}{n}\right) f\!\left(a + \frac{(i-1)(b-a)}{n}\right) \longrightarrow \int_a^b f.
+\]</span></p>
+</section>
+<section id="the-fundamental-theorem-of-calculus" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="the-fundamental-theorem-of-calculus"><span class="header-section-number">6.6</span> The Fundamental Theorem of Calculus</h2>
 <p>There are two ways to combine differentiation and integration. “Differentiate, then integrate”:</p>
 <div id="thm-ftc1" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6.17 (Fundamental Theorem of Calculus, I)</strong></span> Let <span class="math inline">\(F : [a,b] \to \mathbb{R}\)</span> be continuous, and differentiable on <span class="math inline">\((a,b)\)</span>. Let <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> be Riemann integrable with <span class="math inline">\(F'(x) = f(x)\)</span> for all <span class="math inline">\(x \in (a,b)\)</span>. Then <span class="math display">\[
+<p><span class="theorem-title"><strong>Theorem 6.20 (Fundamental Theorem of Calculus, I)</strong></span> Let <span class="math inline">\(F : [a,b] \to \mathbb{R}\)</span> be continuous, and differentiable on <span class="math inline">\((a,b)\)</span>. Let <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> be Riemann integrable with <span class="math inline">\(F'(x) = f(x)\)</span> for all <span class="math inline">\(x \in (a,b)\)</span>. Then <span class="math display">\[
 F(b) - F(a) = \int_a^b f.
 \]</span></p>
 </div>
@@ -468,7 +519,7 @@ L(P, f) \leq F(b) - F(a) \leq U(P, f).
 </div>
 <p>“Integrate, then differentiate”:</p>
 <div id="thm-ftc2" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6.18 (Fundamental Theorem of Calculus, II)</strong></span> Let <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> be Riemann integrable. Define <span class="math inline">\(F(x) := \displaystyle\int_a^x f(t)\, dt\)</span>. Then</p>
+<p><span class="theorem-title"><strong>Theorem 6.21 (Fundamental Theorem of Calculus, II)</strong></span> Let <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> be Riemann integrable. Define <span class="math inline">\(F(x) := \displaystyle\int_a^x f(t)\, dt\)</span>. Then</p>
 <ol type="1">
 <li><span class="math inline">\(F\)</span> is continuous.</li>
 <li>If <span class="math inline">\(f\)</span> is continuous at <span class="math inline">\(x \in (a,b)\)</span>, then <span class="math inline">\(F\)</span> is differentiable at <span class="math inline">\(x\)</span> with <span class="math inline">\(F'(x) = f(x)\)</span>.</li>
@@ -493,10 +544,10 @@ f(x) - \varepsilon \leq \frac{F(y) - F(x)}{y - x} \leq f(x) + \varepsilon.
 </ol>
 </div>
 </section>
-<section id="change-of-variables" class="level2" data-number="6.6">
-<h2 data-number="6.6" class="anchored" data-anchor-id="change-of-variables"><span class="header-section-number">6.6</span> Change of variables</h2>
+<section id="change-of-variables" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="change-of-variables"><span class="header-section-number">6.7</span> Change of variables</h2>
 <div id="thm-change-of-variables" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6.19 (Change of variables)</strong></span> Let <span class="math inline">\(g \in C^1(I)\)</span> on an open interval <span class="math inline">\(I \supseteq [a,b]\)</span>, and let <span class="math inline">\(h\)</span> be a continuous function on an open interval <span class="math inline">\(J \supseteq g([a,b])\)</span>. Then <span class="math display">\[
+<p><span class="theorem-title"><strong>Theorem 6.22 (Change of variables)</strong></span> Let <span class="math inline">\(g \in C^1(I)\)</span> on an open interval <span class="math inline">\(I \supseteq [a,b]\)</span>, and let <span class="math inline">\(h\)</span> be a continuous function on an open interval <span class="math inline">\(J \supseteq g([a,b])\)</span>. Then <span class="math display">\[
 \int_a^b h(g(x))\, g'(x)\, dx = \int_{g(a)}^{g(b)} h(u)\, du.
 \]</span></p>
 </div>
@@ -513,7 +564,7 @@ G(b) - G(a) = \int_a^b h(g(x))\, g'(x)\, dx.
 </div>
 <p>(By the convention <span class="math inline">\(\int_b^a = -\int_a^b\)</span>, the formula also holds if <span class="math inline">\(a &gt; b\)</span>.)</p>
 <div id="exm-log" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6.20 (<span class="math inline">\(\log(xy) = \log x + \log y\)</span>)</strong></span> Define, for <span class="math inline">\(x &gt; 0\)</span>, <span class="math inline">\(\log(x) := \displaystyle\int_1^x \frac{1}{t}\, dt\)</span>. By <a href="#thm-ftc2" class="quarto-xref">FTC II</a>, <span class="math inline">\(\log'(x) = \dfrac1x\)</span> on <span class="math inline">\((0, \infty)\)</span>. We show that <span class="math inline">\(\log(xy) = \log(x) + \log(y)\)</span> for <span class="math inline">\(x, y &gt; 0\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 6.23 (<span class="math inline">\(\log(xy) = \log x + \log y\)</span>)</strong></span> Define, for <span class="math inline">\(x &gt; 0\)</span>, <span class="math inline">\(\log(x) := \displaystyle\int_1^x \frac{1}{t}\, dt\)</span>. By <a href="#thm-ftc2" class="quarto-xref">FTC II</a>, <span class="math inline">\(\log'(x) = \dfrac1x\)</span> on <span class="math inline">\((0, \infty)\)</span>. We show that <span class="math inline">\(\log(xy) = \log(x) + \log(y)\)</span> for <span class="math inline">\(x, y &gt; 0\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By additivity, <span class="math display">\[
@@ -524,55 +575,6 @@ h(g(t))\, g'(t) = \frac{1}{xt} \cdot x = \frac1t.
 \int_x^{xy} \frac{1}{u}\, du = \int_{g(1)}^{g(y)} h(u)\, du = \int_1^y h(g(t))\, g'(t)\, dt = \int_1^y \frac{1}{t}\, dt.
 \]</span> Thus <span class="math inline">\(\log(xy) = \log(x) + \log(y)\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
 </div>
-</section>
-<section id="riemann-sums" class="level2" data-number="6.7">
-<h2 data-number="6.7" class="anchored" data-anchor-id="riemann-sums"><span class="header-section-number">6.7</span> Riemann sums</h2>
-<p>How well do the upper and lower sums approximate the integral when the partition is fine?</p>
-<div id="def-mesh-size" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6.21 (Mesh size)</strong></span> The mesh size of a partition <span class="math inline">\(P = \{x_0, \dots, x_N\}\)</span> is <span class="math display">\[
-\|P\| := \max\{x_{i+1} - x_i : i = 0, 1, \dots, N-1\},
-\]</span> i.e.&nbsp;the size of the largest gap.</p>
-</div>
-<div id="lem-mesh-size" class="theorem lemma">
-<p><span class="theorem-title"><strong>Lemma 6.22</strong></span> If <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> is Riemann integrable, then for every <span class="math inline">\(\varepsilon &gt; 0\)</span> there is a <span class="math inline">\(\delta &gt; 0\)</span> s.t. if <span class="math inline">\(P\)</span> is a partition with <span class="math inline">\(\|P\| &lt; \delta\)</span>, then <span class="math display">\[
-U(P, f) - L(P, f) \leq \varepsilon.
-\]</span></p>
-</div>
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(M := \sup_{[a,b]} f - \inf_{[a,b]} f\)</span>. If <span class="math inline">\(M = 0\)</span>, then <span class="math inline">\(f\)</span> is constant and <span class="math inline">\(U(P, f) = L(P, f)\)</span> for all <span class="math inline">\(P\)</span>.</p>
-<p>Otherwise, by the <a href="#prp-darboux-criterion" class="quarto-xref">Darboux criterion</a>, there is a partition <span class="math inline">\(P_0 = \{t_0, \dots, t_m\}\)</span> with <span class="math display">\[
-U(P_0, f) - L(P_0, f) &lt; \frac{\varepsilon}{2}.
-\]</span> Let <span class="math inline">\(\delta := \dfrac{\varepsilon}{4mM}\)</span>.</p>
-<p>Take any partition <span class="math inline">\(P\)</span> with <span class="math inline">\(\|P\| &lt; \delta\)</span>, and let <span class="math inline">\(\tilde P = P \cup P_0\)</span>. Since <span class="math inline">\(\tilde P\)</span> is a refinement of <span class="math inline">\(P_0\)</span>, by the <a href="#lem-refinement" class="quarto-xref">lemma</a>, <span class="math display">\[
-U(\tilde P, f) - L(\tilde P, f) \leq U(P_0, f) - L(P_0, f) &lt; \frac{\varepsilon}{2}.
-\]</span></p>
-<p>Going from <span class="math inline">\(P\)</span> to <span class="math inline">\(\tilde P\)</span>, we added at most <span class="math inline">\(m - 1\)</span> points (<span class="math inline">\(t_1, \dots, t_{m-1}\)</span>). So there are at most <span class="math inline">\(m-1\)</span> intervals of <span class="math inline">\(P\)</span> where the sums change. On such an interval <span class="math inline">\([x_i, x_{i+1}]\)</span>, the contribution to <span class="math inline">\(U(P, f)\)</span> is <span class="math inline">\((x_{i+1} - x_i) \sup f\)</span>, and after adding points it is still at least <span class="math inline">\((x_{i+1} - x_i) \inf f\)</span>. Since <span class="math inline">\(\sup f - \inf f \leq M\)</span> and <span class="math inline">\(x_{i+1} - x_i &lt; \delta\)</span>, the contribution changes by at most <span class="math inline">\(M\delta\)</span>. Thus <span class="math display">\[
-U(P, f) - U(\tilde P, f) \leq mM\delta \quad \text{and} \quad L(\tilde P, f) - L(P, f) \leq mM\delta.
-\]</span> Therefore <span class="math display">\[
-\begin{aligned}
-U(P, f) - L(P, f) &amp;= \big[U(P, f) - U(\tilde P, f)\big] + \big[U(\tilde P, f) - L(\tilde P, f)\big] \\
-&amp;\quad + \big[L(\tilde P, f) - L(P, f)\big] \\
-&amp;\leq mM\delta + \frac{\varepsilon}{2} + mM\delta = \varepsilon.
-\end{aligned}
-\]</span> <span style="display: block; text-align: right;"><span class="math inline">\(\square\)</span></span></p>
-</div>
-<div id="prp-riemann-sums" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 6.23 (Riemann sums)</strong></span> Let <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> be Riemann integrable. For each <span class="math inline">\(n\)</span>, let <span class="math inline">\(x_i^n\)</span> be a point in the <span class="math inline">\(i\)</span>-th block, i.e. <span class="math display">\[
-a + \frac{(i-1)(b-a)}{n} \leq x_i^n \leq a + \frac{i(b-a)}{n}.
-\]</span> Then <span class="math display">\[
-\lim_{n \to \infty} \sum_{i=1}^{n} \left(\frac{b-a}{n}\right) f(x_i^n) = \int_a^b f(x)\, dx.
-\]</span></p>
-</div>
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(P_n := \left\{a,\ a + \frac{b-a}{n},\ a + \frac{2(b-a)}{n},\ \dots,\ b\right\}\)</span>. Since <span class="math inline">\(f(x_i^n)\)</span> is between the <span class="math inline">\(\inf\)</span> and <span class="math inline">\(\sup\)</span> of <span class="math inline">\(f\)</span> on the <span class="math inline">\(i\)</span>-th block, <span class="math display">\[
-L(P_n, f) \leq \sum_{i=1}^{n} \left(\frac{b-a}{n}\right) f(x_i^n) \leq U(P_n, f).
-\]</span> Also <span class="math inline">\(L(P_n, f) \leq \int_a^b f \leq U(P_n, f)\)</span>. So the sum and the integral are both in an interval of length <span class="math inline">\(U(P_n, f) - L(P_n, f)\)</span>, and <span class="math display">\[
-\left|\sum_{i=1}^{n} \left(\frac{b-a}{n}\right) f(x_i^n) - \int_a^b f\right| \leq U(P_n, f) - L(P_n, f).
-\]</span> Since <span class="math inline">\(\|P_n\| = \dfrac{b-a}{n} \to 0\)</span>, the right-hand side <span class="math inline">\(\to 0\)</span> by the <a href="#lem-mesh-size" class="quarto-xref">mesh size lemma</a>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
-</div>
-<p>Sums of this form are called Riemann sums. For example, taking <span class="math inline">\(x_i^n\)</span> to be the left endpoint of each block gives <span class="math display">\[
-\sum_{i=1}^{n} \left(\frac{b-a}{n}\right) f\!\left(a + \frac{(i-1)(b-a)}{n}\right) \longrightarrow \int_a^b f.
-\]</span></p>
 
 
 </section>

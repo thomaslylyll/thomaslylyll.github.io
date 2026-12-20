@@ -393,6 +393,14 @@ Let $f^{(k)}$ denote the $k^{th}$ derivative of $f$. We say $f$ is $C^k(I)$ if $
 i.e. $f$ is $k$ times continuously differentiable. e.g. $C^0$ just means continuous.
 :::
 
+::: {#exm-abs-cubed}
+$f(x) = |x|^3$ is $C^2$ but not $C^3$. For $x > 0$, $f(x) = x^3$, $f'(x) = 3x^2$, $f''(x) = 6x$. For $x < 0$, $f(x) = -x^3$, $f'(x) = -3x^2$, $f''(x) = -6x$. At $0$,
+$$
+f'(0) = \lim_{h \to 0} \frac{|h|^3}{h} = \lim_{h \to 0} h\,|h| = 0, \qquad f''(0) = \lim_{h \to 0} \frac{f'(h)}{h} = \lim_{h \to 0} 3|h| = 0.
+$$
+So $f''(x) = 6|x|$ for all $x$, which is continuous. But $f'''(0)$ does not exist: $\dfrac{f''(h) - f''(0)}{h} = \dfrac{6|h|}{h} = \pm 6$ for $\pm h > 0$, so the limit as $h \to 0$ does not exist.
+:::
+
 ::: {#def-taylor-polynomial name="Taylor polynomial"}
 Let $f$ be $k$ times differentiable, and $x_0 \in I$. The Taylor polynomial of order $k$ at $x_0$ is
 $$
@@ -406,6 +414,38 @@ $$
 ::: {.remark}
 If $f$ is a polynomial of degree $\leq k$, then $f = p^k_{x_0}$ for all $x_0$. This follows by applying the [formula for the coefficients](#prp-polynomial-coefficients){.quarto-xref} to $y \mapsto f(x_0 + y)$.
 :::
+
+::: {#exm-taylor-sine}
+Let $f(x) = \sin(x)$ and $x_0 = 0$. The derivatives are $\sin, \cos, -\sin, -\cos, \sin, \dots$, so at $0$ they are $0, 1, 0, -1, 0, 1, \dots$. The even derivatives vanish at $0$, hence
+$$
+p^1_0(x) = x, \qquad p^3_0(x) = x - \frac{x^3}{6}, \qquad p^5_0(x) = x - \frac{x^3}{6} + \frac{x^5}{120}, \qquad \dots
+$$
+and $p^{2m}_0 = p^{2m-1}_0$ for all $m$. Near $0$ these polynomials are reasonable approximations of $\sin$, and they get better as the degree rises.
+:::
+
+```{=html}
+<div style="text-align: center; margin: 1.2rem 0;">
+<svg viewBox="0 0 560 260" width="560" role="img" aria-label="sin x and its Taylor polynomials of degree 1, 3, 5, 7 at 0" style="font-family: inherit; font-size: 12px;">
+<defs><clipPath id="sinclip"><rect x="10" y="10" width="540" height="240"/></clipPath></defs>
+<line x1="10" y1="130" x2="550" y2="130" stroke="#2b2925"/>
+<line x1="280" y1="10" x2="280" y2="250" stroke="#2b2925"/>
+<g clip-path="url(#sinclip)">
+<polyline points="6.4,389.2 9.1,386.6 11.9,384.0 14.6,381.4 17.3,378.8 20.1,376.2 22.8,373.6 25.6,371.1 28.3,368.5 31.0,365.9 33.8,363.3 36.5,360.7 39.2,358.1 42.0,355.5 44.7,352.9 47.4,350.3 50.2,347.7 52.9,345.1 55.6,342.5 58.4,340.0 61.1,337.4 63.9,334.8 66.6,332.2 69.3,329.6 72.1,327.0 74.8,324.4 77.5,321.8 80.3,319.2 83.0,316.6 85.7,314.0 88.5,311.4 91.2,308.8 94.0,306.3 96.7,303.7 99.4,301.1 102.2,298.5 104.9,295.9 107.6,293.3 110.4,290.7 113.1,288.1 115.8,285.5 118.6,282.9 121.3,280.3 124.0,277.7 126.8,275.2 129.5,272.6 132.3,270.0 135.0,267.4 137.7,264.8 140.5,262.2 143.2,259.6 145.9,257.0 148.7,254.4 151.4,251.8 154.1,249.2 156.9,246.6 159.6,244.0 162.4,241.5 165.1,238.9 167.8,236.3 170.6,233.7 173.3,231.1 176.0,228.5 178.8,225.9 181.5,223.3 184.2,220.7 187.0,218.1 189.7,215.5 192.4,212.9 195.2,210.4 197.9,207.8 200.7,205.2 203.4,202.6 206.1,200.0 208.9,197.4 211.6,194.8 214.3,192.2 217.1,189.6 219.8,187.0 222.5,184.4 225.3,181.8 228.0,179.2 230.8,176.7 233.5,174.1 236.2,171.5 239.0,168.9 241.7,166.3 244.4,163.7 247.2,161.1 249.9,158.5 252.6,155.9 255.4,153.3 258.1,150.7 260.8,148.1 263.6,145.6 266.3,143.0 269.1,140.4 271.8,137.8 274.5,135.2 277.3,132.6 280.0,130.0 282.7,127.4 285.5,124.8 288.2,122.2 290.9,119.6 293.7,117.0 296.4,114.4 299.2,111.9 301.9,109.3 304.6,106.7 307.4,104.1 310.1,101.5 312.8,98.9 315.6,96.3 318.3,93.7 321.0,91.1 323.8,88.5 326.5,85.9 329.2,83.3 332.0,80.8 334.7,78.2 337.5,75.6 340.2,73.0 342.9,70.4 345.7,67.8 348.4,65.2 351.1,62.6 353.9,60.0 356.6,57.4 359.3,54.8 362.1,52.2 364.8,49.6 367.6,47.1 370.3,44.5 373.0,41.9 375.8,39.3 378.5,36.7 381.2,34.1 384.0,31.5 386.7,28.9 389.4,26.3 392.2,23.7 394.9,21.1 397.6,18.5 400.4,16.0 403.1,13.4 405.9,10.8 408.6,8.2 411.3,5.6 414.1,3.0 416.8,0.4 419.5,-2.2 422.3,-4.8 425.0,-7.4 427.7,-10.0 430.5,-12.6 433.2,-15.2 436.0,-17.7 438.7,-20.3 441.4,-22.9 444.2,-25.5 446.9,-28.1 449.6,-30.7 452.4,-33.3 455.1,-35.9 457.8,-38.5 460.6,-41.1 463.3,-43.7 466.0,-46.3 468.8,-48.8 471.5,-51.4 474.3,-54.0 477.0,-56.6 479.7,-59.2 482.5,-61.8 485.2,-64.4 487.9,-67.0 490.7,-69.6 493.4,-72.2 496.1,-74.8 498.9,-77.4 501.6,-80.0 504.4,-82.5 507.1,-85.1 509.8,-87.7 512.6,-90.3 515.3,-92.9 518.0,-95.5 520.8,-98.1 523.5,-100.7 526.2,-103.3 529.0,-105.9 531.7,-108.5 534.4,-111.1 537.2,-113.6 539.9,-116.2 542.7,-118.8 545.4,-121.4 548.1,-124.0 550.9,-126.6 553.6,-129.2" fill="none" stroke="#d4dde7" stroke-width="1.8"/>
+<polyline points="6.4,-1850.3 9.1,-1786.4 11.9,-1723.8 14.6,-1662.5 17.3,-1602.5 20.1,-1543.8 22.8,-1486.4 25.6,-1430.3 28.3,-1375.4 31.0,-1321.7 33.8,-1269.3 36.5,-1218.1 39.2,-1168.1 42.0,-1119.2 44.7,-1071.5 47.4,-1025.0 50.2,-979.6 52.9,-935.4 55.6,-892.2 58.4,-850.2 61.1,-809.3 63.9,-769.4 66.6,-730.6 69.3,-692.8 72.1,-656.1 74.8,-620.4 77.5,-585.7 80.3,-552.0 83.0,-519.3 85.7,-487.5 88.5,-456.7 91.2,-426.8 94.0,-397.9 96.7,-369.9 99.4,-342.8 102.2,-316.5 104.9,-291.2 107.6,-266.7 110.4,-243.0 113.1,-220.2 115.8,-198.2 118.6,-177.0 121.3,-156.6 124.0,-137.0 126.8,-118.1 129.5,-100.0 132.3,-82.7 135.0,-66.0 137.7,-50.1 140.5,-34.9 143.2,-20.3 145.9,-6.5 148.7,6.7 151.4,19.3 154.1,31.2 156.9,42.6 159.6,53.3 162.4,63.4 165.1,72.9 167.8,81.9 170.6,90.4 173.3,98.2 176.0,105.6 178.8,112.5 181.5,118.8 184.2,124.7 187.0,130.1 189.7,135.1 192.4,139.6 195.2,143.6 197.9,147.3 200.7,150.5 203.4,153.4 206.1,155.9 208.9,158.0 211.6,159.8 214.3,161.2 217.1,162.4 219.8,163.2 222.5,163.7 225.3,163.9 228.0,163.9 230.8,163.6 233.5,163.1 236.2,162.3 239.0,161.3 241.7,160.1 244.4,158.8 247.2,157.2 249.9,155.5 252.6,153.7 255.4,151.7 258.1,149.6 260.8,147.4 263.6,145.1 266.3,142.7 269.1,140.2 271.8,137.7 274.5,135.2 277.3,132.6 280.0,130.0 282.7,127.4 285.5,124.8 288.2,122.3 290.9,119.8 293.7,117.3 296.4,114.9 299.2,112.6 301.9,110.4 304.6,108.3 307.4,106.3 310.1,104.5 312.8,102.8 315.6,101.2 318.3,99.9 321.0,98.7 323.8,97.7 326.5,96.9 329.2,96.4 332.0,96.1 334.7,96.1 337.5,96.3 340.2,96.8 342.9,97.6 345.7,98.8 348.4,100.2 351.1,102.0 353.9,104.1 356.6,106.6 359.3,109.5 362.1,112.7 364.8,116.4 367.6,120.4 370.3,124.9 373.0,129.9 375.8,135.3 378.5,141.2 381.2,147.5 384.0,154.4 386.7,161.8 389.4,169.6 392.2,178.1 394.9,187.1 397.6,196.6 400.4,206.7 403.1,217.4 405.9,228.8 408.6,240.7 411.3,253.3 414.1,266.5 416.8,280.3 419.5,294.9 422.3,310.1 425.0,326.0 427.7,342.7 430.5,360.0 433.2,378.1 436.0,397.0 438.7,416.6 441.4,437.0 444.2,458.2 446.9,480.2 449.6,503.0 452.4,526.7 455.1,551.2 457.8,576.5 460.6,602.8 463.3,629.9 466.0,657.9 468.8,686.8 471.5,716.7 474.3,747.5 477.0,779.3 479.7,812.0 482.5,845.7 485.2,880.4 487.9,916.1 490.7,952.8 493.4,990.6 496.1,1029.4 498.9,1069.3 501.6,1110.2 504.4,1152.2 507.1,1195.4 509.8,1239.6 512.6,1285.0 515.3,1331.5 518.0,1379.2 520.8,1428.1 523.5,1478.1 526.2,1529.3 529.0,1581.7 531.7,1635.4 534.4,1690.3 537.2,1746.4 539.9,1803.8 542.7,1862.5 545.4,1922.5 548.1,1983.8 550.9,2046.4 553.6,2110.3" fill="none" stroke="#b9c7d6" stroke-width="1.8"/>
+<polyline points="6.4,3954.5 9.1,3733.9 11.9,3523.3 14.6,3322.2 17.3,3130.5 20.1,2947.8 22.8,2773.7 25.6,2608.0 28.3,2450.4 31.0,2300.6 33.8,2158.3 36.5,2023.3 39.2,1895.3 42.0,1774.0 44.7,1659.2 47.4,1550.6 50.2,1448.0 52.9,1351.1 55.6,1259.8 58.4,1173.8 61.1,1092.8 63.9,1016.8 66.6,945.4 69.3,878.4 72.1,815.7 74.8,757.1 77.5,702.4 80.3,651.4 83.0,603.9 85.7,559.8 88.5,518.9 91.2,481.0 94.0,446.1 96.7,413.8 99.4,384.2 102.2,357.0 104.9,332.1 107.6,309.4 110.4,288.8 113.1,270.1 115.8,253.2 118.6,238.0 121.3,224.4 124.0,212.3 126.8,201.5 129.5,192.1 132.3,183.9 135.0,176.7 137.7,170.6 140.5,165.4 143.2,161.1 145.9,157.5 148.7,154.7 151.4,152.4 154.1,150.8 156.9,149.7 159.6,149.0 162.4,148.7 165.1,148.8 167.8,149.2 170.6,149.8 173.3,150.6 176.0,151.6 178.8,152.7 181.5,153.9 184.2,155.2 187.0,156.5 189.7,157.8 192.4,159.0 195.2,160.3 197.9,161.4 200.7,162.5 203.4,163.4 206.1,164.2 208.9,164.9 211.6,165.5 214.3,165.9 217.1,166.1 219.8,166.2 222.5,166.1 225.3,165.8 228.0,165.3 230.8,164.7 233.5,163.9 236.2,162.9 239.0,161.8 241.7,160.5 244.4,159.0 247.2,157.4 249.9,155.6 252.6,153.7 255.4,151.7 258.1,149.6 260.8,147.4 263.6,145.1 266.3,142.7 269.1,140.2 271.8,137.7 274.5,135.2 277.3,132.6 280.0,130.0 282.7,127.4 285.5,124.8 288.2,122.3 290.9,119.8 293.7,117.3 296.4,114.9 299.2,112.6 301.9,110.4 304.6,108.3 307.4,106.3 310.1,104.4 312.8,102.6 315.6,101.0 318.3,99.5 321.0,98.2 323.8,97.1 326.5,96.1 329.2,95.3 332.0,94.7 334.7,94.2 337.5,93.9 340.2,93.8 342.9,93.9 345.7,94.1 348.4,94.5 351.1,95.1 353.9,95.8 356.6,96.6 359.3,97.5 362.1,98.6 364.8,99.7 367.6,101.0 370.3,102.2 373.0,103.5 375.8,104.8 378.5,106.1 381.2,107.3 384.0,108.4 386.7,109.4 389.4,110.2 392.2,110.8 394.9,111.2 397.6,111.3 400.4,111.0 403.1,110.3 405.9,109.2 408.6,107.6 411.3,105.3 414.1,102.5 416.8,98.9 419.5,94.6 422.3,89.4 425.0,83.3 427.7,76.1 430.5,67.9 433.2,58.5 436.0,47.7 438.7,35.6 441.4,22.0 444.2,6.8 446.9,-10.1 449.6,-28.8 452.4,-49.4 455.1,-72.1 457.8,-97.0 460.6,-124.2 463.3,-153.8 466.0,-186.1 468.8,-221.0 471.5,-258.9 474.3,-299.8 477.0,-343.9 479.7,-391.4 482.5,-442.4 485.2,-497.1 487.9,-555.7 490.7,-618.4 493.4,-685.4 496.1,-756.8 498.9,-832.8 501.6,-913.8 504.4,-999.8 507.1,-1091.1 509.8,-1188.0 512.6,-1290.6 515.3,-1399.2 518.0,-1514.0 520.8,-1635.3 523.5,-1763.3 526.2,-1898.3 529.0,-2040.6 531.7,-2190.4 534.4,-2348.0 537.2,-2513.7 539.9,-2687.8 542.7,-2870.5 545.4,-3062.2 548.1,-3263.3 550.9,-3473.9 553.6,-3694.5" fill="none" stroke="#8aa3bb" stroke-width="1.8"/>
+<polyline points="6.4,-3210.3 9.1,-2944.1 11.9,-2696.6 14.6,-2466.7 17.3,-2253.4 20.1,-2055.6 22.8,-1872.5 25.6,-1703.0 28.3,-1546.4 31.0,-1401.8 33.8,-1268.5 36.5,-1145.7 39.2,-1032.7 42.0,-928.9 44.7,-833.6 47.4,-746.3 50.2,-666.2 52.9,-593.1 55.6,-526.2 58.4,-465.3 61.1,-409.7 63.9,-359.1 66.6,-313.2 69.3,-271.4 72.1,-233.6 74.8,-199.3 77.5,-168.2 80.3,-140.1 83.0,-114.8 85.7,-91.8 88.5,-71.1 91.2,-52.5 94.0,-35.6 96.7,-20.4 99.4,-6.7 102.2,5.7 104.9,17.0 107.6,27.2 110.4,36.4 113.1,44.9 115.8,52.6 118.6,59.7 121.3,66.2 124.0,72.2 126.8,77.8 129.5,83.0 132.3,87.9 135.0,92.6 137.7,96.9 140.5,101.1 143.2,105.1 145.9,108.9 148.7,112.6 151.4,116.1 154.1,119.6 156.9,122.9 159.6,126.1 162.4,129.3 165.1,132.3 167.8,135.2 170.6,138.1 173.3,140.8 176.0,143.4 178.8,145.9 181.5,148.3 184.2,150.6 187.0,152.7 189.7,154.7 192.4,156.6 195.2,158.3 197.9,159.8 200.7,161.2 203.4,162.4 206.1,163.5 208.9,164.4 211.6,165.0 214.3,165.5 217.1,165.9 219.8,166.0 222.5,165.9 225.3,165.7 228.0,165.3 230.8,164.6 233.5,163.9 236.2,162.9 239.0,161.8 241.7,160.4 244.4,159.0 247.2,157.4 249.9,155.6 252.6,153.7 255.4,151.7 258.1,149.6 260.8,147.4 263.6,145.1 266.3,142.7 269.1,140.2 271.8,137.7 274.5,135.2 277.3,132.6 280.0,130.0 282.7,127.4 285.5,124.8 288.2,122.3 290.9,119.8 293.7,117.3 296.4,114.9 299.2,112.6 301.9,110.4 304.6,108.3 307.4,106.3 310.1,104.4 312.8,102.6 315.6,101.0 318.3,99.6 321.0,98.2 323.8,97.1 326.5,96.1 329.2,95.4 332.0,94.7 334.7,94.3 337.5,94.1 340.2,94.0 342.9,94.1 345.7,94.5 348.4,95.0 351.1,95.6 353.9,96.5 356.6,97.6 359.3,98.8 362.1,100.2 364.8,101.7 367.6,103.4 370.3,105.3 373.0,107.3 375.8,109.4 378.5,111.7 381.2,114.1 384.0,116.6 386.7,119.2 389.4,121.9 392.2,124.8 394.9,127.7 397.6,130.7 400.4,133.9 403.1,137.1 405.9,140.4 408.6,143.9 411.3,147.4 414.1,151.1 416.8,154.9 419.5,158.9 422.3,163.1 425.0,167.4 427.7,172.1 430.5,177.0 433.2,182.2 436.0,187.8 438.7,193.8 441.4,200.3 444.2,207.4 446.9,215.1 449.6,223.6 452.4,232.8 455.1,243.0 457.8,254.3 460.6,266.7 463.3,280.4 466.0,295.6 468.8,312.5 471.5,331.1 474.3,351.8 477.0,374.8 479.7,400.1 482.5,428.2 485.2,459.3 487.9,493.6 490.7,531.4 493.4,573.2 496.1,619.1 498.9,669.7 501.6,725.3 504.4,786.2 507.1,853.1 509.8,926.2 512.6,1006.3 515.3,1093.6 518.0,1188.9 520.8,1292.7 523.5,1405.7 526.2,1528.5 529.0,1661.8 531.7,1806.4 534.4,1963.0 537.2,2132.5 539.9,2315.6 542.7,2513.4 545.4,2726.7 548.1,2956.6 550.9,3204.1 553.6,3470.3" fill="none" stroke="#5f82a3" stroke-width="1.8"/>
+<polyline points="6.4,158.6 9.1,156.9 11.9,155.1 14.6,153.2 17.3,151.2 20.1,149.0 22.8,146.8 25.6,144.4 28.3,142.0 31.0,139.6 33.8,137.0 36.5,134.5 39.2,131.9 42.0,129.3 44.7,126.7 47.4,124.2 50.2,121.6 52.9,119.1 55.6,116.7 58.4,114.3 61.1,112.0 63.9,109.8 66.6,107.7 69.3,105.7 72.1,103.9 74.8,102.2 77.5,100.6 80.3,99.2 83.0,97.9 85.7,96.8 88.5,95.9 91.2,95.2 94.0,94.6 96.7,94.2 99.4,94.0 102.2,94.0 104.9,94.2 107.6,94.6 110.4,95.1 113.1,95.8 115.8,96.7 118.6,97.8 121.3,99.1 124.0,100.5 126.8,102.0 129.5,103.7 132.3,105.6 135.0,107.5 137.7,109.6 140.5,111.8 143.2,114.1 145.9,116.4 148.7,118.9 151.4,121.4 154.1,123.9 156.9,126.5 159.6,129.0 162.4,131.6 165.1,134.2 167.8,136.8 170.6,139.3 173.3,141.8 176.0,144.2 178.8,146.5 181.5,148.8 184.2,151.0 187.0,153.0 189.7,154.9 192.4,156.7 195.2,158.4 197.9,159.9 200.7,161.3 203.4,162.5 206.1,163.5 208.9,164.4 211.6,165.1 214.3,165.6 217.1,165.9 219.8,166.0 222.5,165.9 225.3,165.7 228.0,165.3 230.8,164.6 233.5,163.9 236.2,162.9 239.0,161.8 241.7,160.4 244.4,159.0 247.2,157.4 249.9,155.6 252.6,153.7 255.4,151.7 258.1,149.6 260.8,147.4 263.6,145.1 266.3,142.7 269.1,140.2 271.8,137.7 274.5,135.2 277.3,132.6 280.0,130.0 282.7,127.4 285.5,124.8 288.2,122.3 290.9,119.8 293.7,117.3 296.4,114.9 299.2,112.6 301.9,110.4 304.6,108.3 307.4,106.3 310.1,104.4 312.8,102.6 315.6,101.0 318.3,99.6 321.0,98.2 323.8,97.1 326.5,96.1 329.2,95.4 332.0,94.7 334.7,94.3 337.5,94.1 340.2,94.0 342.9,94.1 345.7,94.4 348.4,94.9 351.1,95.6 353.9,96.5 356.6,97.5 359.3,98.7 362.1,100.1 364.8,101.6 367.6,103.3 370.3,105.1 373.0,107.0 375.8,109.0 378.5,111.2 381.2,113.5 384.0,115.8 386.7,118.2 389.4,120.7 392.2,123.2 394.9,125.8 397.6,128.4 400.4,131.0 403.1,133.5 405.9,136.1 408.6,138.6 411.3,141.1 414.1,143.6 416.8,145.9 419.5,148.2 422.3,150.4 425.0,152.5 427.7,154.4 430.5,156.3 433.2,158.0 436.0,159.5 438.7,160.9 441.4,162.2 444.2,163.3 446.9,164.2 449.6,164.9 452.4,165.4 455.1,165.8 457.8,166.0 460.6,166.0 463.3,165.8 466.0,165.4 468.8,164.8 471.5,164.1 474.3,163.2 477.0,162.1 479.7,160.8 482.5,159.4 485.2,157.8 487.9,156.1 490.7,154.3 493.4,152.3 496.1,150.2 498.9,148.0 501.6,145.7 504.4,143.3 507.1,140.9 509.8,138.4 512.6,135.8 515.3,133.3 518.0,130.7 520.8,128.1 523.5,125.5 526.2,123.0 529.0,120.4 531.7,118.0 534.4,115.6 537.2,113.2 539.9,111.0 542.7,108.8 545.4,106.8 548.1,104.9 550.9,103.1 553.6,101.4" fill="none" stroke="#9a6b3f" stroke-width="2.6"/>
+</g>
+<text x="41.2" y="146" text-anchor="middle">-2π</text>
+<text x="160.6" y="146" text-anchor="middle">-π</text>
+<text x="399.4" y="146" text-anchor="middle">π</text>
+<text x="518.8" y="146" text-anchor="middle">2π</text>
+<text x="530.8" y="94.0" style="fill:#9a6b3f">sin x</text>
+<text x="544" y="124" text-anchor="end" style="fill:#8a8579">P1, P3, P5, P7 get closer and closer near 0</text>
+</svg>
+</div>
+```
+
 
 ::: {#thm-taylor name="Taylor"}
 Let $f \in C^{k+1}(I)$ and $x_0 \in I$. Then for every $x \in I$, $x \neq x_0$, there is a $c$ between $x_0$ and $x$ s.t.
@@ -429,6 +469,27 @@ Also $g(x) = 0$ by the choice of $M$.
 By the [MVT](#thm-mvt){.quarto-xref} for $g$ on the interval between $x_0$ and $x$ (where $g(x_0) = g(x) = 0$), there is an $x_1$ strictly between them s.t. $g'(x_1) = 0$. Applying the MVT to $g'$, which vanishes at $x_0$ and $x_1$, there is an $x_2$ between $x_0$ and $x_1$ (hence between $x_0$ and $x$) s.t. $g''(x_2) = 0$. Repeating $k+1$ times (each $g^{(j)}$ with $j \leq k$ is differentiable, hence continuous), we get an $x_{k+1}$ between $x_0$ and $x$ s.t. $g^{(k+1)}(x_{k+1}) = 0$.
 
 Since $p^k_{x_0}$ has degree $\leq k$, $g^{(k+1)}(s) = f^{(k+1)}(s) - (k+1)!\, M$. Let $c := x_{k+1}$. Then $0 = f^{(k+1)}(c) - (k+1)!\, M$, so $M = \dfrac{f^{(k+1)}(c)}{(k+1)!}$. [$\square$]{style="float: right;"}
+:::
+
+::: {.remark}
+1. The term $R^k_{x_0}(x) := f(x) - p^k_{x_0}(x) = \dfrac{f^{(k+1)}(c)}{(k+1)!}(x - x_0)^{k+1}$ is called the remainder, and this way of writing it is the Lagrange form of the remainder. There are other forms, but we do not need them. Note that $c$ depends on both $x$ and $x_0$.
+2. For $k = 0$, Taylor's theorem is the [MVT](#thm-mvt){.quarto-xref}: $f(x) = f(x_0) + f'(c)(x - x_0)$.
+3. In the proof we saw that $\big(p^k_{x_0}\big)^{(j)}(x_0) = f^{(j)}(x_0)$ for $j = 0, \dots, k$. So the Taylor polynomial has the same derivatives as $f$ at $x_0$ up to order $k$. This is why it is a good approximation near $x_0$.
+4. The proof only used that $f^{(k)}$ is continuous on the closed interval and that $f^{(k+1)}$ exists on the open interval (the MVT is applied to $g, g', \dots, g^{(k)}$). We assume $f \in C^{k+1}$ to keep the statement simple.
+:::
+
+We do not necessarily get good approximations from the Taylor polynomial everywhere.
+
+::: {#exm-taylor-geometric}
+Let $f(x) = \dfrac{x}{1-x}$ for $x < 1$, and expand around $x_0 = 0$. Since $f(x) = \dfrac{1}{1-x} - 1$, we get $f^{(j)}(x) = \dfrac{j!}{(1-x)^{j+1}}$ for $j \geq 1$, so $f^{(j)}(0) = j!$, $f(0) = 0$ and
+$$
+p^k_0(x) = x + x^2 + \dots + x^k.
+$$
+By the identity $(x + \dots + x^k)(1 - x) = x - x^{k+1}$,
+$$
+f(x) - p^k_0(x) = \frac{x^{k+1}}{1-x}.
+$$
+For $|x| < 1$ this $\to 0$ as $k \to \infty$: the approximation gets better as the degree rises. For $x < -1$ it gets worse: $\left|\dfrac{x^{k+1}}{1-x}\right| = \dfrac{|x|^{k+1}}{1 + |x|} \to \infty$. The polynomials $p^k_0$ are the partial sums of the geometric series $\sum_{n=1}^\infty x^n$, which converges only on $(-1,1)$.
 :::
 
 To state the size of the error, we use asymptotic notation.
@@ -498,6 +559,51 @@ $$
 $f \in C^2(I)$ is enough: by [Taylor's theorem](#thm-taylor){.quarto-xref} with $k = 1$, $f(x) = f(x_0) + \tfrac12 f''(c)(x - x_0)^2$ for some $c$ between $x_0$ and $x$, and $f''(c) > 0$ for $x$ close to $x_0$ by continuity of $f''$.
 :::
 
+We can drop the continuity of $f''$ altogether.
+
+::: {#prp-second-derivative-test name="Second derivative test"}
+Let $f : (a,b) \to \mathbb{R}$ be differentiable, $x_0 \in (a,b)$, $f'(x_0) = 0$, and suppose $f''(x_0)$ exists and $f''(x_0) > 0$. Then $f$ has a strict local minimum at $x_0$.
+:::
+
+::: {.proof}
+By the definition of $f''(x_0)$ and $f'(x_0) = 0$,
+$$
+\lim_{x \to x_0} \frac{f'(x)}{x - x_0} = f''(x_0) > 0.
+$$
+So there is $\delta > 0$ s.t. $\dfrac{f'(x)}{x - x_0} > 0$ for $0 < |x - x_0| < \delta$, i.e. $f'(x) > 0$ for $x \in (x_0, x_0 + \delta)$ and $f'(x) < 0$ for $x \in (x_0 - \delta, x_0)$.
+
+Let $0 < |x - x_0| < \delta$. Since $f$ is differentiable, it is continuous, so by the [MVT](#thm-mvt){.quarto-xref} there is $c$ strictly between $x_0$ and $x$ with
+$$
+f(x) - f(x_0) = f'(c)\,(x - x_0).
+$$
+If $x > x_0$, then $c > x_0$, so $f'(c) > 0$ and $x - x_0 > 0$. If $x < x_0$, then $c < x_0$, so $f'(c) < 0$ and $x - x_0 < 0$. In both cases $f(x) - f(x_0) > 0$. [$\square$]{style="float: right;"}
+:::
+
+Taylor's theorem also gives the higher order version.
+
+::: {#prp-nth-derivative-test name="$n^{th}$ derivative test"}
+Let $n \in \mathbb{N}$, $x_0 \in (a,b)$, and $f \in C^n\big((a,b)\big)$ with $f^{(j)}(x_0) = 0$ for $j = 1, \dots, n-1$ and $f^{(n)}(x_0) \neq 0$. Then
+
+1. If $n$ is odd, $f$ has neither a local minimum nor a local maximum at $x_0$.
+2. If $n$ is even, $f$ has a strict local minimum at $x_0$ if $f^{(n)}(x_0) > 0$, and a strict local maximum at $x_0$ if $f^{(n)}(x_0) < 0$.
+:::
+
+::: {.proof}
+By continuity of $f^{(n)}$, there is $\delta > 0$ s.t. $f^{(n)}(c)$ has the same sign as $f^{(n)}(x_0)$ for all $c \in (x_0 - \delta, x_0 + \delta)$. Let $0 < |x - x_0| < \delta$. By [Taylor's theorem](#thm-taylor){.quarto-xref} with $k = n - 1$, and since $p^{n-1}_{x_0}(x) = f(x_0)$ (all the derivatives $f^{(1)}(x_0), \dots, f^{(n-1)}(x_0)$ vanish), there is $c$ between $x_0$ and $x$ s.t.
+$$
+f(x) - f(x_0) = \frac{f^{(n)}(c)}{n!}\,(x - x_0)^n.
+$$
+Here $c \in (x_0 - \delta, x_0 + \delta)$, so $f^{(n)}(c)$ has the sign of $f^{(n)}(x_0)$.
+
+If $n$ is even, $(x - x_0)^n > 0$, so $f(x) - f(x_0)$ has the sign of $f^{(n)}(x_0)$ on both sides of $x_0$: positive for a strict minimum, negative for a strict maximum.
+
+If $n$ is odd, $(x - x_0)^n$ changes sign at $x_0$, so $f(x) - f(x_0)$ is positive on one side of $x_0$ and negative on the other. Thus there is no local extremum. [$\square$]{style="float: right;"}
+:::
+
+::: {#exm-nth-derivative-test}
+$x^4$, $-x^4$ and $x^3$ at $x_0 = 0$ all have $f'(0) = f''(0) = 0$, so the second derivative test says nothing. By the $n^{th}$ derivative test, $x^4$ ($n = 4$, $f^{(4)} = 24 > 0$) has a strict local minimum, $-x^4$ has a strict local maximum, and $x^3$ ($n = 3$ odd) has neither.
+:::
+
 ### The exponential function
 
 Let $e^x$ be the function with $e^0 = 1$ and $\dfrac{d}{dx} e^x = e^x$. Then $\dfrac{d^i}{dx^i} e^x = e^x$ for all $i$, so $e^x \in C^{k+1}(\mathbb{R})$ for all $k$ (differentiable functions are continuous), and its Taylor polynomials are
@@ -536,3 +642,66 @@ Thus $p^k_0(x) \to e^x$, i.e. $e^x = p^\infty_0(x)$. [$\square$]{style="float: r
 :::
 
 The same argument works around any $x_0$: $e^x = \displaystyle\sum_{i=0}^\infty \frac{e^{x_0}}{i!}(x - x_0)^i$ for all $x \in \mathbb{R}$.
+
+::: {#exm-approximate-e name="Approximating $e$"}
+Taylor's theorem tells us how many terms we need. For $x = 1$ we get $e - p^k_0(1) = \dfrac{e^c}{(k+1)!}$ for some $c \in (0,1)$, and $e^c < e \leq 3$ (since $i! \geq 2^{i-1}$, $e = \sum_{i=0}^\infty \frac{1}{i!} \leq 1 + \sum_{i=1}^\infty 2^{1-i} = 3$). So
+$$
+0 < e - \sum_{i=0}^{k} \frac{1}{i!} \leq \frac{3}{(k+1)!}.
+$$
+For $k = 8$ the error is at most $\dfrac{3}{9!} < 10^{-5}$, and $\displaystyle\sum_{i=0}^{8} \frac{1}{i!} = 2.718278\ldots$, so $e = 2.7182\ldots$ up to $10^{-5}$.
+:::
+
+### Taylor series
+
+If $f$ is infinitely differentiable, i.e. $f$ can be differentiated any number of times, we define the Taylor series of $f$ at $x_0$ as
+$$
+\sum_{i=0}^{\infty} \frac{f^{(i)}(x_0)}{i!}\,(x - x_0)^i = \lim_{k \to \infty} p^k_{x_0}(x).
+$$
+There is no guarantee that this series converges for any $x \neq x_0$. Even where it converges, there is no guarantee that it converges to $f$. Functions whose Taylor series at every point $x_0$ converges to $f$ in some open interval around $x_0$ are called analytic. For $e^x$ we showed this above. Here is another one.
+
+::: {#prp-sine-series}
+For all $x \in \mathbb{R}$,
+$$
+\sin(x) = \sum_{i=0}^{\infty} \frac{(-1)^i}{(2i+1)!}\, x^{2i+1} = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \dots
+$$
+:::
+
+::: {.proof}
+Every derivative of $\sin$ is one of $\pm\sin, \pm\cos$, so $\left|\sin^{(k+1)}(c)\right| \leq 1$ for all $c$. By [Taylor's theorem](#thm-taylor){.quarto-xref}, for each $x$ and $k$,
+$$
+\left|\sin(x) - p^k_0(x)\right| = \left|\frac{\sin^{(k+1)}(c)}{(k+1)!}\,x^{k+1}\right| \leq \frac{|x|^{k+1}}{(k+1)!}.
+$$
+The series $\sum_i \frac{|x|^i}{i!}$ converges (by the [convergence of the exponential series](#prp-exp-series){.quarto-xref}), so its terms $\frac{|x|^{k+1}}{(k+1)!} \to 0$. Thus $p^k_0(x) \to \sin(x)$. By the [example](#exm-taylor-sine){.quarto-xref}, $p^{2m+1}_0(x) = \sum_{i=0}^{m} \frac{(-1)^i}{(2i+1)!}x^{2i+1}$, which gives the series. [$\square$]{style="float: right;"}
+:::
+
+The same argument gives $\cos(x) = \displaystyle\sum_{i=0}^\infty \frac{(-1)^i}{(2i)!}\,x^{2i}$ for all $x \in \mathbb{R}$.
+
+A function can be infinitely differentiable and still not be analytic.
+
+::: {#exm-non-analytic name="A function that is not analytic"}
+Let $f(x) := e^{-1/x^2}$ for $x \neq 0$ and $f(0) := 0$. Then $f$ is infinitely differentiable on $\mathbb{R}$ and $f^{(k)}(0) = 0$ for all $k$. So the Taylor series of $f$ at $0$ is identically $0$. It converges for every $x$, but $f(x) > 0$ for $x \neq 0$, so it converges to $f$ only at $x = 0$. Thus $f$ is not analytic.
+:::
+
+::: {.proof}
+First, for every polynomial $q$,
+$$
+\lim_{h \to 0} q\!\left(\tfrac1h\right) e^{-1/h^2} = 0. \tag{*}
+$$
+It suffices to take $q(y) = y^m$. All terms of the series of $e^u$ are non-negative for $u > 0$, so $e^u \geq \dfrac{u^{m+1}}{(m+1)!}$. With $u = \frac{1}{h^2}$, $e^{-1/h^2} \leq (m+1)!\, h^{2m+2}$, so
+$$
+\left|h^{-m} e^{-1/h^2}\right| \leq (m+1)!\, |h|^{m+2} \to 0.
+$$
+
+Next, we claim that for each $k$ there is a polynomial $q_k$ s.t. $f^{(k)}(x) = q_k\!\left(\tfrac1x\right) e^{-1/x^2}$ for $x \neq 0$. For $k = 0$ take $q_0 = 1$. If it holds for $k$, the chain and product rules give, for $x \neq 0$,
+$$
+f^{(k+1)}(x) = \left(-\frac{1}{x^2}\, q_k'\!\left(\tfrac1x\right) + \frac{2}{x^3}\, q_k\!\left(\tfrac1x\right)\right) e^{-1/x^2} = q_{k+1}\!\left(\tfrac1x\right) e^{-1/x^2},
+$$
+with $q_{k+1}(y) := -y^2 q_k'(y) + 2y^3 q_k(y)$.
+
+Finally we show by induction that $f^{(k)}(0)$ exists and equals $0$. For $k = 0$ this is the definition. If $f^{(k)}(0) = 0$, then
+$$
+f^{(k+1)}(0) = \lim_{h \to 0} \frac{f^{(k)}(h) - 0}{h} = \lim_{h \to 0} \left(\tfrac1h\, q_k\!\left(\tfrac1h\right)\right) e^{-1/h^2} = 0
+$$
+by $(*)$ applied to the polynomial $y\, q_k(y)$. By $(*)$ again, $f^{(k)}(x) \to 0 = f^{(k)}(0)$ as $x \to 0$, so every $f^{(k)}$ is continuous. [$\square$]{style="float: right;"}
+:::
+

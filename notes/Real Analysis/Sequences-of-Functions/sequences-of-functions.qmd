@@ -124,7 +124,7 @@ Compare with pointwise convergence: $N_\varepsilon$ is chosen once, and works fo
    $$
 :::
 
-## Convergence in the uniform norm
+### Convergence in the uniform norm
 
 To measure how far two functions are from each other, we use the largest gap between them.
 

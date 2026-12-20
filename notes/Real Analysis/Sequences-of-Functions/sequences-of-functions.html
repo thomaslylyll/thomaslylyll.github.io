@@ -201,19 +201,19 @@ window.Quarto = {
   <ul>
   <li><a href="#motivation-differential-equations" id="toc-motivation-differential-equations" class="nav-link active" data-scroll-target="#motivation-differential-equations"><span class="header-section-number">7.1</span> Motivation: differential equations</a></li>
   <li><a href="#pointwise-convergence" id="toc-pointwise-convergence" class="nav-link" data-scroll-target="#pointwise-convergence"><span class="header-section-number">7.2</span> Pointwise convergence</a></li>
-  <li><a href="#uniform-convergence" id="toc-uniform-convergence" class="nav-link" data-scroll-target="#uniform-convergence"><span class="header-section-number">7.3</span> Uniform convergence</a></li>
-  <li><a href="#convergence-in-the-uniform-norm" id="toc-convergence-in-the-uniform-norm" class="nav-link" data-scroll-target="#convergence-in-the-uniform-norm"><span class="header-section-number">7.4</span> Convergence in the uniform norm</a>
+  <li><a href="#uniform-convergence" id="toc-uniform-convergence" class="nav-link" data-scroll-target="#uniform-convergence"><span class="header-section-number">7.3</span> Uniform convergence</a>
   <ul class="collapse">
-  <li><a href="#cauchy-in-the-uniform-norm" id="toc-cauchy-in-the-uniform-norm" class="nav-link" data-scroll-target="#cauchy-in-the-uniform-norm"><span class="header-section-number">7.4.1</span> Cauchy in the uniform norm</a></li>
+  <li><a href="#convergence-in-the-uniform-norm" id="toc-convergence-in-the-uniform-norm" class="nav-link" data-scroll-target="#convergence-in-the-uniform-norm"><span class="header-section-number">7.3.1</span> Convergence in the uniform norm</a></li>
+  <li><a href="#cauchy-in-the-uniform-norm" id="toc-cauchy-in-the-uniform-norm" class="nav-link" data-scroll-target="#cauchy-in-the-uniform-norm"><span class="header-section-number">7.3.2</span> Cauchy in the uniform norm</a></li>
   </ul></li>
-  <li><a href="#interchange-of-limits" id="toc-interchange-of-limits" class="nav-link" data-scroll-target="#interchange-of-limits"><span class="header-section-number">7.5</span> Interchange of limits</a>
+  <li><a href="#interchange-of-limits" id="toc-interchange-of-limits" class="nav-link" data-scroll-target="#interchange-of-limits"><span class="header-section-number">7.4</span> Interchange of limits</a>
   <ul class="collapse">
-  <li><a href="#continuity-of-the-limit" id="toc-continuity-of-the-limit" class="nav-link" data-scroll-target="#continuity-of-the-limit"><span class="header-section-number">7.5.1</span> Continuity of the limit</a></li>
-  <li><a href="#integral-of-the-limit" id="toc-integral-of-the-limit" class="nav-link" data-scroll-target="#integral-of-the-limit"><span class="header-section-number">7.5.2</span> Integral of the limit</a></li>
-  <li><a href="#derivative-of-the-limit" id="toc-derivative-of-the-limit" class="nav-link" data-scroll-target="#derivative-of-the-limit"><span class="header-section-number">7.5.3</span> Derivative of the limit</a></li>
+  <li><a href="#continuity-of-the-limit" id="toc-continuity-of-the-limit" class="nav-link" data-scroll-target="#continuity-of-the-limit"><span class="header-section-number">7.4.1</span> Continuity of the limit</a></li>
+  <li><a href="#integral-of-the-limit" id="toc-integral-of-the-limit" class="nav-link" data-scroll-target="#integral-of-the-limit"><span class="header-section-number">7.4.2</span> Integral of the limit</a></li>
+  <li><a href="#derivative-of-the-limit" id="toc-derivative-of-the-limit" class="nav-link" data-scroll-target="#derivative-of-the-limit"><span class="header-section-number">7.4.3</span> Derivative of the limit</a></li>
   </ul></li>
-  <li><a href="#convergence-of-power-series" id="toc-convergence-of-power-series" class="nav-link" data-scroll-target="#convergence-of-power-series"><span class="header-section-number">7.6</span> Convergence of power series</a></li>
-  <li><a href="#picards-theorem" id="toc-picards-theorem" class="nav-link" data-scroll-target="#picards-theorem"><span class="header-section-number">7.7</span> Picard’s theorem</a></li>
+  <li><a href="#convergence-of-power-series" id="toc-convergence-of-power-series" class="nav-link" data-scroll-target="#convergence-of-power-series"><span class="header-section-number">7.5</span> Convergence of power series</a></li>
+  <li><a href="#picards-theorem" id="toc-picards-theorem" class="nav-link" data-scroll-target="#picards-theorem"><span class="header-section-number">7.6</span> Picard’s theorem</a></li>
   </ul>
 </nav>
     </div>
@@ -320,9 +320,8 @@ f_{m_k}(x) &amp;= \sin\left((2qk+1)\frac{p}{q}\pi\right) = \sin\left(2kp\pi + \f
 \]</span></p></li>
 </ol>
 </div>
-</section>
-<section id="convergence-in-the-uniform-norm" class="level2" data-number="7.4">
-<h2 data-number="7.4" class="anchored" data-anchor-id="convergence-in-the-uniform-norm"><span class="header-section-number">7.4</span> Convergence in the uniform norm</h2>
+<section id="convergence-in-the-uniform-norm" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="convergence-in-the-uniform-norm"><span class="header-section-number">7.3.1</span> Convergence in the uniform norm</h3>
 <p>To measure how far two functions are from each other, we use the largest gap between them.</p>
 <div id="def-uniform-norm" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7.6 (Uniform norm)</strong></span> If <span class="math inline">\(f : S \to \mathbb{R}\)</span> is bounded, write <span class="math display">\[
@@ -343,8 +342,9 @@ f_{m_k}(x) &amp;= \sin\left((2qk+1)\frac{p}{q}\pi\right) = \sin\left(2kp\pi + \f
 |f_n(x) - f(x)| \leq \|f_n - f\|_\infty &lt; \varepsilon. \quad [\square]{style="float: right;"}
 \]</span></p>
 </div>
-<section id="cauchy-in-the-uniform-norm" class="level3" data-number="7.4.1">
-<h3 data-number="7.4.1" class="anchored" data-anchor-id="cauchy-in-the-uniform-norm"><span class="header-section-number">7.4.1</span> Cauchy in the uniform norm</h3>
+</section>
+<section id="cauchy-in-the-uniform-norm" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="cauchy-in-the-uniform-norm"><span class="header-section-number">7.3.2</span> Cauchy in the uniform norm</h3>
 <div id="def-uniformly-cauchy" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7.8 (Cauchy in the uniform norm)</strong></span> <span class="math inline">\(f_n : S \to \mathbb{R}\)</span> is Cauchy in the uniform norm if <span class="math display">\[
 \forall \varepsilon &gt; 0,\ \exists N \in \mathbb{N} \text{ s.t. } \forall m, k \geq N,\ \|f_m - f_k\|_\infty &lt; \varepsilon.
@@ -370,16 +370,16 @@ f_{m_k}(x) &amp;= \sin\left((2qk+1)\frac{p}{q}\pi\right) = \sin\left(2kp\pi + \f
 </div>
 </section>
 </section>
-<section id="interchange-of-limits" class="level2" data-number="7.5">
-<h2 data-number="7.5" class="anchored" data-anchor-id="interchange-of-limits"><span class="header-section-number">7.5</span> Interchange of limits</h2>
+<section id="interchange-of-limits" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="interchange-of-limits"><span class="header-section-number">7.4</span> Interchange of limits</h2>
 <p>When we have a chain of two limits, we cannot always just swap them. We look at three instances for a sequence of functions <span class="math inline">\(f_n \to f\)</span>:</p>
 <ul>
 <li>continuity,</li>
 <li>the integral,</li>
 <li>the derivative.</li>
 </ul>
-<section id="continuity-of-the-limit" class="level3" data-number="7.5.1">
-<h3 data-number="7.5.1" class="anchored" data-anchor-id="continuity-of-the-limit"><span class="header-section-number">7.5.1</span> Continuity of the limit</h3>
+<section id="continuity-of-the-limit" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="continuity-of-the-limit"><span class="header-section-number">7.4.1</span> Continuity of the limit</h3>
 <p>Is the limit of continuous functions continuous? This is the same as asking: can we interchange the limits of <span class="math inline">\(f_n \to f\)</span> and <span class="math inline">\(x_k \to x\)</span>, for any convergent sequence of inputs?</p>
 <p>Since <span class="math inline">\(f_n\)</span> is continuous, <span class="math inline">\(f_n(x_k) \to f_n(x)\)</span> as <span class="math inline">\(k \to \infty\)</span>. We want <span class="math inline">\(f(x_k) \to f(x)\)</span>. As <span class="math inline">\(f\)</span> is defined as <span class="math inline">\(\lim f_n\)</span>, we are interested in whether <span class="math display">\[
 \lim_{k \to \infty} f(x_k) = \lim_{k \to \infty} \left( \lim_{n \to \infty} f_n(x_k) \right) \overset{?}{=} \lim_{n \to \infty} \left( \lim_{k \to \infty} f_n(x_k) \right) = \lim_{n \to \infty} f_n(x) = f(x).
@@ -449,8 +449,8 @@ f_n(x) = \begin{cases} 1 - nx, &amp; x &lt; \dfrac1n \\[2mm] 0, &amp; x \geq \df
 </div>
 <p>By the contrapositive, the sequences in the <a href="#exm-pointwise-not-continuous" class="quarto-xref">examples</a> do not converge uniformly.</p>
 </section>
-<section id="integral-of-the-limit" class="level3" data-number="7.5.2">
-<h3 data-number="7.5.2" class="anchored" data-anchor-id="integral-of-the-limit"><span class="header-section-number">7.5.2</span> Integral of the limit</h3>
+<section id="integral-of-the-limit" class="level3" data-number="7.4.2">
+<h3 data-number="7.4.2" class="anchored" data-anchor-id="integral-of-the-limit"><span class="header-section-number">7.4.2</span> Integral of the limit</h3>
 <p>Is <span class="math inline">\(\displaystyle\int \lim_{n \to \infty} f_n = \lim_{n \to \infty} \int f_n\)</span>?</p>
 <div id="exm-integral-counterexample" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7.12 (A counterexample with pointwise convergence)</strong></span> Let <span class="math inline">\(f_n : [0,1] \to \mathbb{R}\)</span>, <span class="math display">\[
@@ -523,8 +523,8 @@ f(x) = \begin{cases} 0, &amp; x = 0 \\[1mm] \dfrac1x, &amp; \text{else,} \end{ca
 \]</span> which is unbounded.</p>
 </div>
 </section>
-<section id="derivative-of-the-limit" class="level3" data-number="7.5.3">
-<h3 data-number="7.5.3" class="anchored" data-anchor-id="derivative-of-the-limit"><span class="header-section-number">7.5.3</span> Derivative of the limit</h3>
+<section id="derivative-of-the-limit" class="level3" data-number="7.4.3">
+<h3 data-number="7.4.3" class="anchored" data-anchor-id="derivative-of-the-limit"><span class="header-section-number">7.4.3</span> Derivative of the limit</h3>
 <p>Uniform convergence is not enough. We also need uniform convergence of the derivatives. The intuition is that even if two functions are close in value, they may have very different slopes.</p>
 <div id="exm-derivative-converge" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7.17</strong></span> <span class="math inline">\(f_n(x) = \dfrac{\sin(nx)}{n} \to 0\)</span> uniformly, since <span class="math inline">\(\|f_n\|_\infty \leq \frac1n\)</span>. However <span class="math inline">\(f_n'(x) = \cos(nx) \not\to 0' = 0\)</span>: for example <span class="math inline">\(f_n'(0) = 1\)</span> for all <span class="math inline">\(n\)</span>.</p>
@@ -559,8 +559,8 @@ f(x) := \lim_{n \to \infty} \left[ f_n(c) + \int_c^x f_n' \right] = f(c) + \int_
 <p>Note that the assumption that <span class="math inline">\(I\)</span> is bounded is only used for the part of <span class="math inline">\(f_n \to f\)</span> uniformly.</p>
 </section>
 </section>
-<section id="convergence-of-power-series" class="level2" data-number="7.6">
-<h2 data-number="7.6" class="anchored" data-anchor-id="convergence-of-power-series"><span class="header-section-number">7.6</span> Convergence of power series</h2>
+<section id="convergence-of-power-series" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="convergence-of-power-series"><span class="header-section-number">7.5</span> Convergence of power series</h2>
 <div id="prp-power-series-uniform" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 7.19</strong></span> If <span class="math inline">\(\displaystyle\sum_{n=0}^\infty c_n (x-a)^n\)</span> is a convergent power series with radius of convergence <span class="math inline">\(\rho \in (0, \infty]\)</span>, then the series converges uniformly on <span class="math inline">\([a-r, a+r]\)</span> for <span class="math inline">\(0 &lt; r &lt; \rho\)</span>.</p>
 <p>The series also converges pointwise to a continuous function on <span class="math inline">\((a-\rho, a+\rho)\)</span>, or on <span class="math inline">\(\mathbb{R}\)</span> (if <span class="math inline">\(\rho = \infty\)</span>).</p>
@@ -628,8 +628,8 @@ f'(x) = \sum_{n=0}^\infty (n+1)\, c_{n+1}\, (x-a)^n.
 <p>Then, by the previous <a href="#prp-power-series-uniform" class="quarto-xref">proposition</a> applied to this series, the partial sums, which are the derivatives of the partial sums <span class="math inline">\(\sum_{n=0}^{k+1} c_n (x-a)^n\)</span>, converge uniformly on <span class="math inline">\([a-r, a+r]\)</span>, and the partial sums also converge at <span class="math inline">\(x = a\)</span> (they equal <span class="math inline">\(c_0\)</span>). Thus, by the <a href="#thm-derivative-limit" class="quarto-xref">exchange of limit and differentiation</a> on the bounded interval <span class="math inline">\((a-r, a+r)\)</span>, the corollary holds there. As <span class="math inline">\(r &lt; \rho\)</span> was arbitrary, it holds on <span class="math inline">\((a-\rho, a+\rho)\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
 </div>
 </section>
-<section id="picards-theorem" class="level2" data-number="7.7">
-<h2 data-number="7.7" class="anchored" data-anchor-id="picards-theorem"><span class="header-section-number">7.7</span> Picard’s theorem</h2>
+<section id="picards-theorem" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="picards-theorem"><span class="header-section-number">7.6</span> Picard’s theorem</h2>
 <p>We now return to the differential equation <span class="math inline">\((*)\)</span>. The proof of Picard’s theorem uses everything in this chapter: uniform convergence, the continuity of the limit, the Cauchy lemma, and the limit of integrals.</p>
 <p>Given <span class="math inline">\(f : [0,\infty) \times \mathbb{R} \to \mathbb{R}\)</span>, we consider <span class="math display">\[
 (*) \qquad \begin{cases} x'(t) = f(t, x(t)), &amp; t &gt; 0 \\ x(0) = x_0. \end{cases}
