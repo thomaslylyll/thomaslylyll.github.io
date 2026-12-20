@@ -215,7 +215,7 @@ $$
 $$
 
 ::: {.remark}
-Linearity only applies to finite sums. For a power series $\sum_{n=0}^\infty a_n x^n$, differentiating term by term needs an additional argument (uniform convergence), so we do not use it here.
+Linearity only applies to finite sums. For a power series $\sum_{n=0}^\infty a_n x^n$, differentiating term by term needs an additional argument (uniform convergence), so we do not use it here. See [termwise differentiation](../Sequences-of-Functions/sequences-of-functions.qmd#cor-power-series-derivative){.quarto-xref} for the proof.
 :::
 
 First we compute the derivative of $\varphi(x) = \dfrac{1}{x}$, $x \neq 0$:

@@ -14,6 +14,7 @@ book:
     - Continuous-Functions/continuous-functions.qmd
     - Derivative/derivative.qmd
     - Riemann-Integral/riemann-integral.qmd
+    - Sequences-of-Functions/sequences-of-functions.qmd
   sidebar:
     style: docked
   page-footer:

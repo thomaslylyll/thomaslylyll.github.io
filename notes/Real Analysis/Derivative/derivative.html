@@ -184,6 +184,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Riemann Integral</span></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Sequences-of-Functions/sequences-of-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sequences of Functions</span></span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -402,7 +408,7 @@ f(y + k) - f(y) = u_y(k)\, k \qquad \text{and} \qquad g(x+h) - g(x) = v_x(h)\, h
 (a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0)' = n a_n x^{n-1} + (n-1) a_{n-1} x^{n-2} + \dots + a_1.
 \]</span></p>
 <div class="proof remark">
-<p><span class="proof-title"><em>Remark</em>. </span>Linearity only applies to finite sums. For a power series <span class="math inline">\(\sum_{n=0}^\infty a_n x^n\)</span>, differentiating term by term needs an additional argument (uniform convergence), so we do not use it here.</p>
+<p><span class="proof-title"><em>Remark</em>. </span>Linearity only applies to finite sums. For a power series <span class="math inline">\(\sum_{n=0}^\infty a_n x^n\)</span>, differentiating term by term needs an additional argument (uniform convergence), so we do not use it here. See <a href="../Sequences-of-Functions/sequences-of-functions.html#cor-power-series-derivative" class="quarto-xref">termwise differentiation</a> for the proof.</p>
 </div>
 <p>First we compute the derivative of <span class="math inline">\(\varphi(x) = \dfrac{1}{x}\)</span>, <span class="math inline">\(x \neq 0\)</span>: <span class="math display">\[
 \varphi'(x) = \lim_{h \to 0} \frac{\frac{1}{x+h} - \frac{1}{x}}{h} = \lim_{h \to 0} \frac{-h}{h\, x(x+h)} = \lim_{h \to 0} \frac{-1}{x(x+h)} = \frac{-1}{x^2}.

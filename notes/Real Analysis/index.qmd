@@ -12,5 +12,6 @@ toc: false
 4. [Continuous Functions](Continuous-Functions/continuous-functions.qmd)
 5. [Derivative](Derivative/derivative.qmd)
 6. [Riemann Integral](Riemann-Integral/riemann-integral.qmd)
+7. [Sequences of Functions](Sequences-of-Functions/sequences-of-functions.qmd)
 
 :::
