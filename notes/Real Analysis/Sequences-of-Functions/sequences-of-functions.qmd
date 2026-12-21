@@ -59,7 +59,7 @@ We want to understand how $x_\varepsilon(t)$ converges to $x(t)$. This is a limi
 ## Pointwise convergence
 
 ::: {#def-pointwise-convergence name="Pointwise convergence"}
-Let $f_n : S \to \mathbb{R}$ and $f : S \to \mathbb{R}$. We say $f_n \to f$ pointwise if
+Let $\{f_n\}_{n=1}^\infty$ be a sequence of functions $f_n : S \to \mathbb{R}$, and let $f : S \to \mathbb{R}$. We say $\{f_n\}_{n=1}^\infty$ converges to $f$ pointwise, written $f_n \to f$ pointwise, if
 $$
 \forall x \in S, \quad f_n(x) \to f(x).
 $$
@@ -99,7 +99,7 @@ So $\sin(nx)$ has two subsequences with different limits, hence it diverges at $
 ## Uniform convergence
 
 ::: {#def-uniform-convergence name="Uniform convergence"}
-Let $f_n : S \to \mathbb{R}$ and $f : S \to \mathbb{R}$. We say $\{f_n\}_{n=1}^\infty \to f$ uniformly if
+Let $\{f_n\}_{n=1}^\infty$ be a sequence of functions $f_n : S \to \mathbb{R}$, and let $f : S \to \mathbb{R}$. We say $\{f_n\}_{n=1}^\infty$ converges to $f$ uniformly, written $f_n \to f$ uniformly, if
 $$
 \forall \varepsilon > 0,\ \exists N_\varepsilon \in \mathbb{N} \text{ s.t. } \forall n \geq N_\varepsilon,\ |f_n(x) - f(x)| < \varepsilon \quad \forall x \in S.
 $$
@@ -143,7 +143,7 @@ $$
 since $|f(x) + g(x)| \leq |f(x)| + |g(x)| \leq \|f\|_\infty + \|g\|_\infty$ for every $x$.
 
 ::: {#prp-uniform-norm}
-$f_n \to f$ uniformly if and only if $\|f_n - f\|_\infty \to 0$.
+Let $\{f_n\}_{n=1}^\infty$ be a sequence of functions $f_n : S \to \mathbb{R}$, and let $f : S \to \mathbb{R}$. Then $\{f_n\}_{n=1}^\infty$ converges to $f$ uniformly if and only if $\|f_n - f\|_\infty \to 0$.
 :::
 
 ::: {.proof}
@@ -162,14 +162,14 @@ $$
 ### Cauchy in the uniform norm
 
 ::: {#def-uniformly-cauchy name="Cauchy in the uniform norm"}
-$f_n : S \to \mathbb{R}$ is Cauchy in the uniform norm if
+A sequence $\{f_n\}_{n=1}^\infty$ of functions $f_n : S \to \mathbb{R}$ is Cauchy in the uniform norm if
 $$
 \forall \varepsilon > 0,\ \exists N \in \mathbb{N} \text{ s.t. } \forall m, k \geq N,\ \|f_m - f_k\|_\infty < \varepsilon.
 $$
 :::
 
 ::: {#prp-uniformly-cauchy}
-$f_n$ is Cauchy in the uniform norm $\iff$ there is $f : S \to \mathbb{R}$ s.t. $f_n \to f$ uniformly.
+Let $\{f_n\}_{n=1}^\infty$ be a sequence of functions $f_n : S \to \mathbb{R}$. Then $\{f_n\}_{n=1}^\infty$ is Cauchy in the uniform norm $\iff$ there is $f : S \to \mathbb{R}$ s.t. $f_n \to f$ uniformly.
 :::
 
 ::: {.proof}
@@ -263,11 +263,11 @@ In both examples each $f_n$ is continuous, but the pointwise limit is not contin
 With uniform convergence, the limits can be interchanged.
 
 ::: {#prp-uniform-limit-continuous name="Continuity of the limit"}
-If $f_n \to f$ uniformly, and $f_n$ is continuous, then $f$ is continuous.
+Let $\{f_n\}_{n=1}^\infty$ be a sequence of continuous functions $f_n : S \to \mathbb{R}$. If $f_n \to f$ uniformly, then $f$ is continuous.
 :::
 
 ::: {.proof}
-Let $\{x_k\} \subseteq S$ converge to $x$. We use the [sequential characterization of continuity](../Continuous-Functions/continuous-functions.qmd#prp-continuity){.quarto-xref}: we want $f(x_k) \to f(x)$. Fix $\varepsilon > 0$.
+Let $\{x_k\}_{k=1}^\infty \subseteq S$ converge to $x$. We use the [sequential characterization of continuity](../Continuous-Functions/continuous-functions.qmd#prp-continuity){.quarto-xref}: we want $f(x_k) \to f(x)$. Fix $\varepsilon > 0$.
 
 1. Use uniform convergence: $f_n \to f$ uniformly, so for $\frac{\varepsilon}{3}$ there is $N_1$ s.t. for all $n \geq N_1$,
    $$
@@ -330,7 +330,7 @@ $$
 
 
 ::: {#thm-uniform-integral name="Convergence of the integral"}
-Let $f_n$ be a sequence of Riemann integrable functions $[a,b] \to \mathbb{R}$. If $f_n \to f$ uniformly, then $f$ is Riemann integrable and
+Let $\{f_n\}_{n=1}^\infty$ be a sequence of Riemann integrable functions $f_n : [a,b] \to \mathbb{R}$. If $f_n \to f$ uniformly, then $f$ is Riemann integrable and
 $$
 \int_a^b f = \lim_{n \to \infty} \int_a^b f_n.
 $$
@@ -487,7 +487,7 @@ Absolute convergence and uniform convergence are different notions. For absolute
 :::
 
 ::: {#thm-weierstrass-m-test name="Weierstrass M-test"}
-Let $f_n : S \to \mathbb{R}$. If there is a sequence of non-negative constants $M_n$ s.t.
+Let $\{f_n\}_{n=1}^\infty$ be a sequence of functions $f_n : S \to \mathbb{R}$. If there is a sequence of non-negative constants $\{M_n\}_{n=1}^\infty$ s.t.
 
 1. $|f_n(x)| \leq M_n$ for all $x \in S$ and all $n \geq 1$,
 2. $\displaystyle\sum_{n=1}^\infty M_n$ converges,

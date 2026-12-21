@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Metric Spaces – Real Analysis</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../Sequences-of-Functions/sequences-of-functions.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-4e53ae900c1b057c5051123e6d4b2ab7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Metric-Spaces/metric-spaces.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Metric Spaces</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Real Analysis</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Contents</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Sets/sets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Sets</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Real-Numbers/real-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Real Numbers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Sequences-Series/sequences-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sequences and Series</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Continuous-Functions/continuous-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Continuous Functions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Derivative/derivative.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Derivative</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Riemann-Integral/riemann-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Riemann Integral</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Sequences-of-Functions/sequences-of-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sequences of Functions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Metric-Spaces/metric-spaces.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Metric Spaces</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#metric-spaces" id="toc-metric-spaces" class="nav-link active" data-scroll-target="#metric-spaces"><span class="header-section-number">8.1</span> Metric spaces</a></li>
+  <li><a href="#open-and-closed-sets" id="toc-open-and-closed-sets" class="nav-link" data-scroll-target="#open-and-closed-sets"><span class="header-section-number">8.2</span> Open and closed sets</a>
+  <ul class="collapse">
+  <li><a href="#unions-and-intersections-of-sets" id="toc-unions-and-intersections-of-sets" class="nav-link" data-scroll-target="#unions-and-intersections-of-sets"><span class="header-section-number">8.2.1</span> Unions and intersections of sets</a></li>
+  <li><a href="#connected-sets" id="toc-connected-sets" class="nav-link" data-scroll-target="#connected-sets"><span class="header-section-number">8.2.2</span> Connected sets</a></li>
+  <li><a href="#closure-and-boundary" id="toc-closure-and-boundary" class="nav-link" data-scroll-target="#closure-and-boundary"><span class="header-section-number">8.2.3</span> Closure and boundary</a></li>
+  </ul></li>
+  <li><a href="#sequences-and-convergence" id="toc-sequences-and-convergence" class="nav-link" data-scroll-target="#sequences-and-convergence"><span class="header-section-number">8.3</span> Sequences and convergence</a>
+  <ul class="collapse">
+  <li><a href="#sequences" id="toc-sequences" class="nav-link" data-scroll-target="#sequences"><span class="header-section-number">8.3.1</span> Sequences</a></li>
+  <li><a href="#convergence-in-euclidean-space" id="toc-convergence-in-euclidean-space" class="nav-link" data-scroll-target="#convergence-in-euclidean-space"><span class="header-section-number">8.3.2</span> Convergence in Euclidean space</a></li>
+  <li><a href="#convergence-and-topology" id="toc-convergence-and-topology" class="nav-link" data-scroll-target="#convergence-and-topology"><span class="header-section-number">8.3.3</span> Convergence and topology</a></li>
+  </ul></li>
+  <li><a href="#completeness-and-compactness" id="toc-completeness-and-compactness" class="nav-link" data-scroll-target="#completeness-and-compactness"><span class="header-section-number">8.4</span> Completeness and compactness</a>
+  <ul class="collapse">
+  <li><a href="#cauchy-sequences-and-completeness" id="toc-cauchy-sequences-and-completeness" class="nav-link" data-scroll-target="#cauchy-sequences-and-completeness"><span class="header-section-number">8.4.1</span> Cauchy sequences and completeness</a></li>
+  <li><a href="#compactness" id="toc-compactness" class="nav-link" data-scroll-target="#compactness"><span class="header-section-number">8.4.2</span> Compactness</a></li>
+  <li><a href="#sequential-compactness" id="toc-sequential-compactness" class="nav-link" data-scroll-target="#sequential-compactness"><span class="header-section-number">8.4.3</span> Sequential compactness</a></li>
+  </ul></li>
+  <li><a href="#continuous-functions" id="toc-continuous-functions" class="nav-link" data-scroll-target="#continuous-functions"><span class="header-section-number">8.5</span> Continuous functions</a>
+  <ul class="collapse">
+  <li><a href="#continuity" id="toc-continuity" class="nav-link" data-scroll-target="#continuity"><span class="header-section-number">8.5.1</span> Continuity</a></li>
+  <li><a href="#compactness-and-continuity" id="toc-compactness-and-continuity" class="nav-link" data-scroll-target="#compactness-and-continuity"><span class="header-section-number">8.5.2</span> Compactness and continuity</a></li>
+  <li><a href="#continuity-and-topology" id="toc-continuity-and-topology" class="nav-link" data-scroll-target="#continuity-and-topology"><span class="header-section-number">8.5.3</span> Continuity and topology</a></li>
+  <li><a href="#uniform-continuity" id="toc-uniform-continuity" class="nav-link" data-scroll-target="#uniform-continuity"><span class="header-section-number">8.5.4</span> Uniform continuity</a></li>
+  <li><a href="#cluster-points-and-limits-of-functions" id="toc-cluster-points-and-limits-of-functions" class="nav-link" data-scroll-target="#cluster-points-and-limits-of-functions"><span class="header-section-number">8.5.5</span> Cluster points and limits of functions</a></li>
+  </ul></li>
+  <li><a href="#picards-theorem" id="toc-picards-theorem" class="nav-link" data-scroll-target="#picards-theorem"><span class="header-section-number">8.6</span> Picard’s theorem</a>
+  <ul class="collapse">
+  <li><a href="#fixed-point-theorem" id="toc-fixed-point-theorem" class="nav-link" data-scroll-target="#fixed-point-theorem"><span class="header-section-number">8.6.1</span> Fixed point theorem</a></li>
+  <li><a href="#picards-theorem-1" id="toc-picards-theorem-1" class="nav-link" data-scroll-target="#picards-theorem-1"><span class="header-section-number">8.6.2</span> Picard’s theorem</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Metric Spaces</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="metric-spaces" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="metric-spaces"><span class="header-section-number">8.1</span> Metric spaces</h2>
+<p>We use metric spaces to generalize the contexts in which we may take limits. Previously, we have taken limits of sequences of real numbers, and also of functions as a variable approached a real number (continuity). We have also seen the limit of a sequence of functions. Metric spaces allow us to express all of these previous contexts, and also generalize limits to higher dimensional spaces and other functions.</p>
+<div id="def-metric-space" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8.1 (Metric space)</strong></span> Let <span class="math inline">\(X\)</span> be a set and <span class="math inline">\(d : X \times X \to \mathbb{R}\)</span>. Then <span class="math inline">\((X,d)\)</span> is a metric space if <span class="math inline">\(d\)</span> is a metric. For all <span class="math inline">\(x, y, z \in X\)</span>, <span class="math inline">\(d\)</span> has to fulfill:</p>
+<ol type="i">
+<li><span class="math inline">\(d(x,y) \geq 0\)</span>,</li>
+<li><span class="math inline">\(d(x,y) = 0 \iff x = y\)</span>,</li>
+<li><span class="math inline">\(d(x,y) = d(y,x)\)</span>,</li>
+<li><span class="math inline">\(d(x,z) \leq d(x,y) + d(y,z)\)</span>.</li>
+</ol>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span><span class="math inline">\(d\)</span> is also called a distance function.</p>
+</div>
+<div id="exm-metrics-on-r" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8.2 (Two metrics on <span class="math inline">\(\mathbb{R}\)</span>)</strong></span> &nbsp;</p>
+<ul>
+<li><span class="math inline">\(\mathbb{R}\)</span> with <span class="math inline">\(d(x,y) = |x-y|\)</span>.</li>
+<li><span class="math inline">\(\mathbb{R}\)</span> with <span class="math inline">\(d(x,y) = \dfrac{|x-y|}{|x-y|+1}\)</span>.</li>
+</ul>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>We prove the triangle inequality for the second metric, <span class="math inline">\(d(x,y) = \varphi(|x-y|)\)</span> with <span class="math inline">\(\varphi(t) = \dfrac{t}{t+1}\)</span>.</p>
+<ol type="1">
+<li><p><span class="math inline">\(\varphi(x) = \dfrac{x}{x+1}\)</span> is an increasing function since <span class="math inline">\(\varphi'(x) = \dfrac{(x+1) - x}{(x+1)^2} = \dfrac{1}{(x+1)^2} &gt; 0\)</span>. Thus, <span class="math inline">\(a \leq b \Rightarrow \varphi(a) \leq \varphi(b)\)</span>.</p></li>
+<li><p>From the triangle inequality, <span class="math inline">\(|x-z| \leq |x-y| + |y-z|\)</span>, so we have <span class="math display">\[
+\begin{aligned}
+d(x,z) = \varphi(|x-z|) &amp;\leq \varphi(|x-y| + |y-z|) \\
+&amp;= \frac{|x-y|}{|x-y| + |y-z| + 1} + \frac{|y-z|}{|x-y| + |y-z| + 1} \\
+&amp;\leq \frac{|x-y|}{|x-y| + 1} + \frac{|y-z|}{|y-z| + 1} \\
+&amp;= d(x,y) + d(y,z).
+\end{aligned}
+\]</span> <span style="display: block; text-align: right;"><span class="math inline">\(\square\)</span></span></p></li>
+</ol>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>For <span class="math inline">\(d(x,y) = \varphi(|x-y|)\)</span>, if <span class="math inline">\(\varphi(0) = 0\)</span>, <span class="math inline">\(\varphi(t) &gt; 0\)</span> <span class="math inline">\(\forall t &gt; 0\)</span>, and <span class="math inline">\(\varphi\)</span> is increasing and subadditive, then <span class="math inline">\(d\)</span> is a metric.</p>
+</div>
+<div id="lem-cauchy-schwarz" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 8.3 (Cauchy–Schwarz)</strong></span> Suppose <span class="math inline">\(x = (x_1, \ldots, x_n) \in \mathbb{R}^n\)</span> and <span class="math inline">\(y \in \mathbb{R}^n\)</span>. Then, <span class="math display">\[
+\left( \sum_{k=1}^n x_k y_k \right)^2 \leq \left( \sum_{k=1}^n x_k^2 \right) \left( \sum_{k=1}^n y_k^2 \right).
+\]</span></p>
+</div>
+<div id="exm-euclidean-metric" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8.4 (<span class="math inline">\(\mathbb{R}^n\)</span>)</strong></span> Cauchy–Schwarz allows us to define the standard metric for <span class="math inline">\(\mathbb{R}^n\)</span>. Let <span class="math display">\[
+d(x,y) := \sqrt{\sum_{k=1}^n (x_k - y_k)^2}.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>We prove <span class="math inline">\(d(x,z)^2 \leq \big( d(x,y) + d(y,z) \big)^2\)</span>, and use the fact that <span class="math inline">\(\sqrt{\cdot}\)</span> is an increasing function. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div id="exm-discrete-metric" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8.5 (Discrete metric)</strong></span> For any set <span class="math inline">\(X\)</span>, <span class="math display">\[
+d(x,y) = \begin{cases} 1, &amp; x \neq y \\ 0, &amp; x = y. \end{cases}
+\]</span></p>
+</div>
+<div id="exm-uniform-metric" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8.6 (<span class="math inline">\(C([a,b])\)</span>)</strong></span> For the set of continuous real-valued functions on <span class="math inline">\([a,b]\)</span>, <span class="math inline">\(C([a,b])\)</span>, let <span class="math display">\[
+d(f,g) := \sup_{x \in [a,b]} |f(x) - g(x)| = \|f - g\|_\infty,
+\]</span> the <a href="../Sequences-of-Functions/sequences-of-functions.html#def-uniform-norm" class="quarto-xref">uniform norm</a> of <span class="math inline">\(f - g\)</span>.</p>
+<ul>
+<li><span class="math inline">\(d\)</span> is finite since <span class="math inline">\(f - g\)</span> is continuous and <span class="math inline">\([a,b]\)</span> is closed and bounded (see the <a href="../Continuous-Functions/continuous-functions.html#thm-extreme-value" class="quarto-xref">Extreme Value Theorem</a>).</li>
+<li>For <span class="math inline">\(f, g, h \in C([a,b])\)</span>, the triangle inequality holds: <span class="math display">\[
+\begin{aligned}
+d(f,g) &amp;= \sup_x |f(x) - g(x)| = \sup_x |f(x) - h(x) + h(x) - g(x)| \\
+&amp;\leq \sup_x \big( |f(x) - h(x)| + |h(x) - g(x)| \big) \\
+&amp;\leq \sup_x |f(x) - h(x)| + \sup_x |h(x) - g(x)| \\
+&amp;= d(f,h) + d(h,g).
+\end{aligned}
+\]</span></li>
+</ul>
+</div>
+</section>
+<section id="open-and-closed-sets" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="open-and-closed-sets"><span class="header-section-number">8.2</span> Open and closed sets</h2>
+<div id="def-balls" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8.7 (Open and closed balls)</strong></span> Let <span class="math inline">\((X,d)\)</span> be a metric space, <span class="math inline">\(x \in X\)</span> and <span class="math inline">\(\delta &gt; 0\)</span>.</p>
+<ul>
+<li>Open ball: <span class="math inline">\(B_\delta(x) := \{ y \in X : d(x,y) &lt; \delta \}\)</span> (also <span class="math inline">\(B(x,\delta)\)</span>).</li>
+<li>Closed ball: <span class="math inline">\(C_\delta(x) := \{ y \in X : d(x,y) \leq \delta \}\)</span> (also <span class="math inline">\(C(x,\delta)\)</span>).</li>
+</ul>
+</div>
+<div id="exm-balls" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8.8</strong></span> <span class="math inline">\(B_{\mathbb{R}}(0, \frac{1}{2}) = (-\frac{1}{2}, \frac{1}{2})\)</span>, and <span class="math inline">\(B_{[0,1]}(0, \frac{1}{2}) = [0, \frac{1}{2})\)</span>.</p>
+</div>
+<div id="def-open-closed-set" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8.9 (Open and closed sets)</strong></span> &nbsp;</p>
+<ul>
+<li>Open set: A subset <span class="math inline">\(U \subseteq X\)</span> is open if <span class="math inline">\(\forall x \in U\)</span>, <span class="math inline">\(\exists\, \delta &gt; 0\)</span> s.t. <span class="math inline">\(B(x, \delta) \subseteq U\)</span>.</li>
+<li>Closed set: A subset <span class="math inline">\(E \subseteq X\)</span> is closed if <span class="math inline">\(E^c = X \setminus E\)</span> is open.</li>
+</ul>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span></p>
+<ul>
+<li>An open set <span class="math inline">\(U\)</span> doesn’t include its “boundary”.</li>
+<li>A closed set <span class="math inline">\(E\)</span> includes its “boundary”, and everything not in <span class="math inline">\(E\)</span> is some distance away from <span class="math inline">\(E\)</span>.</li>
+</ul>
+</div>
+<div id="exm-open-closed" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8.10</strong></span> &nbsp;</p>
+<ul>
+<li><span class="math inline">\((0, \infty) \subseteq \mathbb{R}\)</span> is open.</li>
+<li><span class="math inline">\([0, \infty) \subseteq \mathbb{R}\)</span> is closed.</li>
+<li><span class="math inline">\([0, 1) \subseteq \mathbb{R}\)</span> is neither.</li>
+<li><span class="math inline">\(\{x\} \subseteq X\)</span> is closed, and is also open if <span class="math inline">\(X = \{x\}\)</span>.</li>
+</ul>
+</div>
+<section id="unions-and-intersections-of-sets" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="unions-and-intersections-of-sets"><span class="header-section-number">8.2.1</span> Unions and intersections of sets</h3>
+<div id="prp-open-sets-operations" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.11</strong></span> Let <span class="math inline">\((X,d)\)</span> be a metric space.</p>
+<ul>
+<li><span class="math inline">\(\varnothing\)</span> and <span class="math inline">\(X\)</span> are open.</li>
+<li>If <span class="math inline">\(V_1, \ldots, V_k\)</span> are open subsets of <span class="math inline">\(X\)</span>, then <span class="math inline">\(\displaystyle\bigcap_{j=1}^k V_j\)</span> is open for finite <span class="math inline">\(k\)</span>.</li>
+<li>If <span class="math inline">\(V_\lambda\)</span> is an open subset of <span class="math inline">\(X\)</span> for each <span class="math inline">\(\lambda \in I\)</span>, then <span class="math inline">\(\displaystyle\bigcup_{\lambda \in I} V_\lambda\)</span> is open for any set <span class="math inline">\(I\)</span>.</li>
+</ul>
+</div>
+<div id="prp-closed-sets-operations" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.12</strong></span> Let <span class="math inline">\((X,d)\)</span> be a metric space.</p>
+<ul>
+<li><span class="math inline">\(\varnothing\)</span> and <span class="math inline">\(X\)</span> are closed.</li>
+<li>If <span class="math inline">\(E_\lambda\)</span> is a closed subset of <span class="math inline">\(X\)</span> for each <span class="math inline">\(\lambda \in I\)</span>, then <span class="math inline">\(\displaystyle\bigcap_{\lambda \in I} E_\lambda\)</span> is closed for any set <span class="math inline">\(I\)</span>.</li>
+<li>If <span class="math inline">\(E_1, \ldots, E_k\)</span> are closed subsets of <span class="math inline">\(X\)</span>, then <span class="math inline">\(\displaystyle\bigcup_{j=1}^k E_j\)</span> is closed for finite <span class="math inline">\(k\)</span>.</li>
+</ul>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>The word “finite” matters:</p>
+<ul>
+<li>an infinite union of closed sets: <span class="math inline">\(\displaystyle\bigcup_{n=1}^\infty \left[\frac{1}{n}, 1\right] = (0, 1]\)</span>,</li>
+<li>an infinite intersection of open sets: <span class="math inline">\(\displaystyle\bigcap_{n=1}^\infty \left(-\frac{1}{n}, \frac{1}{n}\right) = \{0\}\)</span>.</li>
+</ul>
+</div>
+<div id="prp-open-ball-open" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.13</strong></span> Let <span class="math inline">\((X,d)\)</span> be a metric space, <span class="math inline">\(x \in X\)</span> and <span class="math inline">\(\delta &gt; 0\)</span>. Then the open ball <span class="math inline">\(B(x,\delta)\)</span> is open.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(y \in B(x,\delta)\)</span>. Then <span class="math inline">\(\delta - d(x,y) &gt; 0\)</span>, and by the triangle inequality, <span class="math inline">\(B(y, \delta - d(x,y)) \subseteq B(x,\delta)\)</span>. Thus, all open balls are open. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<p>A subset <span class="math inline">\(Y \subseteq X\)</span> is itself a metric space with the restricted metric (the subspace metric), and its open sets form the subspace topology.</p>
+<div id="prp-subspace-open" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.14</strong></span> Let <span class="math inline">\(Y \subseteq X\)</span>. Then <span class="math inline">\(U \subseteq Y\)</span> is open in <span class="math inline">\(Y\)</span> <span class="math inline">\(\iff\)</span> <span class="math inline">\(\exists\)</span> an open set <span class="math inline">\(V \subseteq X\)</span> s.t. <span class="math inline">\(V \cap Y = U\)</span>.</p>
+</div>
+<div id="prp-subspace-open-closed" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.15</strong></span> Let <span class="math inline">\((X,d)\)</span> be a metric space, <span class="math inline">\(V \subseteq X\)</span> open, and <span class="math inline">\(E \subseteq X\)</span> closed.</p>
+<ol type="i">
+<li><span class="math inline">\(U \subseteq V\)</span> is open in the subspace topology <span class="math inline">\(\iff\)</span> <span class="math inline">\(U\)</span> is open in <span class="math inline">\(X\)</span>.</li>
+<li><span class="math inline">\(F \subseteq E\)</span> is closed in the subspace topology <span class="math inline">\(\iff\)</span> <span class="math inline">\(F\)</span> is closed in <span class="math inline">\(X\)</span>.</li>
+</ol>
+</div>
+</section>
+<section id="connected-sets" class="level3" data-number="8.2.2">
+<h3 data-number="8.2.2" class="anchored" data-anchor-id="connected-sets"><span class="header-section-number">8.2.2</span> Connected sets</h3>
+<p>A connected set is the generalization of an interval to general metric spaces.</p>
+<div id="def-connected" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8.16 (Connected)</strong></span> A nonempty metric space <span class="math inline">\((X,d)\)</span> is connected if the only subsets of <span class="math inline">\(X\)</span> that are clopen (open and closed) are <span class="math inline">\(\varnothing\)</span> or <span class="math inline">\(X\)</span> itself. A subset <span class="math inline">\(S \subseteq X\)</span> is connected if <span class="math inline">\(S\)</span> with the subspace metric is connected.</p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>A nonempty <span class="math inline">\(X\)</span> is connected iff, whenever we write <span class="math inline">\(X = X_1 \cup X_2\)</span> with <span class="math inline">\(X_1, X_2\)</span> disjoint and open, then <span class="math inline">\(X_1 = \varnothing\)</span> or <span class="math inline">\(X_2 = \varnothing\)</span>.</p>
+</div>
+<div id="prp-disconnected" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.17</strong></span> A nonempty set <span class="math inline">\(S \subseteq X\)</span> is disconnected (not connected) iff <span class="math inline">\(\exists\)</span> open sets <span class="math inline">\(U_1\)</span> and <span class="math inline">\(U_2\)</span> in <span class="math inline">\(X\)</span> s.t. <span class="math inline">\(U_1 \cap U_2 \cap S = \varnothing\)</span>, <span class="math inline">\(U_1 \cap S \neq \varnothing\)</span>, <span class="math inline">\(U_2 \cap S \neq \varnothing\)</span>, and <span class="math inline">\(S = (U_1 \cap S) \cup (U_2 \cap S)\)</span>.</p>
+</div>
+<div id="prp-connected-interval" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.18</strong></span> A nonempty set <span class="math inline">\(S \subseteq \mathbb{R}\)</span> is connected <span class="math inline">\(\iff\)</span> <span class="math inline">\(S\)</span> is an interval or a single point.</p>
+</div>
+</section>
+<section id="closure-and-boundary" class="level3" data-number="8.2.3">
+<h3 data-number="8.2.3" class="anchored" data-anchor-id="closure-and-boundary"><span class="header-section-number">8.2.3</span> Closure and boundary</h3>
+<p>The closure is everything we can approach from a set, and also the set itself. The interior of a set are the parts that cannot be approached from the complement. The boundary of a set are the points that can be approached by both the set and its complement.</p>
+<div id="def-closure" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8.19 (Closure)</strong></span> Let <span class="math inline">\((X,d)\)</span> be a metric space, <span class="math inline">\(A \subseteq X\)</span>. Then, the closure of <span class="math inline">\(A\)</span> is <span class="math display">\[
+\overline{A} := \bigcap \{ E \subseteq X : E \text{ is closed and } A \subseteq E \}.
+\]</span></p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span></p>
+<ul>
+<li><span class="math inline">\(\overline{A}\)</span> is the smallest closed set containing <span class="math inline">\(A\)</span>. If <span class="math inline">\(A\)</span> is closed, then <span class="math inline">\(\overline{A} = A\)</span>.</li>
+<li><span class="math inline">\(x \in \overline{A} \iff \forall \delta &gt; 0,\ B(x,\delta) \cap A \neq \varnothing\)</span>.</li>
+</ul>
+</div>
+<div id="def-interior-boundary" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8.20 (Interior and boundary)</strong></span> Let <span class="math inline">\((X,d)\)</span> be a metric space, <span class="math inline">\(A \subseteq X\)</span>. The interior of <span class="math inline">\(A\)</span> is <span class="math display">\[
+A^\circ := \{ x \in A : \exists\, \delta &gt; 0 \text{ s.t. } B(x,\delta) \subseteq A \}.
+\]</span> The boundary of <span class="math inline">\(A\)</span> is <span class="math display">\[
+\partial A := \overline{A} \setminus A^\circ.
+\]</span></p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>The interior is also the union of all open sets in <span class="math inline">\(A\)</span>.</p>
+</div>
+<div id="exm-closure-boundary" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8.21</strong></span> &nbsp;</p>
+<ul>
+<li><span class="math inline">\(A = (0, 1]\)</span>, <span class="math inline">\(X = \mathbb{R}\)</span>. Then <span class="math inline">\(\overline{A} = [0, 1]\)</span>, <span class="math inline">\(A^\circ = (0, 1)\)</span>, <span class="math inline">\(\partial A = \{0, 1\}\)</span>.</li>
+<li><span class="math inline">\(A = \{a\}\)</span>, <span class="math inline">\(X = \{a, b\}\)</span> with the discrete metric. Then <span class="math inline">\(\overline{A} = A\)</span>, <span class="math inline">\(A^\circ = A\)</span>, <span class="math inline">\(\partial A = \varnothing\)</span>.</li>
+</ul>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span><span class="math inline">\(A^\circ\)</span> is open, and <span class="math inline">\(\partial A\)</span> is closed.</p>
+</div>
+<div id="prp-boundary" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.22</strong></span> The boundary is the set of points close to both the set and its complement, i.e., <span class="math inline">\(x \in \partial A\)</span> iff <span class="math inline">\(\forall \delta &gt; 0\)</span>, <span class="math inline">\(B(x,\delta) \cap A\)</span> and <span class="math inline">\(B(x,\delta) \cap A^c\)</span> are both nonempty.</p>
+</div>
+<div id="cor-boundary" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 8.23</strong></span> Thus, <span class="math inline">\(\partial A = \overline{A} \cap \overline{A^c}\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="sequences-and-convergence" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="sequences-and-convergence"><span class="header-section-number">8.3</span> Sequences and convergence</h2>
+<section id="sequences" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="sequences"><span class="header-section-number">8.3.1</span> Sequences</h3>
+<div id="def-bounded-sequence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8.24 (Bounded sequence)</strong></span> A sequence <span class="math inline">\(\{x_n\}_{n=1}^\infty\)</span> is bounded if <span class="math inline">\(\exists\, p \in X\)</span> and <span class="math inline">\(B \in \mathbb{R}\)</span> s.t. <span class="math inline">\(\forall n \in \mathbb{N}\)</span>, <span class="math inline">\(d(p, x_n) \leq B\)</span>.</p>
+</div>
+<div id="def-convergence-metric" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8.25 (Convergence)</strong></span> A sequence <span class="math inline">\(\{x_n\}_{n=1}^\infty\)</span> in <span class="math inline">\((X,d)\)</span> converges to a point <span class="math inline">\(p \in X\)</span> if <span class="math inline">\(\forall \varepsilon &gt; 0\)</span>, <span class="math inline">\(\exists\, M \in \mathbb{N}\)</span> s.t. <span class="math inline">\(d(x_n, p) &lt; \varepsilon\)</span>, <span class="math inline">\(\forall n \geq M\)</span>.</p>
+</div>
+<div id="exm-uniform-convergence-metric" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8.26</strong></span> Consider <span class="math inline">\(C([a,b], \mathbb{R})\)</span> with <span class="math inline">\(d(f,g) = \|f - g\|_\infty\)</span>. For this metric space, convergence gives <a href="../Sequences-of-Functions/sequences-of-functions.html#prp-uniform-norm" class="quarto-xref">uniform convergence</a> of <span class="math inline">\(f_n\)</span> automatically.</p>
+</div>
+</section>
+<section id="convergence-in-euclidean-space" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="convergence-in-euclidean-space"><span class="header-section-number">8.3.2</span> Convergence in Euclidean space</h3>
+<div id="prp-convergence-euclidean" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.27</strong></span> For <span class="math inline">\(\{x_m\}_{m=1}^\infty \subseteq \mathbb{R}^n\)</span> where <span class="math inline">\(x_m = (x_{m,1}, x_{m,2}, \ldots, x_{m,n}) \in \mathbb{R}^n\)</span>, <span class="math inline">\(\{x_m\}_{m=1}^\infty\)</span> converges <span class="math inline">\(\iff\)</span> <span class="math inline">\(\{x_{m,k}\}_{m=1}^\infty\)</span> converges <span class="math inline">\(\forall k = 1, \ldots, n\)</span>.</p>
+</div>
+</section>
+<section id="convergence-and-topology" class="level3" data-number="8.3.3">
+<h3 data-number="8.3.3" class="anchored" data-anchor-id="convergence-and-topology"><span class="header-section-number">8.3.3</span> Convergence and topology</h3>
+<p>We relate convergence with open sets. An open neighborhood of <span class="math inline">\(p\)</span> is an open set <span class="math inline">\(U\)</span> with <span class="math inline">\(p \in U\)</span>.</p>
+<div id="prp-convergence-open" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.28</strong></span> <span class="math inline">\(\{x_n\}_{n=1}^\infty\)</span> converges to <span class="math inline">\(p \in X\)</span> <span class="math inline">\(\iff\)</span> <span class="math inline">\(\forall\)</span> open neighborhood <span class="math inline">\(U\)</span> of <span class="math inline">\(p\)</span>, <span class="math inline">\(\exists\, M \in \mathbb{N}\)</span> s.t. <span class="math inline">\(\forall n \geq M\)</span>, <span class="math inline">\(x_n \in U\)</span>.</p>
+</div>
+<div id="prp-closed-limits" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.29</strong></span> Let <span class="math inline">\(E \subseteq X\)</span> be a closed set, and <span class="math inline">\(\{x_n\}_{n=1}^\infty \subseteq E\)</span> converge to <span class="math inline">\(p \in X\)</span>. Then, <span class="math inline">\(p \in E\)</span>.</p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>Closures of sets are thus the set plus points that are limits of sequences in the set, i.e., <span class="math inline">\(p \in \overline{A} \iff \exists \{x_n\} \subseteq A\)</span> s.t. <span class="math inline">\(x_n \to p\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="completeness-and-compactness" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="completeness-and-compactness"><span class="header-section-number">8.4</span> Completeness and compactness</h2>
+<section id="cauchy-sequences-and-completeness" class="level3" data-number="8.4.1">
+<h3 data-number="8.4.1" class="anchored" data-anchor-id="cauchy-sequences-and-completeness"><span class="header-section-number">8.4.1</span> Cauchy sequences and completeness</h3>
+<div id="def-cauchy-metric" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8.30 (Cauchy sequence)</strong></span> A sequence <span class="math inline">\(\{x_n\}_{n=1}^\infty \subseteq X\)</span> is Cauchy if <span class="math inline">\(\forall \varepsilon &gt; 0\)</span>, <span class="math inline">\(\exists\, M \in \mathbb{N}\)</span> s.t. <span class="math inline">\(\forall n, k \geq M\)</span>, <span class="math inline">\(d(x_n, x_k) &lt; \varepsilon\)</span>.</p>
+</div>
+<p>Again, convergent sequences in any metric space are Cauchy. However, the other direction may not always be true.</p>
+<div id="def-complete" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8.31 (Complete)</strong></span> A metric space <span class="math inline">\((X,d)\)</span> is complete if every Cauchy sequence <span class="math inline">\(\{x_n\}_{n=1}^\infty \subseteq X\)</span> converges to a <span class="math inline">\(p \in X\)</span>.</p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span></p>
+<ul>
+<li><span class="math inline">\(\mathbb{R}^n\)</span> with the standard metric is complete.</li>
+<li><span class="math inline">\(C([a,b])\)</span> with the uniform norm is complete (by the <a href="../Sequences-of-Functions/sequences-of-functions.html#prp-uniformly-cauchy" class="quarto-xref">Cauchy criterion</a> and the <a href="../Sequences-of-Functions/sequences-of-functions.html#prp-uniform-limit-continuous" class="quarto-xref">continuity of uniform limits</a>).</li>
+<li><span class="math inline">\((0, 1]\)</span> is not complete, <span class="math inline">\(\{\frac{1}{n}\}\)</span> doesn’t converge inside <span class="math inline">\((0, 1]\)</span>.</li>
+</ul>
+</div>
+<div id="exm-arctan-metric" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8.32</strong></span> <span class="math inline">\(X = \mathbb{R}\)</span>, <span class="math inline">\(d(x,y) = |\arctan x - \arctan y|\)</span>.</p>
+<p><span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(\{n\}\)</span> is Cauchy since the distance function <span class="math inline">\(\to \frac{\pi}{2}\)</span>. However, <span class="math inline">\(\{n\}\)</span> itself doesn’t converge to any number.</p>
+</div>
+<div id="prp-closed-subspace-complete" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.33</strong></span> Any closed subspace of a complete metric space is complete, with the subspace metric.</p>
+</div>
+</section>
+<section id="compactness" class="level3" data-number="8.4.2">
+<h3 data-number="8.4.2" class="anchored" data-anchor-id="compactness"><span class="header-section-number">8.4.2</span> Compactness</h3>
+<p>Let <span class="math inline">\((X,d)\)</span> be a metric space, <span class="math inline">\(K \subseteq X\)</span>.</p>
+<div id="def-compact" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8.34 (Compact)</strong></span> <span class="math inline">\(K\)</span> is compact if for every collection of open sets such that <span class="math inline">\(K \subseteq \displaystyle\bigcup_{\lambda \in I} U_\lambda\)</span>, there exists a finite subset <span class="math inline">\(\{\lambda_1, \ldots, \lambda_n\} \subseteq I\)</span> s.t. <span class="math inline">\(K \subseteq \displaystyle\bigcup_{j=1}^n U_{\lambda_j}\)</span>.</p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>Thus, every open cover of <span class="math inline">\(K\)</span> has a finite subcover.</p>
+</div>
+<div id="exm-compact" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8.35</strong></span> &nbsp;</p>
+<ul>
+<li><span class="math inline">\(\mathbb{R}\)</span> is not compact.</li>
+<li><span class="math inline">\((0,1) \subseteq \mathbb{R}\)</span> is not compact.</li>
+<li><span class="math inline">\(\{0\} \subseteq \mathbb{R}\)</span> is compact.</li>
+</ul>
+</div>
+<div id="prp-compact-closed-bounded" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.36</strong></span> Compactness <span class="math inline">\(\Rightarrow\)</span> closed and bounded.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Bounded: Let the open cover be <span class="math inline">\(\displaystyle\bigcup_{n=1}^\infty B(p,n)\)</span> for <span class="math inline">\(p \in X\)</span>. Then for a finite subcover, it must be bounded since the open balls are bounded.</p>
+<p>Closed: By contrapositive. Suppose <span class="math inline">\(\overline{K} \neq K\)</span>. Then, let <span class="math inline">\(x \in \overline{K} \setminus K\)</span>. We design the open cover to cover points a certain distance away from <span class="math inline">\(x\)</span>. For all points that are not <span class="math inline">\(x\)</span>, eventually, <span class="math inline">\(C(x, \frac{1}{n})\)</span> will not contain those points. Thus, <span class="math inline">\(\displaystyle\bigcup_{n=1}^\infty \big( C(x, \tfrac{1}{n}) \big)^c\)</span> is a cover of <span class="math inline">\(K\)</span>, and is open by complement.</p>
+<p>However, a finite collection <span class="math inline">\(\big( C(x, \tfrac{1}{n_m}) \big)^c\)</span>, <span class="math inline">\(m = 1, \ldots, N\)</span>, has the same union as the single set <span class="math inline">\(\big( C(x, \tfrac{1}{n}) \big)^c\)</span> with <span class="math inline">\(n := \max_m n_m\)</span>, as these sets grow with <span class="math inline">\(n\)</span>. Since <span class="math inline">\(x\)</span> is in the closure of <span class="math inline">\(K\)</span>, <span class="math inline">\(C(x, \frac{1}{n}) \cap K \neq \varnothing\)</span>. Thus, there is no finite subcover <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(K\)</span> is not compact. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<p>Compactness is stronger than closed and bounded. We give three counterexamples to the converse.</p>
+<div id="exm-closed-bounded-not-compact" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8.37 (Counterexamples to closed and bounded <span class="math inline">\(\Rightarrow\)</span> compact)</strong></span> &nbsp;</p>
+<ol type="1">
+<li><p><span class="math inline">\(X = (0,1)\)</span>. Let <span class="math inline">\(\mathcal{U} = \{ (\frac{1}{n}, 1) : n \geq 2 \}\)</span>. Then <span class="math inline">\(X\)</span> is not compact. Any bounded incomplete metric space would work.</p></li>
+<li><p>Counterexample to closed, bounded and complete <span class="math inline">\(\Rightarrow\)</span> compact: <span class="math inline">\((\mathbb{N}, \text{discrete metric})\)</span>. <span class="math inline">\(\{ \{1\}, \{2\}, \{3\}, \ldots \}\)</span> has no finite subcover.</p></li>
+<li><p>Non-compact example with continuous functions: <span class="math inline">\(X = C([0,1])\)</span>, <span class="math inline">\(d(f,g) = \|f - g\|_\infty\)</span>. <span class="math inline">\(X\)</span> itself is not bounded <span class="math inline">\(\Rightarrow\)</span> not compact. Let <span class="math inline">\(K = C(0,1) \subseteq X\)</span>, a closed ball, i.e.&nbsp;<span class="math inline">\(K = \{ f \in X : \|f\|_\infty \leq 1 \}\)</span>.</p>
+<p>Consider the continuous functions <span class="math inline">\(f_n(x) = x^n\)</span> on <span class="math inline">\([0,1]\)</span>, which lie in <span class="math inline">\(K\)</span>. For the open cover <span class="math inline">\(\mathcal{U} = \{ B(f, 0.1) : f \in K \}\)</span>, we suppose that there exists a finite subcover. Then, since there are infinitely many functions of the form <span class="math inline">\(x^n\)</span>, by the pigeonhole principle one ball must contain infinitely many of these functions, centered at <span class="math inline">\(f\)</span>.</p>
+<p>For this subsequence of <span class="math inline">\(x^n\)</span>, <span class="math inline">\(|x^{n_k} - f(x)| &lt; 0.1\)</span> <span class="math inline">\(\forall x \in [0,1]\)</span>. But, if we take the pointwise limit for <span class="math inline">\(x &lt; 1\)</span>, we have <span class="math inline">\(x^{n_k} \to 0\)</span>, so <span class="math inline">\(|f(x)| \leq 0.1\)</span>, but for <span class="math inline">\(x = 1\)</span>, <span class="math inline">\(x^{n_k} \to 1\)</span>, so <span class="math inline">\(|1 - f(1)| \leq 0.1\)</span>. Then, <span class="math inline">\(f(1) \geq 0.9\)</span> but <span class="math inline">\(|f(x)| \leq 0.1\)</span> for <span class="math inline">\(x \in [0,1)\)</span>. Thus <span class="math inline">\(f\)</span> is not continuous at <span class="math inline">\(1\)</span>. <span class="math inline">\(\longrightarrow\!\longleftarrow\)</span></p></li>
+</ol>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>Closedness depends on the ambient metric space, compactness does not.</p>
+</div>
+</section>
+<section id="sequential-compactness" class="level3" data-number="8.4.3">
+<h3 data-number="8.4.3" class="anchored" data-anchor-id="sequential-compactness"><span class="header-section-number">8.4.3</span> Sequential compactness</h3>
+<div id="def-sequentially-compact" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8.38 (Sequentially compact)</strong></span> A set is sequentially compact if for every sequence in the set, it has a convergent subsequence converging to a point in the set.</p>
+</div>
+<p>We will see that this definition is equivalent to compactness.</p>
+<div id="lem-lebesgue" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 8.39 (Lebesgue covering lemma)</strong></span> Let <span class="math inline">\((X,d)\)</span> be a metric space and <span class="math inline">\(K \subseteq X\)</span>. Suppose every sequence in <span class="math inline">\(K\)</span> has a subsequence convergent in <span class="math inline">\(K\)</span>. Given an open cover <span class="math inline">\(\{U_\lambda\}_{\lambda \in I}\)</span> of <span class="math inline">\(K\)</span>, there exists a <span class="math inline">\(\delta &gt; 0\)</span> s.t. <span class="math inline">\(\forall x \in K\)</span>, <span class="math inline">\(\exists\)</span> a <span class="math inline">\(\lambda \in I\)</span> with <span class="math inline">\(B(x,\delta) \subseteq U_\lambda\)</span>.</p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>The significance is that sequential compactness allows us to have a common radius that fits in the open cover <span class="math inline">\(\forall x\)</span>.</p>
+</div>
+<div id="exm-lebesgue" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8.40</strong></span> <span class="math inline">\(\mathbb{N} \subseteq \mathbb{R}\)</span> is not sequentially compact. Consider the open cover of <span class="math inline">\(\mathbb{N}\)</span> by <span class="math inline">\(U_n = (n - \frac{1}{n+3}, n + \frac{1}{n+3})\)</span>. Then, for any <span class="math inline">\(\delta &gt; 0\)</span>, we can have <span class="math inline">\(n\)</span> sufficiently large s.t. <span class="math inline">\(\frac{1}{n+3} &lt; \delta\)</span>, so <span class="math inline">\(B(n,\delta) \not\subseteq (n - \frac{1}{n+3}, n + \frac{1}{n+3})\)</span>. Thus no uniform <span class="math inline">\(\delta\)</span> exists.</p>
+</div>
+<div id="thm-compact-sequentially-compact" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8.41</strong></span> <span class="math inline">\(K \subseteq X\)</span> is compact <span class="math inline">\(\iff\)</span> <span class="math inline">\(K\)</span> is sequentially compact.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>(<span class="math inline">\(\Rightarrow\)</span>) Claim: Let <span class="math inline">\(K \subseteq X\)</span> be a subset of <span class="math inline">\(X\)</span> and <span class="math inline">\(\{x_n\}_{n=1}^\infty \subseteq K\)</span>. Suppose that for each <span class="math inline">\(x \in K\)</span>, there is a ball <span class="math inline">\(B(x, \alpha_x)\)</span> for some <span class="math inline">\(\alpha_x &gt; 0\)</span> s.t. <span class="math inline">\(x_n \in B(x, \alpha_x)\)</span> for only finitely many <span class="math inline">\(n \in \mathbb{N}\)</span>. Then <span class="math inline">\(K\)</span> is not compact.</p>
+<p>Now suppose <span class="math inline">\(K\)</span> is compact, and <span class="math inline">\(\{x_n\} \subseteq K\)</span>. By the previous claim, there exists an <span class="math inline">\(x \in K\)</span> s.t. <span class="math inline">\(\forall \delta &gt; 0\)</span>, <span class="math inline">\(B(x,\delta)\)</span> contains <span class="math inline">\(x_n\)</span> for infinitely many <span class="math inline">\(n \in \mathbb{N}\)</span>.</p>
+<p>Let us define a subsequence. <span class="math inline">\(B(x,1)\)</span> contains some <span class="math inline">\(x_k\)</span>, so let <span class="math inline">\(n_1 := k\)</span>. Then, once we have <span class="math inline">\(n_{j-1}\)</span>, there must exist a <span class="math inline">\(k &gt; n_{j-1}\)</span> s.t. <span class="math inline">\(x_k \in B(x, \frac{1}{j})\)</span>. Let <span class="math inline">\(n_j := k\)</span>. This gives us <span class="math inline">\(\{x_{n_j}\}\)</span> with <span class="math inline">\(d(x, x_{n_j}) &lt; \frac{1}{j}\)</span>, so <span class="math inline">\(x_{n_j} \to x\)</span>.</p>
+<p>(<span class="math inline">\(\Leftarrow\)</span>) Suppose all sequences in <span class="math inline">\(K\)</span> have a subsequence converging in <span class="math inline">\(K\)</span>. For an open cover <span class="math inline">\(\{U_\lambda\}_{\lambda \in I}\)</span> of <span class="math inline">\(K\)</span>, using the <a href="#lem-lebesgue" class="quarto-xref">Lebesgue covering lemma</a>, let <span class="math inline">\(\delta &gt; 0\)</span> be s.t. <span class="math inline">\(\forall x \in K\)</span>, <span class="math inline">\(B(x,\delta) \subseteq U_\lambda\)</span> for some <span class="math inline">\(\lambda \in I\)</span>.</p>
+<p>Starting with <span class="math inline">\(x_1\)</span> and <span class="math inline">\(B(x_1, \delta) \subseteq U_{\lambda_1}\)</span>, we repeat the process, collecting the included open sets, adding when needed. Thus, either at some point we obtain a finite subcover of <span class="math inline">\(K\)</span>, or we obtain an infinite sequence <span class="math inline">\(\{x_n\}\)</span>. If there is no finite subcover, then <span class="math inline">\(\forall n\)</span> and <span class="math inline">\(k\)</span>, <span class="math inline">\(n \neq k\)</span>, <span class="math inline">\(d(x_n, x_k) \geq \delta\)</span> (since the points lie in different sets of the cover: for <span class="math inline">\(k &lt; n\)</span>, <span class="math inline">\(x_n \notin U_{\lambda_k} \supseteq B(x_k, \delta)\)</span>). Thus, no subsequence of <span class="math inline">\(\{x_n\}\)</span> is Cauchy, and so it is not convergent. <span class="math inline">\(\longrightarrow\!\longleftarrow\)</span> <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>Bolzano–Weierstrass gives that for <span class="math inline">\(\mathbb{R}\)</span> (and <span class="math inline">\(\mathbb{R}^n\)</span>), all bounded sequences have a convergent subsequence (see <a href="../Sequences-Series/sequences-series.html#thm-bolzano-weierstrass" class="quarto-xref">B-W</a>). Thus, any closed bounded interval in <span class="math inline">\(\mathbb{R}\)</span> is sequentially compact and compact.</p>
+</div>
+<div id="prp-closed-subset-compact" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.42</strong></span> If <span class="math inline">\(K \subseteq X\)</span> is compact, and <span class="math inline">\(E \subseteq K\)</span> is closed, then <span class="math inline">\(E\)</span> is compact.</p>
+</div>
+<div id="thm-heine-borel" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8.43 (Heine–Borel)</strong></span> A closed bounded subset <span class="math inline">\(K \subseteq \mathbb{R}^n\)</span> is compact.</p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>Prove by applying Bolzano–Weierstrass in each dimension.</p>
+</div>
+<div id="exm-discrete-compact" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8.44</strong></span> <span class="math inline">\((X,d)\)</span> with <span class="math inline">\(d\)</span> the discrete metric. If <span class="math inline">\(X\)</span> is an infinite set, then</p>
+<ol type="1">
+<li><span class="math inline">\((X,d)\)</span> is complete. (Since if we take <span class="math inline">\(\varepsilon &lt; 1\)</span>, the Cauchy sequence has to be eventually constant.)</li>
+<li>Any subset <span class="math inline">\(K \subseteq X\)</span> is closed and bounded.</li>
+<li>A subset <span class="math inline">\(K \subseteq X\)</span> is compact iff it is finite.</li>
+<li>Take e.g.&nbsp;<span class="math inline">\(\delta = \frac{1}{2}\)</span>. Then every open cover has a Lebesgue number, even for non-compact <span class="math inline">\(K \subseteq X\)</span>.</li>
+</ol>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>The topology is the collection of all open subsets of <span class="math inline">\(X\)</span> induced by <span class="math inline">\(d\)</span>. Some properties depend only on the topology, while others depend on the actual metric too.</p>
+<ul>
+<li>For example, on <span class="math inline">\(X = \mathbb{R}\)</span>, <span class="math inline">\(d_1(x,y) = |x-y|\)</span> and <span class="math inline">\(d_2(x,y) = |\arctan x - \arctan y|\)</span> both generate the same open sets. Thus they have the same topology.</li>
+<li>However, <span class="math inline">\(\{n\}\)</span> is Cauchy in <span class="math inline">\(d_2\)</span>, so <span class="math inline">\(\mathbb{R}\)</span> is not complete in <span class="math inline">\(d_2\)</span>. Also, <span class="math inline">\(\mathbb{R}\)</span> is bounded in <span class="math inline">\(d_2\)</span> but not in <span class="math inline">\(d_1\)</span>.</li>
+</ul>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>Dependences:</p>
+<ul>
+<li>Only topology: openness, convergence, continuity, compactness, connectedness.</li>
+<li>Metric: boundedness, Cauchy property, uniform continuity, completeness, total boundedness.</li>
+</ul>
+<p>Here, <span class="math inline">\(X\)</span> is totally bounded if finitely many arbitrarily small balls can cover everything, i.e.&nbsp;if for each radius <span class="math inline">\(\varepsilon &gt; 0\)</span>, finitely many balls of radius <span class="math inline">\(\varepsilon\)</span> cover <span class="math inline">\(X\)</span>.</p>
+<p>Compact <span class="math inline">\(\iff\)</span> complete <span class="math inline">\(+\)</span> totally bounded.</p>
+</div>
+</section>
+</section>
+<section id="continuous-functions" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="continuous-functions"><span class="header-section-number">8.5</span> Continuous functions</h2>
+<section id="continuity" class="level3" data-number="8.5.1">
+<h3 data-number="8.5.1" class="anchored" data-anchor-id="continuity"><span class="header-section-number">8.5.1</span> Continuity</h3>
+<div id="def-continuity-metric" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8.45 (Continuity)</strong></span> Let <span class="math inline">\((X, d_X)\)</span>, <span class="math inline">\((Y, d_Y)\)</span> be metric spaces and <span class="math inline">\(c \in X\)</span>. Then, <span class="math inline">\(f : X \to Y\)</span> is continuous at <span class="math inline">\(c\)</span> if <span class="math inline">\(\forall \varepsilon &gt; 0\)</span>, <span class="math inline">\(\exists\, \delta &gt; 0\)</span> s.t. whenever <span class="math inline">\(x \in X\)</span> and <span class="math inline">\(d_X(x,c) &lt; \delta\)</span>, <span class="math inline">\(d_Y(f(x), f(c)) &lt; \varepsilon\)</span>.</p>
+<p>When <span class="math inline">\(f : X \to Y\)</span> is continuous at all <span class="math inline">\(c \in X\)</span>, <span class="math inline">\(f\)</span> is a continuous function.</p>
+</div>
+<div id="prp-continuity-sequences" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.46</strong></span> <span class="math inline">\(f : X \to Y\)</span> is continuous at <span class="math inline">\(c \in X\)</span> iff for every sequence <span class="math inline">\(\{x_n\}_{n=1}^\infty \subseteq X\)</span> converging to <span class="math inline">\(c\)</span>, <span class="math inline">\(\{f(x_n)\}_{n=1}^\infty\)</span> converges to <span class="math inline">\(f(c)\)</span>.</p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>Polynomials in <span class="math inline">\(n\)</span> variables are continuous.</p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>While convergence of vectors <span class="math inline">\((x_n, y_n)\)</span> can be checked coordinate by coordinate, continuity of a multivariable function cannot be checked variable by variable.</p>
+</div>
+</section>
+<section id="compactness-and-continuity" class="level3" data-number="8.5.2">
+<h3 data-number="8.5.2" class="anchored" data-anchor-id="compactness-and-continuity"><span class="header-section-number">8.5.2</span> Compactness and continuity</h3>
+<p>Continuous maps do not preserve closed sets. E.g., <span class="math inline">\(f : (0,1) \to \mathbb{R}\)</span> defined by <span class="math inline">\(f(x) = x\)</span> maps <span class="math inline">\((0,1)\)</span> to <span class="math inline">\((0,1)\)</span>, but <span class="math inline">\((0,1)\)</span> is closed in <span class="math inline">\((0,1)\)</span>, while its image <span class="math inline">\((0,1)\)</span> is not closed in <span class="math inline">\(\mathbb{R}\)</span>.</p>
+<div id="lem-compact-image" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 8.47 (Continuous maps preserve compact sets)</strong></span> Let <span class="math inline">\(f : X \to Y\)</span> be continuous. Then <span class="math inline">\(K \subseteq X\)</span> compact <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(f(K)\)</span> compact.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\{y_n\}\)</span> be a sequence in <span class="math inline">\(f(K)\)</span>, so <span class="math inline">\(y_n = f(x_n)\)</span> for some <span class="math inline">\(x_n \in K\)</span>. As <span class="math inline">\(K\)</span> is <a href="#thm-compact-sequentially-compact" class="quarto-xref">sequentially compact</a>, there is a subsequence <span class="math inline">\(x_{n_j} \to x \in K\)</span>. Then <span class="math display">\[
+\lim_{j \to \infty} f(x_{n_j}) = f(x) \in f(K)
+\]</span> by continuity of <span class="math inline">\(f\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div id="thm-extreme-value-metric" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8.48 (Extreme value theorem)</strong></span> Let <span class="math inline">\((X,d)\)</span> be a nonempty compact metric space, and <span class="math inline">\(f : X \to \mathbb{R}\)</span> continuous. Then, <span class="math inline">\(f\)</span> is bounded, and achieves an absolute min and an absolute max on <span class="math inline">\(X\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><span class="math inline">\(X\)</span> compact, <span class="math inline">\(f\)</span> continuous <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(f(X) \subseteq \mathbb{R}\)</span> is compact. Thus <span class="math inline">\(f(X)\)</span> is closed and bounded. Since <span class="math inline">\(f(X)\)</span> is nonempty and bounded, <span class="math inline">\(\inf f(X)\)</span> and <span class="math inline">\(\sup f(X)\)</span> exist. They lie in <span class="math inline">\(f(X)\)</span> because they can be achieved by sequences in <span class="math inline">\(f(X)\)</span>, and <span class="math inline">\(f(X)\)</span> is closed. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+</section>
+<section id="continuity-and-topology" class="level3" data-number="8.5.3">
+<h3 data-number="8.5.3" class="anchored" data-anchor-id="continuity-and-topology"><span class="header-section-number">8.5.3</span> Continuity and topology</h3>
+<div id="lem-continuity-neighborhood" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 8.49</strong></span> <span class="math inline">\(f : X \to Y\)</span> is continuous at <span class="math inline">\(c \in X\)</span> <span class="math inline">\(\iff\)</span> for every open neighborhood <span class="math inline">\(U\)</span> of <span class="math inline">\(f(c)\)</span> in <span class="math inline">\(Y\)</span>, the set <span class="math inline">\(f^{-1}(U)\)</span> contains an open neighborhood of <span class="math inline">\(c\)</span> in <span class="math inline">\(X\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>(<span class="math inline">\(\Rightarrow\)</span>) <span class="math inline">\(B_Y(f(c), \varepsilon) \subseteq U\)</span> for some <span class="math inline">\(\varepsilon &gt; 0\)</span> because <span class="math inline">\(f(c) \in U\)</span> and <span class="math inline">\(U\)</span> open. By continuity of <span class="math inline">\(f\)</span>, <span class="math inline">\(\exists\, \delta &gt; 0\)</span> s.t. <span class="math inline">\(d_X(x,c) &lt; \delta \Rightarrow d_Y(f(x), f(c)) &lt; \varepsilon\)</span>. Thus, <span class="math display">\[
+B_X(c, \delta) \subseteq f^{-1}\big( B_Y(f(c), \varepsilon) \big) \subseteq f^{-1}(U).
+\]</span> <span style="display: block; text-align: right;"><span class="math inline">\(\square\)</span></span></p>
+<p>(<span class="math inline">\(\Leftarrow\)</span>) Let <span class="math inline">\(\varepsilon &gt; 0\)</span> be given. If <span class="math inline">\(f^{-1}(B_Y(f(c), \varepsilon))\)</span> contains an open neighborhood <span class="math inline">\(W\)</span> of <span class="math inline">\(c\)</span>, then it must contain a ball. Thus, <span class="math display">\[
+B_X(c, \delta) \subseteq W \subseteq f^{-1}\big( B_Y(f(c), \varepsilon) \big).
+\]</span> Thus, <span class="math inline">\(d_X(c, x) &lt; \delta \Rightarrow d_Y(f(x), f(c)) &lt; \varepsilon\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div id="thm-continuity-open" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8.50 (Continuity and open sets)</strong></span> <span class="math inline">\(f : X \to Y\)</span> continuous <span class="math inline">\(\iff\)</span> <span class="math inline">\(\forall\)</span> open <span class="math inline">\(U \subseteq Y\)</span>, <span class="math inline">\(f^{-1}(U)\)</span> is open in <span class="math inline">\(X\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>We simply apply the <a href="#lem-continuity-neighborhood" class="quarto-xref">lemma</a> at every point <span class="math inline">\(c \in X\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div id="cor-preimage-closed" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 8.51</strong></span> Preimages of closed sets are closed.</p>
+</div>
+<p>For <span class="math inline">\(f : X \to \mathbb{R}\)</span>, since <span class="math inline">\(\{0\}\)</span> is closed, <span class="math inline">\(f^{-1}(0)\)</span> is closed. Thus, the “zero set” of a polynomial is closed.</p>
+</section>
+<section id="uniform-continuity" class="level3" data-number="8.5.4">
+<h3 data-number="8.5.4" class="anchored" data-anchor-id="uniform-continuity"><span class="header-section-number">8.5.4</span> Uniform continuity</h3>
+<div id="def-uniform-continuity-metric" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8.52 (Uniform continuity)</strong></span> <span class="math inline">\(f : X \to Y\)</span> is uniformly continuous if <span class="math inline">\(\forall \varepsilon &gt; 0\)</span>, <span class="math inline">\(\exists\, \delta &gt; 0\)</span> s.t. for <span class="math inline">\(p, q \in X\)</span> and <span class="math inline">\(d_X(p,q) &lt; \delta\)</span>, <span class="math inline">\(d_Y(f(p), f(q)) &lt; \varepsilon\)</span>.</p>
+</div>
+<div id="thm-uniform-continuity-compact" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8.53 (Uniform continuity on compact sets)</strong></span> <span class="math inline">\(f : X \to Y\)</span> continuous and <span class="math inline">\(X\)</span> compact <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(f\)</span> uniformly continuous.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\varepsilon &gt; 0\)</span> be given. <span class="math inline">\(\forall c \in X\)</span>, we pick <span class="math inline">\(\delta_c &gt; 0\)</span> s.t. <span class="math inline">\(x \in B(c, \delta_c) \Rightarrow d_Y(f(c), f(x)) &lt; \frac{\varepsilon}{2}\)</span>. These balls cover <span class="math inline">\(X\)</span>, and applying the <a href="#lem-lebesgue" class="quarto-xref">Lebesgue covering lemma</a> (<span class="math inline">\(X\)</span> is compact, hence sequentially compact) gives us a <span class="math inline">\(\delta &gt; 0\)</span> s.t. <span class="math inline">\(\forall x \in X\)</span>, <span class="math inline">\(\exists\, c \in X\)</span> for which <span class="math inline">\(B(x, \delta) \subseteq B(c, \delta_c)\)</span>.</p>
+<p>Then, if <span class="math inline">\(d_X(p,q) &lt; \delta\)</span>, we can find a <span class="math inline">\(c \in X\)</span> s.t. <span class="math inline">\(B(p,\delta) \subseteq B(c, \delta_c)\)</span> <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(q \in B(c, \delta_c)\)</span>. Thus, <span class="math display">\[
+d_Y(f(p), f(q)) \leq d_Y(f(p), f(c)) + d_Y(f(q), f(c)) &lt; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\]</span> <span style="display: block; text-align: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+<div id="prp-integral-continuous" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.54</strong></span> Let <span class="math inline">\(f : [a,b] \times [c,d] \to \mathbb{R}\)</span> be continuous. Then <span class="math inline">\(g : [c,d] \to \mathbb{R}\)</span> with <span class="math display">\[
+g(y) := \int_a^b f(x,y)\, dx
+\]</span> is continuous.</p>
+</div>
+<div id="def-lipschitz" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8.55 (Lipschitz continuous functions)</strong></span> Let <span class="math inline">\((X, d_X)\)</span>, <span class="math inline">\((Y, d_Y)\)</span> be metric spaces. <span class="math inline">\(f : X \to Y\)</span> is Lipschitz (or <span class="math inline">\(K\)</span>-Lipschitz) if <span class="math inline">\(\exists\, K \in \mathbb{R}\)</span> s.t. <span class="math display">\[
+d_Y(f(p), f(q)) \leq K \cdot d_X(p,q) \qquad \forall p, q \in X.
+\]</span></p>
+</div>
+<div id="prp-lipschitz-uniform" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.56</strong></span> A Lipschitz function is uniformly continuous, with <span class="math inline">\(\delta = \frac{\varepsilon}{K}\)</span> (assuming <span class="math inline">\(K &gt; 0\)</span>).</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>If <span class="math inline">\(d_X(p,q) &lt; \delta\)</span>, then <span class="math inline">\(d_Y(f(p), f(q)) \leq K d_X(p,q) &lt; \varepsilon\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+</section>
+<section id="cluster-points-and-limits-of-functions" class="level3" data-number="8.5.5">
+<h3 data-number="8.5.5" class="anchored" data-anchor-id="cluster-points-and-limits-of-functions"><span class="header-section-number">8.5.5</span> Cluster points and limits of functions</h3>
+<div id="def-cluster-point-metric" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8.57 (Cluster point)</strong></span> Let <span class="math inline">\((X,d)\)</span> be a metric space, and <span class="math inline">\(S \subseteq X\)</span>. <span class="math inline">\(p \in X\)</span> is a cluster point of <span class="math inline">\(S\)</span> if for every <span class="math inline">\(\varepsilon &gt; 0\)</span>, <span class="math inline">\(B(p,\varepsilon) \cap S \setminus \{p\} \neq \varnothing\)</span>.</p>
+</div>
+<div id="def-limit-metric" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8.58 (Limit of a function)</strong></span> Let <span class="math inline">\((X, d_X)\)</span>, <span class="math inline">\((Y, d_Y)\)</span> be metric spaces, <span class="math inline">\(S \subseteq X\)</span>, <span class="math inline">\(p \in X\)</span> a cluster point of <span class="math inline">\(S\)</span>, and <span class="math inline">\(f : S \to Y\)</span>. If <span class="math inline">\(\exists\, L \in Y\)</span> and <span class="math inline">\(\forall \varepsilon &gt; 0\)</span>, <span class="math inline">\(\exists\, \delta &gt; 0\)</span> s.t. <span class="math inline">\(x \in S \setminus \{p\}\)</span> and <span class="math inline">\(d_X(p,x) &lt; \delta\)</span> <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(d_Y(f(x), L) &lt; \varepsilon\)</span>, then <span class="math display">\[
+\lim_{x \to p} f(x) := L.
+\]</span></p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>Again there is an equivalent sequential limit definition (compare with the <a href="../Continuous-Functions/continuous-functions.html#lem-sequential-limit" class="quarto-xref">limit of a function on <span class="math inline">\(\mathbb{R}\)</span></a>). For every sequence <span class="math inline">\(\{x_n\} \subseteq S \setminus \{p\}\)</span> with <span class="math inline">\(x_n \to p\)</span>, <span class="math inline">\(\{f(x_n)\}\)</span> converges to <span class="math inline">\(L\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="picards-theorem" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="picards-theorem"><span class="header-section-number">8.6</span> Picard’s theorem</h2>
+<section id="fixed-point-theorem" class="level3" data-number="8.6.1">
+<h3 data-number="8.6.1" class="anchored" data-anchor-id="fixed-point-theorem"><span class="header-section-number">8.6.1</span> Fixed point theorem</h3>
+<div id="def-contraction" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8.59 (Contraction)</strong></span> Let <span class="math inline">\((X, d_X)\)</span>, <span class="math inline">\((Y, d_Y)\)</span> be metric spaces. <span class="math inline">\(\varphi : X \to Y\)</span> is a contraction if it is a <span class="math inline">\(k\)</span>-Lipschitz map for some <span class="math inline">\(k &lt; 1\)</span>, i.e. <span class="math display">\[
+d_Y(\varphi(p), \varphi(q)) \leq k \cdot d_X(p,q) \qquad \forall p, q \in X.
+\]</span></p>
+</div>
+<div id="def-fixed-point" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8.60 (Fixed point)</strong></span> For <span class="math inline">\(\varphi : X \to X\)</span>, <span class="math inline">\(x \in X\)</span> is a fixed point of <span class="math inline">\(\varphi\)</span> if <span class="math inline">\(\varphi(x) = x\)</span>.</p>
+</div>
+<div id="thm-contraction-mapping" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8.61 (Contraction mapping principle)</strong></span> Let <span class="math inline">\((X,d)\)</span> be a nonempty complete metric space, and <span class="math inline">\(\varphi : X \to X\)</span> a contraction. Then, <span class="math inline">\(\varphi\)</span> has a unique fixed point.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Pick <span class="math inline">\(x_0 \in X\)</span>. Define <span class="math inline">\(\{x_n\}\)</span> by <span class="math inline">\(x_{n+1} := \varphi(x_n)\)</span>. Then, <span class="math display">\[
+d(x_{n+1}, x_n) = d(\varphi(x_n), \varphi(x_{n-1})) \leq k \cdot d(x_n, x_{n-1}) \leq k^n d(x_1, x_0).
+\]</span> For <span class="math inline">\(m &gt; n\)</span>, <span class="math display">\[
+\begin{aligned}
+d(x_m, x_n) &amp;\leq \sum_{i=n}^{m-1} d(x_{i+1}, x_i) \\
+&amp;\leq \sum_{i=n}^{m-1} k^i d(x_1, x_0) \\
+&amp;= k^n d(x_1, x_0) \sum_{i=0}^{m-n-1} k^i \\
+&amp;\leq k^n d(x_1, x_0) \frac{1}{1-k} \longrightarrow 0.
+\end{aligned}
+\]</span> Thus, <span class="math inline">\(\{x_n\}\)</span> is Cauchy, and since <span class="math inline">\(X\)</span> is complete, <span class="math inline">\(x_n \to x \in X\)</span>.</p>
+<p>The point is a fixed point, as <span class="math display">\[
+\varphi(x) = \varphi\Big( \lim_{n \to \infty} x_n \Big) = \lim_{n \to \infty} \varphi(x_n) = \lim_{n \to \infty} x_{n+1} = x.
+\]</span> Here we use that <span class="math inline">\(\varphi\)</span> is Lipschitz <span class="math inline">\(\Rightarrow\)</span> <a href="#prp-lipschitz-uniform" class="quarto-xref">uniformly continuous</a> <span class="math inline">\(\Rightarrow\)</span> continuous.</p>
+<p>Uniqueness: if <span class="math inline">\(x, y\)</span> are fixed points, <span class="math inline">\(d(x,y) = d(\varphi(x), \varphi(y)) \leq k\, d(x,y)\)</span> <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(d(x,y) = 0 \iff x = y\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+</section>
+<section id="picards-theorem-1" class="level3" data-number="8.6.2">
+<h3 data-number="8.6.2" class="anchored" data-anchor-id="picards-theorem-1"><span class="header-section-number">8.6.2</span> Picard’s theorem</h3>
+<p>In Chapter 7, we proved a global version of <a href="../Sequences-of-Functions/sequences-of-functions.html#thm-picard" class="quarto-xref">Picard’s theorem</a> by iterating directly. Here we prove a local version using the contraction mapping principle.</p>
+<p>We will consider the metric space <span class="math inline">\(C([a,b])\)</span> with <span class="math inline">\(d(f,g) = \|f - g\|_\infty\)</span>. The metric space is complete as <a href="../Sequences-of-Functions/sequences-of-functions.html#prp-uniformly-cauchy" class="quarto-xref">uniformly Cauchy sequences</a> converge uniformly, which <a href="../Sequences-of-Functions/sequences-of-functions.html#prp-uniform-limit-continuous" class="quarto-xref">preserves continuity</a>, so the limit will also be in <span class="math inline">\(C([a,b])\)</span>.</p>
+<p>Consider the ODE <span class="math inline">\(\dfrac{dy}{dx} = F(x,y)\)</span>. Given <span class="math inline">\(x_0, y_0\)</span>, we want <span class="math inline">\(y = f(x)\)</span> s.t. <span class="math inline">\(f(x_0) = y_0\)</span> and <span class="math inline">\(f'(x) = F(x, f(x))\)</span>.</p>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>We have a starting point <span class="math inline">\((x_0, y_0)\)</span> and also the slope at every point in the plane, and we want to try to retrieve the curve <span class="math inline">\(f(x)\)</span>.</p>
+</div>
+<div id="exm-picard-ode" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8.62</strong></span> &nbsp;</p>
+<ul>
+<li><span class="math inline">\(y' = y\)</span>, <span class="math inline">\(y(0) = 1\)</span>. (Here <span class="math inline">\(\frac{dy}{dx} = F(x,y) = y\)</span>, and <span class="math inline">\((0,1)\)</span> is the starting point.) <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(y(x) = e^x\)</span> works.</li>
+<li><span class="math inline">\(y' = -2xy\)</span>, <span class="math inline">\(y(0) = 1\)</span> <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(y(x) = e^{-x^2}\)</span>.</li>
+</ul>
+</div>
+<p>For the ODE, we will look for the solution in <span class="math inline">\(C([a,b])\)</span>. We consider the following equation: <span class="math display">\[
+f(x) = y_0 + \int_{x_0}^x F(t, f(t))\, dt.
+\]</span> To solve the equation, only a continuous function is needed to generate a differentiable function (by <a href="../Riemann-Integral/riemann-integral.html#thm-ftc2" class="quarto-xref">FTC II</a>).</p>
+<div id="thm-picard-local" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8.63 (Picard)</strong></span> Let <span class="math inline">\(I, J \subseteq \mathbb{R}\)</span> be closed and bounded intervals, and let <span class="math inline">\((x_0, y_0) \in I^\circ \times J^\circ\)</span>. Suppose <span class="math inline">\(F : I \times J \to \mathbb{R}\)</span> is continuous and Lipschitz in the second variable, i.e.&nbsp;<span class="math inline">\(\exists\, L \in \mathbb{R}\)</span> s.t. <span class="math inline">\(|F(x,y) - F(x,z)| \leq L |y - z|\)</span> <span class="math inline">\(\forall y, z \in J\)</span>, <span class="math inline">\(\forall x \in I\)</span>. Then, there exists an <span class="math inline">\(h &gt; 0\)</span> s.t. <span class="math inline">\([x_0 - h, x_0 + h] \subseteq I\)</span> and a unique differentiable function <span class="math inline">\(f : [x_0 - h, x_0 + h] \to J \subseteq \mathbb{R}\)</span> s.t. <span class="math inline">\(f'(x) = F(x, f(x))\)</span> and <span class="math inline">\(f(x_0) = y_0\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Assume <span class="math inline">\(x_0 = 0\)</span>. As <span class="math inline">\(I \times J\)</span> is compact, and <span class="math inline">\(F\)</span> is continuous, <span class="math inline">\(F\)</span> is bounded. Thus, <span class="math inline">\(\exists\, M &gt; 0\)</span> s.t. <span class="math inline">\(|F(x,y)| \leq M\)</span> <span class="math inline">\(\forall (x,y) \in I \times J\)</span>.</p>
+<p>Pick <span class="math inline">\(\alpha &gt; 0\)</span> s.t. <span class="math inline">\([-\alpha, \alpha] \subseteq I\)</span>, and <span class="math inline">\([y_0 - \alpha, y_0 + \alpha] \subseteq J\)</span>. Let <span class="math display">\[
+h := \min\left( \alpha, \frac{\alpha}{M + L\alpha} \right).
+\]</span> Then <span class="math inline">\(h \leq \alpha\)</span> (input), <span class="math inline">\(Mh \leq \alpha\)</span> (output), and <span class="math inline">\(Lh &lt; 1\)</span> (contraction). Then, <span class="math inline">\([-h, h] \subseteq I\)</span>.</p>
+<p>Let <span class="math inline">\(Y := \{ f \in C([-h,h]) : f([-h,h]) \subseteq J \}\)</span>. This gives the set of continuous functions where <span class="math inline">\(F(x, f(x))\)</span> is well defined.</p>
+<p><span class="math inline">\(Y\)</span> is closed: Suppose <span class="math inline">\(f_n \in Y\)</span> and <span class="math inline">\(f_n \xrightarrow{\text{unif}} f\)</span> in <span class="math inline">\(C([-h,h])\)</span>. Then, <span class="math inline">\(\forall x \in [-h,h]\)</span>, <span class="math inline">\(f_n(x) \in J\)</span> and <span class="math inline">\(f_n(x) \to f(x)\)</span>. Since <span class="math inline">\(J\)</span> is closed, <span class="math inline">\(f(x) \in J\)</span>. Then, <span class="math inline">\(f \in Y\)</span>, so <span class="math inline">\(Y\)</span> is closed. Thus, being a closed subset of a complete metric space, <span class="math inline">\(Y\)</span> is also complete. Let <span class="math inline">\(d(f,g) = \|f - g\|_{[-h,h]}\)</span> for <span class="math inline">\(Y\)</span>.</p>
+<p>Define a mapping <span class="math inline">\(T : Y \to C([-h,h])\)</span> by <span class="math display">\[
+T(f)(x) := y_0 + \int_0^x F(t, f(t))\, dt.
+\]</span> Let <span class="math inline">\(f \in Y\)</span> and <span class="math inline">\(|x| \leq h\)</span>. As <span class="math inline">\(F\)</span> is bounded by <span class="math inline">\(M\)</span>, <span class="math display">\[
+|T(f)(x) - y_0| = \left| \int_0^x F(t, f(t))\, dt \right| \leq |x| M \leq hM \leq \frac{\alpha M}{M + L\alpha} \leq \alpha.
+\]</span> Thus, <span class="math inline">\(T(f)([-h,h]) \subseteq [y_0 - \alpha, y_0 + \alpha] \subseteq J\)</span>, and <span class="math inline">\(T(f) \in Y\)</span> <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(T(Y) \subseteq Y\)</span>. Then, <span class="math inline">\(T\)</span> is a mapping <span class="math inline">\(Y \to Y\)</span>.</p>
+<p><span class="math inline">\(T : Y \to Y\)</span> is a contraction. For <span class="math inline">\(t \in [-h,h]\)</span>, and <span class="math inline">\(f, g \in Y\)</span>, we have <span class="math display">\[
+|F(t, f(t)) - F(t, g(t))| \leq L |f(t) - g(t)| \leq L\, d(f,g).
+\]</span> <span class="math inline">\(\Rightarrow\)</span> For <span class="math inline">\(|x| \leq h\)</span>, <span class="math display">\[
+\begin{aligned}
+|T(f)(x) - T(g)(x)| &amp;= \left| \int_0^x \big( F(t, f(t)) - F(t, g(t)) \big)\, dt \right| \\
+&amp;\leq |x|\, L\, d(f,g) \leq hL\, d(f,g) \leq \frac{L\alpha}{M + L\alpha}\, d(f,g).
+\end{aligned}
+\]</span> Taking the supremum over <span class="math inline">\(x \in [-h,h]\)</span> gives <span class="math display">\[
+d(T(f), T(g)) \leq \frac{L\alpha}{M + L\alpha}\, d(f,g),
+\]</span> where <span class="math inline">\(\frac{L\alpha}{M + L\alpha} &lt; 1\)</span>.</p>
+<p>The <a href="#thm-contraction-mapping" class="quarto-xref">fixed point theorem</a> gives a unique <span class="math inline">\(f \in Y\)</span> s.t. <span class="math inline">\(T(f) = f\)</span>. Then, <span class="math display">\[
+f(x) = y_0 + \int_0^x F(t, f(t))\, dt.
+\]</span> So <span class="math inline">\(f(0) = y_0\)</span>, and by <a href="../Riemann-Integral/riemann-integral.html#thm-ftc2" class="quarto-xref">FTC II</a>, <span class="math inline">\(f\)</span> is differentiable and the derivative is <span class="math inline">\(F(x, f(x))\)</span>.</p>
+<p><span class="math inline">\(\Rightarrow\)</span> Thus, <span class="math inline">\(f\)</span> is the unique differentiable <span class="math inline">\(f : [-h,h] \to J\)</span> s.t. <span class="math inline">\(f'(x) = F(x, f(x))\)</span> and <span class="math inline">\(f(0) = y_0\)</span>. <span style="float: right;"><span class="math inline">\(\square\)</span></span></p>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../Sequences-of-Functions/sequences-of-functions.html" class="pagination-link" aria-label="Sequences of Functions">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sequences of Functions</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><a href="https://thomaslylyll.github.io/">Thomas’ homepage</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

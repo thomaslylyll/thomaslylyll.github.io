@@ -1,0 +1,689 @@
+---
+title: "Metric Spaces"
+---
+
+## Metric spaces
+
+We use metric spaces to generalize the contexts in which we may take limits. Previously, we have taken limits of sequences of real numbers, and also of functions as a variable approached a real number (continuity). We have also seen the limit of a sequence of functions. Metric spaces allow us to express all of these previous contexts, and also generalize limits to higher dimensional spaces and other functions.
+
+::: {#def-metric-space name="Metric space"}
+Let $X$ be a set and $d : X \times X \to \mathbb{R}$. Then $(X,d)$ is a metric space if $d$ is a metric. For all $x, y, z \in X$, $d$ has to fulfill:
+
+i) $d(x,y) \geq 0$,
+ii) $d(x,y) = 0 \iff x = y$,
+iii) $d(x,y) = d(y,x)$,
+iv) $d(x,z) \leq d(x,y) + d(y,z)$.
+:::
+
+::: {.remark}
+$d$ is also called a distance function.
+:::
+
+::: {#exm-metrics-on-r name="Two metrics on $\mathbb{R}$"}
+- $\mathbb{R}$ with $d(x,y) = |x-y|$.
+- $\mathbb{R}$ with $d(x,y) = \dfrac{|x-y|}{|x-y|+1}$.
+:::
+
+::: {.proof}
+We prove the triangle inequality for the second metric, $d(x,y) = \varphi(|x-y|)$ with $\varphi(t) = \dfrac{t}{t+1}$.
+
+1. $\varphi(x) = \dfrac{x}{x+1}$ is an increasing function since $\varphi'(x) = \dfrac{(x+1) - x}{(x+1)^2} = \dfrac{1}{(x+1)^2} > 0$. Thus, $a \leq b \Rightarrow \varphi(a) \leq \varphi(b)$.
+
+2. From the triangle inequality, $|x-z| \leq |x-y| + |y-z|$, so we have
+$$
+\begin{aligned}
+d(x,z) = \varphi(|x-z|) &\leq \varphi(|x-y| + |y-z|) \\
+&= \frac{|x-y|}{|x-y| + |y-z| + 1} + \frac{|y-z|}{|x-y| + |y-z| + 1} \\
+&\leq \frac{|x-y|}{|x-y| + 1} + \frac{|y-z|}{|y-z| + 1} \\
+&= d(x,y) + d(y,z).
+\end{aligned}
+$$
+[$\square$]{style="display: block; text-align: right;"}
+:::
+
+::: {.remark}
+For $d(x,y) = \varphi(|x-y|)$, if $\varphi(0) = 0$, $\varphi(t) > 0$ $\forall t > 0$, and $\varphi$ is increasing and subadditive, then $d$ is a metric.
+:::
+
+::: {#lem-cauchy-schwarz name="Cauchy–Schwarz"}
+Suppose $x = (x_1, \ldots, x_n) \in \mathbb{R}^n$ and $y \in \mathbb{R}^n$. Then,
+$$
+\left( \sum_{k=1}^n x_k y_k \right)^2 \leq \left( \sum_{k=1}^n x_k^2 \right) \left( \sum_{k=1}^n y_k^2 \right).
+$$
+:::
+
+::: {#exm-euclidean-metric name="$\mathbb{R}^n$"}
+Cauchy–Schwarz allows us to define the standard metric for $\mathbb{R}^n$. Let
+$$
+d(x,y) := \sqrt{\sum_{k=1}^n (x_k - y_k)^2}.
+$$
+:::
+
+::: {.proof}
+We prove $d(x,z)^2 \leq \big( d(x,y) + d(y,z) \big)^2$, and use the fact that $\sqrt{\cdot}$ is an increasing function. [$\square$]{style="float: right;"}
+:::
+
+::: {#exm-discrete-metric name="Discrete metric"}
+For any set $X$,
+$$
+d(x,y) = \begin{cases} 1, & x \neq y \\ 0, & x = y. \end{cases}
+$$
+:::
+
+::: {#exm-uniform-metric name="$C([a,b])$"}
+For the set of continuous real-valued functions on $[a,b]$, $C([a,b])$, let
+$$
+d(f,g) := \sup_{x \in [a,b]} |f(x) - g(x)| = \|f - g\|_\infty,
+$$
+the [uniform norm](../Sequences-of-Functions/sequences-of-functions.qmd#def-uniform-norm){.quarto-xref} of $f - g$.
+
+- $d$ is finite since $f - g$ is continuous and $[a,b]$ is closed and bounded (see the [Extreme Value Theorem](../Continuous-Functions/continuous-functions.qmd#thm-extreme-value){.quarto-xref}).
+- For $f, g, h \in C([a,b])$, the triangle inequality holds:
+  $$
+  \begin{aligned}
+  d(f,g) &= \sup_x |f(x) - g(x)| = \sup_x |f(x) - h(x) + h(x) - g(x)| \\
+  &\leq \sup_x \big( |f(x) - h(x)| + |h(x) - g(x)| \big) \\
+  &\leq \sup_x |f(x) - h(x)| + \sup_x |h(x) - g(x)| \\
+  &= d(f,h) + d(h,g).
+  \end{aligned}
+  $$
+:::
+
+## Open and closed sets
+
+::: {#def-balls name="Open and closed balls"}
+Let $(X,d)$ be a metric space, $x \in X$ and $\delta > 0$.
+
+- Open ball: $B_\delta(x) := \{ y \in X : d(x,y) < \delta \}$ (also $B(x,\delta)$).
+- Closed ball: $C_\delta(x) := \{ y \in X : d(x,y) \leq \delta \}$ (also $C(x,\delta)$).
+:::
+
+::: {#exm-balls}
+$B_{\mathbb{R}}(0, \frac{1}{2}) = (-\frac{1}{2}, \frac{1}{2})$, and $B_{[0,1]}(0, \frac{1}{2}) = [0, \frac{1}{2})$.
+:::
+
+::: {#def-open-closed-set name="Open and closed sets"}
+- Open set: A subset $U \subseteq X$ is open if $\forall x \in U$, $\exists\, \delta > 0$ s.t. $B(x, \delta) \subseteq U$.
+- Closed set: A subset $E \subseteq X$ is closed if $E^c = X \setminus E$ is open.
+:::
+
+::: {.remark}
+- An open set $U$ doesn't include its "boundary".
+- A closed set $E$ includes its "boundary", and everything not in $E$ is some distance away from $E$.
+:::
+
+::: {#exm-open-closed}
+- $(0, \infty) \subseteq \mathbb{R}$ is open.
+- $[0, \infty) \subseteq \mathbb{R}$ is closed.
+- $[0, 1) \subseteq \mathbb{R}$ is neither.
+- $\{x\} \subseteq X$ is closed, and is also open if $X = \{x\}$.
+:::
+
+### Unions and intersections of sets
+
+::: {#prp-open-sets-operations}
+Let $(X,d)$ be a metric space.
+
+- $\varnothing$ and $X$ are open.
+- If $V_1, \ldots, V_k$ are open subsets of $X$, then $\displaystyle\bigcap_{j=1}^k V_j$ is open for finite $k$.
+- If $V_\lambda$ is an open subset of $X$ for each $\lambda \in I$, then $\displaystyle\bigcup_{\lambda \in I} V_\lambda$ is open for any set $I$.
+:::
+
+::: {#prp-closed-sets-operations}
+Let $(X,d)$ be a metric space.
+
+- $\varnothing$ and $X$ are closed.
+- If $E_\lambda$ is a closed subset of $X$ for each $\lambda \in I$, then $\displaystyle\bigcap_{\lambda \in I} E_\lambda$ is closed for any set $I$.
+- If $E_1, \ldots, E_k$ are closed subsets of $X$, then $\displaystyle\bigcup_{j=1}^k E_j$ is closed for finite $k$.
+:::
+
+::: {.remark}
+The word "finite" matters:
+
+- an infinite union of closed sets: $\displaystyle\bigcup_{n=1}^\infty \left[\frac{1}{n}, 1\right] = (0, 1]$,
+- an infinite intersection of open sets: $\displaystyle\bigcap_{n=1}^\infty \left(-\frac{1}{n}, \frac{1}{n}\right) = \{0\}$.
+:::
+
+::: {#prp-open-ball-open}
+Let $(X,d)$ be a metric space, $x \in X$ and $\delta > 0$. Then the open ball $B(x,\delta)$ is open.
+:::
+
+::: {.proof}
+Let $y \in B(x,\delta)$. Then $\delta - d(x,y) > 0$, and by the triangle inequality, $B(y, \delta - d(x,y)) \subseteq B(x,\delta)$. Thus, all open balls are open. [$\square$]{style="float: right;"}
+:::
+
+A subset $Y \subseteq X$ is itself a metric space with the restricted metric (the subspace metric), and its open sets form the subspace topology.
+
+::: {#prp-subspace-open}
+Let $Y \subseteq X$. Then $U \subseteq Y$ is open in $Y$ $\iff$ $\exists$ an open set $V \subseteq X$ s.t. $V \cap Y = U$.
+:::
+
+::: {#prp-subspace-open-closed}
+Let $(X,d)$ be a metric space, $V \subseteq X$ open, and $E \subseteq X$ closed.
+
+i) $U \subseteq V$ is open in the subspace topology $\iff$ $U$ is open in $X$.
+ii) $F \subseteq E$ is closed in the subspace topology $\iff$ $F$ is closed in $X$.
+:::
+
+### Connected sets
+
+A connected set is the generalization of an interval to general metric spaces.
+
+::: {#def-connected name="Connected"}
+A nonempty metric space $(X,d)$ is connected if the only subsets of $X$ that are clopen (open and closed) are $\varnothing$ or $X$ itself. A subset $S \subseteq X$ is connected if $S$ with the subspace metric is connected.
+:::
+
+::: {.remark}
+A nonempty $X$ is connected iff, whenever we write $X = X_1 \cup X_2$ with $X_1, X_2$ disjoint and open, then $X_1 = \varnothing$ or $X_2 = \varnothing$.
+:::
+
+::: {#prp-disconnected}
+A nonempty set $S \subseteq X$ is disconnected (not connected) iff $\exists$ open sets $U_1$ and $U_2$ in $X$ s.t. $U_1 \cap U_2 \cap S = \varnothing$, $U_1 \cap S \neq \varnothing$, $U_2 \cap S \neq \varnothing$, and $S = (U_1 \cap S) \cup (U_2 \cap S)$.
+:::
+
+::: {#prp-connected-interval}
+A nonempty set $S \subseteq \mathbb{R}$ is connected $\iff$ $S$ is an interval or a single point.
+:::
+
+### Closure and boundary
+
+The closure is everything we can approach from a set, and also the set itself. The interior of a set are the parts that cannot be approached from the complement. The boundary of a set are the points that can be approached by both the set and its complement.
+
+::: {#def-closure name="Closure"}
+Let $(X,d)$ be a metric space, $A \subseteq X$. Then, the closure of $A$ is
+$$
+\overline{A} := \bigcap \{ E \subseteq X : E \text{ is closed and } A \subseteq E \}.
+$$
+:::
+
+::: {.remark}
+- $\overline{A}$ is the smallest closed set containing $A$. If $A$ is closed, then $\overline{A} = A$.
+- $x \in \overline{A} \iff \forall \delta > 0,\ B(x,\delta) \cap A \neq \varnothing$.
+:::
+
+::: {#def-interior-boundary name="Interior and boundary"}
+Let $(X,d)$ be a metric space, $A \subseteq X$. The interior of $A$ is
+$$
+A^\circ := \{ x \in A : \exists\, \delta > 0 \text{ s.t. } B(x,\delta) \subseteq A \}.
+$$
+The boundary of $A$ is
+$$
+\partial A := \overline{A} \setminus A^\circ.
+$$
+:::
+
+::: {.remark}
+The interior is also the union of all open sets in $A$.
+:::
+
+::: {#exm-closure-boundary}
+- $A = (0, 1]$, $X = \mathbb{R}$. Then $\overline{A} = [0, 1]$, $A^\circ = (0, 1)$, $\partial A = \{0, 1\}$.
+- $A = \{a\}$, $X = \{a, b\}$ with the discrete metric. Then $\overline{A} = A$, $A^\circ = A$, $\partial A = \varnothing$.
+:::
+
+::: {.remark}
+$A^\circ$ is open, and $\partial A$ is closed.
+:::
+
+::: {#prp-boundary}
+The boundary is the set of points close to both the set and its complement, i.e., $x \in \partial A$ iff $\forall \delta > 0$, $B(x,\delta) \cap A$ and $B(x,\delta) \cap A^c$ are both nonempty.
+:::
+
+::: {#cor-boundary}
+Thus, $\partial A = \overline{A} \cap \overline{A^c}$.
+:::
+
+## Sequences and convergence
+
+### Sequences
+
+::: {#def-bounded-sequence name="Bounded sequence"}
+A sequence $\{x_n\}_{n=1}^\infty$ is bounded if $\exists\, p \in X$ and $B \in \mathbb{R}$ s.t. $\forall n \in \mathbb{N}$, $d(p, x_n) \leq B$.
+:::
+
+::: {#def-convergence-metric name="Convergence"}
+A sequence $\{x_n\}_{n=1}^\infty$ in $(X,d)$ converges to a point $p \in X$ if $\forall \varepsilon > 0$, $\exists\, M \in \mathbb{N}$ s.t. $d(x_n, p) < \varepsilon$, $\forall n \geq M$.
+:::
+
+::: {#exm-uniform-convergence-metric}
+Consider $C([a,b], \mathbb{R})$ with $d(f,g) = \|f - g\|_\infty$. For this metric space, convergence gives [uniform convergence](../Sequences-of-Functions/sequences-of-functions.qmd#prp-uniform-norm){.quarto-xref} of $f_n$ automatically.
+:::
+
+### Convergence in Euclidean space
+
+::: {#prp-convergence-euclidean}
+For $\{x_m\}_{m=1}^\infty \subseteq \mathbb{R}^n$ where $x_m = (x_{m,1}, x_{m,2}, \ldots, x_{m,n}) \in \mathbb{R}^n$, $\{x_m\}_{m=1}^\infty$ converges $\iff$ $\{x_{m,k}\}_{m=1}^\infty$ converges $\forall k = 1, \ldots, n$.
+:::
+
+### Convergence and topology
+
+We relate convergence with open sets. An open neighborhood of $p$ is an open set $U$ with $p \in U$.
+
+::: {#prp-convergence-open}
+$\{x_n\}_{n=1}^\infty$ converges to $p \in X$ $\iff$ $\forall$ open neighborhood $U$ of $p$, $\exists\, M \in \mathbb{N}$ s.t. $\forall n \geq M$, $x_n \in U$.
+:::
+
+::: {#prp-closed-limits}
+Let $E \subseteq X$ be a closed set, and $\{x_n\}_{n=1}^\infty \subseteq E$ converge to $p \in X$. Then, $p \in E$.
+:::
+
+::: {.remark}
+Closures of sets are thus the set plus points that are limits of sequences in the set, i.e., $p \in \overline{A} \iff \exists \{x_n\} \subseteq A$ s.t. $x_n \to p$.
+:::
+
+## Completeness and compactness
+
+### Cauchy sequences and completeness
+
+::: {#def-cauchy-metric name="Cauchy sequence"}
+A sequence $\{x_n\}_{n=1}^\infty \subseteq X$ is Cauchy if $\forall \varepsilon > 0$, $\exists\, M \in \mathbb{N}$ s.t. $\forall n, k \geq M$, $d(x_n, x_k) < \varepsilon$.
+:::
+
+Again, convergent sequences in any metric space are Cauchy. However, the other direction may not always be true.
+
+::: {#def-complete name="Complete"}
+A metric space $(X,d)$ is complete if every Cauchy sequence $\{x_n\}_{n=1}^\infty \subseteq X$ converges to a $p \in X$.
+:::
+
+::: {.remark}
+- $\mathbb{R}^n$ with the standard metric is complete.
+- $C([a,b])$ with the uniform norm is complete (by the [Cauchy criterion](../Sequences-of-Functions/sequences-of-functions.qmd#prp-uniformly-cauchy){.quarto-xref} and the [continuity of uniform limits](../Sequences-of-Functions/sequences-of-functions.qmd#prp-uniform-limit-continuous){.quarto-xref}).
+- $(0, 1]$ is not complete, $\{\frac{1}{n}\}$ doesn't converge inside $(0, 1]$.
+:::
+
+::: {#exm-arctan-metric}
+$X = \mathbb{R}$, $d(x,y) = |\arctan x - \arctan y|$.
+
+$\Rightarrow$ $\{n\}$ is Cauchy since the distance function $\to \frac{\pi}{2}$. However, $\{n\}$ itself doesn't converge to any number.
+:::
+
+::: {#prp-closed-subspace-complete}
+Any closed subspace of a complete metric space is complete, with the subspace metric.
+:::
+
+### Compactness
+
+Let $(X,d)$ be a metric space, $K \subseteq X$.
+
+::: {#def-compact name="Compact"}
+$K$ is compact if for every collection of open sets such that $K \subseteq \displaystyle\bigcup_{\lambda \in I} U_\lambda$, there exists a finite subset $\{\lambda_1, \ldots, \lambda_n\} \subseteq I$ s.t. $K \subseteq \displaystyle\bigcup_{j=1}^n U_{\lambda_j}$.
+:::
+
+::: {.remark}
+Thus, every open cover of $K$ has a finite subcover.
+:::
+
+::: {#exm-compact}
+- $\mathbb{R}$ is not compact.
+- $(0,1) \subseteq \mathbb{R}$ is not compact.
+- $\{0\} \subseteq \mathbb{R}$ is compact.
+:::
+
+::: {#prp-compact-closed-bounded}
+Compactness $\Rightarrow$ closed and bounded.
+:::
+
+::: {.proof}
+Bounded: Let the open cover be $\displaystyle\bigcup_{n=1}^\infty B(p,n)$ for $p \in X$. Then for a finite subcover, it must be bounded since the open balls are bounded.
+
+Closed: By contrapositive. Suppose $\overline{K} \neq K$. Then, let $x \in \overline{K} \setminus K$. We design the open cover to cover points a certain distance away from $x$. For all points that are not $x$, eventually, $C(x, \frac{1}{n})$ will not contain those points. Thus, $\displaystyle\bigcup_{n=1}^\infty \big( C(x, \tfrac{1}{n}) \big)^c$ is a cover of $K$, and is open by complement.
+
+However, a finite collection $\big( C(x, \tfrac{1}{n_m}) \big)^c$, $m = 1, \ldots, N$, has the same union as the single set $\big( C(x, \tfrac{1}{n}) \big)^c$ with $n := \max_m n_m$, as these sets grow with $n$. Since $x$ is in the closure of $K$, $C(x, \frac{1}{n}) \cap K \neq \varnothing$. Thus, there is no finite subcover $\Rightarrow$ $K$ is not compact. [$\square$]{style="float: right;"}
+:::
+
+Compactness is stronger than closed and bounded. We give three counterexamples to the converse.
+
+::: {#exm-closed-bounded-not-compact name="Counterexamples to closed and bounded $\Rightarrow$ compact"}
+1. $X = (0,1)$. Let $\mathcal{U} = \{ (\frac{1}{n}, 1) : n \geq 2 \}$. Then $X$ is not compact. Any bounded incomplete metric space would work.
+
+2. Counterexample to closed, bounded and complete $\Rightarrow$ compact: $(\mathbb{N}, \text{discrete metric})$. $\{ \{1\}, \{2\}, \{3\}, \ldots \}$ has no finite subcover.
+
+3. Non-compact example with continuous functions: $X = C([0,1])$, $d(f,g) = \|f - g\|_\infty$. $X$ itself is not bounded $\Rightarrow$ not compact. Let $K = C(0,1) \subseteq X$, a closed ball, i.e. $K = \{ f \in X : \|f\|_\infty \leq 1 \}$.
+
+   Consider the continuous functions $f_n(x) = x^n$ on $[0,1]$, which lie in $K$. For the open cover $\mathcal{U} = \{ B(f, 0.1) : f \in K \}$, we suppose that there exists a finite subcover. Then, since there are infinitely many functions of the form $x^n$, by the pigeonhole principle one ball must contain infinitely many of these functions, centered at $f$.
+
+   For this subsequence of $x^n$, $|x^{n_k} - f(x)| < 0.1$ $\forall x \in [0,1]$. But, if we take the pointwise limit for $x < 1$, we have $x^{n_k} \to 0$, so $|f(x)| \leq 0.1$, but for $x = 1$, $x^{n_k} \to 1$, so $|1 - f(1)| \leq 0.1$. Then, $f(1) \geq 0.9$ but $|f(x)| \leq 0.1$ for $x \in [0,1)$. Thus $f$ is not continuous at $1$. $\longrightarrow\!\longleftarrow$
+:::
+
+::: {.remark}
+Closedness depends on the ambient metric space, compactness does not.
+:::
+
+### Sequential compactness
+
+::: {#def-sequentially-compact name="Sequentially compact"}
+A set is sequentially compact if for every sequence in the set, it has a convergent subsequence converging to a point in the set.
+:::
+
+We will see that this definition is equivalent to compactness.
+
+::: {#lem-lebesgue name="Lebesgue covering lemma"}
+Let $(X,d)$ be a metric space and $K \subseteq X$. Suppose every sequence in $K$ has a subsequence convergent in $K$. Given an open cover $\{U_\lambda\}_{\lambda \in I}$ of $K$, there exists a $\delta > 0$ s.t. $\forall x \in K$, $\exists$ a $\lambda \in I$ with $B(x,\delta) \subseteq U_\lambda$.
+:::
+
+::: {.remark}
+The significance is that sequential compactness allows us to have a common radius that fits in the open cover $\forall x$.
+:::
+
+::: {#exm-lebesgue}
+$\mathbb{N} \subseteq \mathbb{R}$ is not sequentially compact. Consider the open cover of $\mathbb{N}$ by $U_n = (n - \frac{1}{n+3}, n + \frac{1}{n+3})$. Then, for any $\delta > 0$, we can have $n$ sufficiently large s.t. $\frac{1}{n+3} < \delta$, so $B(n,\delta) \not\subseteq (n - \frac{1}{n+3}, n + \frac{1}{n+3})$. Thus no uniform $\delta$ exists.
+:::
+
+::: {#thm-compact-sequentially-compact}
+$K \subseteq X$ is compact $\iff$ $K$ is sequentially compact.
+:::
+
+::: {.proof}
+($\Rightarrow$) Claim: Let $K \subseteq X$ be a subset of $X$ and $\{x_n\}_{n=1}^\infty \subseteq K$. Suppose that for each $x \in K$, there is a ball $B(x, \alpha_x)$ for some $\alpha_x > 0$ s.t. $x_n \in B(x, \alpha_x)$ for only finitely many $n \in \mathbb{N}$. Then $K$ is not compact.
+
+Now suppose $K$ is compact, and $\{x_n\} \subseteq K$. By the previous claim, there exists an $x \in K$ s.t. $\forall \delta > 0$, $B(x,\delta)$ contains $x_n$ for infinitely many $n \in \mathbb{N}$.
+
+Let us define a subsequence. $B(x,1)$ contains some $x_k$, so let $n_1 := k$. Then, once we have $n_{j-1}$, there must exist a $k > n_{j-1}$ s.t. $x_k \in B(x, \frac{1}{j})$. Let $n_j := k$. This gives us $\{x_{n_j}\}$ with $d(x, x_{n_j}) < \frac{1}{j}$, so $x_{n_j} \to x$.
+
+($\Leftarrow$) Suppose all sequences in $K$ have a subsequence converging in $K$. For an open cover $\{U_\lambda\}_{\lambda \in I}$ of $K$, using the [Lebesgue covering lemma](#lem-lebesgue){.quarto-xref}, let $\delta > 0$ be s.t. $\forall x \in K$, $B(x,\delta) \subseteq U_\lambda$ for some $\lambda \in I$.
+
+Starting with $x_1$ and $B(x_1, \delta) \subseteq U_{\lambda_1}$, we repeat the process, collecting the included open sets, adding when needed. Thus, either at some point we obtain a finite subcover of $K$, or we obtain an infinite sequence $\{x_n\}$. If there is no finite subcover, then $\forall n$ and $k$, $n \neq k$, $d(x_n, x_k) \geq \delta$ (since the points lie in different sets of the cover: for $k < n$, $x_n \notin U_{\lambda_k} \supseteq B(x_k, \delta)$). Thus, no subsequence of $\{x_n\}$ is Cauchy, and so it is not convergent. $\longrightarrow\!\longleftarrow$ [$\square$]{style="float: right;"}
+:::
+
+::: {.remark}
+Bolzano–Weierstrass gives that for $\mathbb{R}$ (and $\mathbb{R}^n$), all bounded sequences have a convergent subsequence (see [B-W](../Sequences-Series/sequences-series.qmd#thm-bolzano-weierstrass){.quarto-xref}). Thus, any closed bounded interval in $\mathbb{R}$ is sequentially compact and compact.
+:::
+
+::: {#prp-closed-subset-compact}
+If $K \subseteq X$ is compact, and $E \subseteq K$ is closed, then $E$ is compact.
+:::
+
+::: {#thm-heine-borel name="Heine–Borel"}
+A closed bounded subset $K \subseteq \mathbb{R}^n$ is compact.
+:::
+
+::: {.remark}
+Prove by applying Bolzano–Weierstrass in each dimension.
+:::
+
+::: {#exm-discrete-compact}
+$(X,d)$ with $d$ the discrete metric. If $X$ is an infinite set, then
+
+1. $(X,d)$ is complete. (Since if we take $\varepsilon < 1$, the Cauchy sequence has to be eventually constant.)
+2. Any subset $K \subseteq X$ is closed and bounded.
+3. A subset $K \subseteq X$ is compact iff it is finite.
+4. Take e.g. $\delta = \frac{1}{2}$. Then every open cover has a Lebesgue number, even for non-compact $K \subseteq X$.
+:::
+
+::: {.remark}
+The topology is the collection of all open subsets of $X$ induced by $d$. Some properties depend only on the topology, while others depend on the actual metric too.
+
+- For example, on $X = \mathbb{R}$, $d_1(x,y) = |x-y|$ and $d_2(x,y) = |\arctan x - \arctan y|$ both generate the same open sets. Thus they have the same topology.
+- However, $\{n\}$ is Cauchy in $d_2$, so $\mathbb{R}$ is not complete in $d_2$. Also, $\mathbb{R}$ is bounded in $d_2$ but not in $d_1$.
+:::
+
+::: {.remark}
+Dependences:
+
+- Only topology: openness, convergence, continuity, compactness, connectedness.
+- Metric: boundedness, Cauchy property, uniform continuity, completeness, total boundedness.
+
+Here, $X$ is totally bounded if finitely many arbitrarily small balls can cover everything, i.e. if for each radius $\varepsilon > 0$, finitely many balls of radius $\varepsilon$ cover $X$.
+
+Compact $\iff$ complete $+$ totally bounded.
+:::
+
+## Continuous functions
+
+### Continuity
+
+::: {#def-continuity-metric name="Continuity"}
+Let $(X, d_X)$, $(Y, d_Y)$ be metric spaces and $c \in X$. Then, $f : X \to Y$ is continuous at $c$ if $\forall \varepsilon > 0$, $\exists\, \delta > 0$ s.t. whenever $x \in X$ and $d_X(x,c) < \delta$, $d_Y(f(x), f(c)) < \varepsilon$.
+
+When $f : X \to Y$ is continuous at all $c \in X$, $f$ is a continuous function.
+:::
+
+::: {#prp-continuity-sequences}
+$f : X \to Y$ is continuous at $c \in X$ iff for every sequence $\{x_n\}_{n=1}^\infty \subseteq X$ converging to $c$, $\{f(x_n)\}_{n=1}^\infty$ converges to $f(c)$.
+:::
+
+::: {.remark}
+Polynomials in $n$ variables are continuous.
+:::
+
+::: {.remark}
+While convergence of vectors $(x_n, y_n)$ can be checked coordinate by coordinate, continuity of a multivariable function cannot be checked variable by variable.
+:::
+
+### Compactness and continuity
+
+Continuous maps do not preserve closed sets. E.g., $f : (0,1) \to \mathbb{R}$ defined by $f(x) = x$ maps $(0,1)$ to $(0,1)$, but $(0,1)$ is closed in $(0,1)$, while its image $(0,1)$ is not closed in $\mathbb{R}$.
+
+::: {#lem-compact-image name="Continuous maps preserve compact sets"}
+Let $f : X \to Y$ be continuous. Then $K \subseteq X$ compact $\Rightarrow$ $f(K)$ compact.
+:::
+
+::: {.proof}
+Let $\{y_n\}$ be a sequence in $f(K)$, so $y_n = f(x_n)$ for some $x_n \in K$. As $K$ is [sequentially compact](#thm-compact-sequentially-compact){.quarto-xref}, there is a subsequence $x_{n_j} \to x \in K$. Then
+$$
+\lim_{j \to \infty} f(x_{n_j}) = f(x) \in f(K)
+$$
+by continuity of $f$. [$\square$]{style="float: right;"}
+:::
+
+::: {#thm-extreme-value-metric name="Extreme value theorem"}
+Let $(X,d)$ be a nonempty compact metric space, and $f : X \to \mathbb{R}$ continuous. Then, $f$ is bounded, and achieves an absolute min and an absolute max on $X$.
+:::
+
+::: {.proof}
+$X$ compact, $f$ continuous $\Rightarrow$ $f(X) \subseteq \mathbb{R}$ is compact. Thus $f(X)$ is closed and bounded. Since $f(X)$ is nonempty and bounded, $\inf f(X)$ and $\sup f(X)$ exist. They lie in $f(X)$ because they can be achieved by sequences in $f(X)$, and $f(X)$ is closed. [$\square$]{style="float: right;"}
+:::
+
+### Continuity and topology
+
+::: {#lem-continuity-neighborhood}
+$f : X \to Y$ is continuous at $c \in X$ $\iff$ for every open neighborhood $U$ of $f(c)$ in $Y$, the set $f^{-1}(U)$ contains an open neighborhood of $c$ in $X$.
+:::
+
+::: {.proof}
+($\Rightarrow$) $B_Y(f(c), \varepsilon) \subseteq U$ for some $\varepsilon > 0$ because $f(c) \in U$ and $U$ open. By continuity of $f$, $\exists\, \delta > 0$ s.t. $d_X(x,c) < \delta \Rightarrow d_Y(f(x), f(c)) < \varepsilon$. Thus,
+$$
+B_X(c, \delta) \subseteq f^{-1}\big( B_Y(f(c), \varepsilon) \big) \subseteq f^{-1}(U).
+$$
+[$\square$]{style="display: block; text-align: right;"}
+
+($\Leftarrow$) Let $\varepsilon > 0$ be given. If $f^{-1}(B_Y(f(c), \varepsilon))$ contains an open neighborhood $W$ of $c$, then it must contain a ball. Thus,
+$$
+B_X(c, \delta) \subseteq W \subseteq f^{-1}\big( B_Y(f(c), \varepsilon) \big).
+$$
+Thus, $d_X(c, x) < \delta \Rightarrow d_Y(f(x), f(c)) < \varepsilon$. [$\square$]{style="float: right;"}
+:::
+
+::: {#thm-continuity-open name="Continuity and open sets"}
+$f : X \to Y$ continuous $\iff$ $\forall$ open $U \subseteq Y$, $f^{-1}(U)$ is open in $X$.
+:::
+
+::: {.proof}
+We simply apply the [lemma](#lem-continuity-neighborhood){.quarto-xref} at every point $c \in X$. [$\square$]{style="float: right;"}
+:::
+
+::: {#cor-preimage-closed}
+Preimages of closed sets are closed.
+:::
+
+For $f : X \to \mathbb{R}$, since $\{0\}$ is closed, $f^{-1}(0)$ is closed. Thus, the "zero set" of a polynomial is closed.
+
+### Uniform continuity
+
+::: {#def-uniform-continuity-metric name="Uniform continuity"}
+$f : X \to Y$ is uniformly continuous if $\forall \varepsilon > 0$, $\exists\, \delta > 0$ s.t. for $p, q \in X$ and $d_X(p,q) < \delta$, $d_Y(f(p), f(q)) < \varepsilon$.
+:::
+
+::: {#thm-uniform-continuity-compact name="Uniform continuity on compact sets"}
+$f : X \to Y$ continuous and $X$ compact $\Rightarrow$ $f$ uniformly continuous.
+:::
+
+::: {.proof}
+Let $\varepsilon > 0$ be given. $\forall c \in X$, we pick $\delta_c > 0$ s.t. $x \in B(c, \delta_c) \Rightarrow d_Y(f(c), f(x)) < \frac{\varepsilon}{2}$. These balls cover $X$, and applying the [Lebesgue covering lemma](#lem-lebesgue){.quarto-xref} ($X$ is compact, hence sequentially compact) gives us a $\delta > 0$ s.t. $\forall x \in X$, $\exists\, c \in X$ for which $B(x, \delta) \subseteq B(c, \delta_c)$.
+
+Then, if $d_X(p,q) < \delta$, we can find a $c \in X$ s.t. $B(p,\delta) \subseteq B(c, \delta_c)$ $\Rightarrow$ $q \in B(c, \delta_c)$. Thus,
+$$
+d_Y(f(p), f(q)) \leq d_Y(f(p), f(c)) + d_Y(f(q), f(c)) < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+$$
+[$\square$]{style="display: block; text-align: right;"}
+:::
+
+::: {#prp-integral-continuous}
+Let $f : [a,b] \times [c,d] \to \mathbb{R}$ be continuous. Then $g : [c,d] \to \mathbb{R}$ with
+$$
+g(y) := \int_a^b f(x,y)\, dx
+$$
+is continuous.
+:::
+
+::: {#def-lipschitz name="Lipschitz continuous functions"}
+Let $(X, d_X)$, $(Y, d_Y)$ be metric spaces. $f : X \to Y$ is Lipschitz (or $K$-Lipschitz) if $\exists\, K \in \mathbb{R}$ s.t.
+$$
+d_Y(f(p), f(q)) \leq K \cdot d_X(p,q) \qquad \forall p, q \in X.
+$$
+:::
+
+::: {#prp-lipschitz-uniform}
+A Lipschitz function is uniformly continuous, with $\delta = \frac{\varepsilon}{K}$ (assuming $K > 0$).
+:::
+
+::: {.proof}
+If $d_X(p,q) < \delta$, then $d_Y(f(p), f(q)) \leq K d_X(p,q) < \varepsilon$. [$\square$]{style="float: right;"}
+:::
+
+### Cluster points and limits of functions
+
+::: {#def-cluster-point-metric name="Cluster point"}
+Let $(X,d)$ be a metric space, and $S \subseteq X$. $p \in X$ is a cluster point of $S$ if for every $\varepsilon > 0$, $B(p,\varepsilon) \cap S \setminus \{p\} \neq \varnothing$.
+:::
+
+::: {#def-limit-metric name="Limit of a function"}
+Let $(X, d_X)$, $(Y, d_Y)$ be metric spaces, $S \subseteq X$, $p \in X$ a cluster point of $S$, and $f : S \to Y$. If $\exists\, L \in Y$ and $\forall \varepsilon > 0$, $\exists\, \delta > 0$ s.t. $x \in S \setminus \{p\}$ and $d_X(p,x) < \delta$ $\Rightarrow$ $d_Y(f(x), L) < \varepsilon$, then
+$$
+\lim_{x \to p} f(x) := L.
+$$
+:::
+
+::: {.remark}
+Again there is an equivalent sequential limit definition (compare with the [limit of a function on $\mathbb{R}$](../Continuous-Functions/continuous-functions.qmd#lem-sequential-limit){.quarto-xref}). For every sequence $\{x_n\} \subseteq S \setminus \{p\}$ with $x_n \to p$, $\{f(x_n)\}$ converges to $L$.
+:::
+
+## Picard's theorem
+
+### Fixed point theorem
+
+::: {#def-contraction name="Contraction"}
+Let $(X, d_X)$, $(Y, d_Y)$ be metric spaces. $\varphi : X \to Y$ is a contraction if it is a $k$-Lipschitz map for some $k < 1$, i.e.
+$$
+d_Y(\varphi(p), \varphi(q)) \leq k \cdot d_X(p,q) \qquad \forall p, q \in X.
+$$
+:::
+
+::: {#def-fixed-point name="Fixed point"}
+For $\varphi : X \to X$, $x \in X$ is a fixed point of $\varphi$ if $\varphi(x) = x$.
+:::
+
+::: {#thm-contraction-mapping name="Contraction mapping principle"}
+Let $(X,d)$ be a nonempty complete metric space, and $\varphi : X \to X$ a contraction. Then, $\varphi$ has a unique fixed point.
+:::
+
+::: {.proof}
+Pick $x_0 \in X$. Define $\{x_n\}$ by $x_{n+1} := \varphi(x_n)$. Then,
+$$
+d(x_{n+1}, x_n) = d(\varphi(x_n), \varphi(x_{n-1})) \leq k \cdot d(x_n, x_{n-1}) \leq k^n d(x_1, x_0).
+$$
+For $m > n$,
+$$
+\begin{aligned}
+d(x_m, x_n) &\leq \sum_{i=n}^{m-1} d(x_{i+1}, x_i) \\
+&\leq \sum_{i=n}^{m-1} k^i d(x_1, x_0) \\
+&= k^n d(x_1, x_0) \sum_{i=0}^{m-n-1} k^i \\
+&\leq k^n d(x_1, x_0) \frac{1}{1-k} \longrightarrow 0.
+\end{aligned}
+$$
+Thus, $\{x_n\}$ is Cauchy, and since $X$ is complete, $x_n \to x \in X$.
+
+The point is a fixed point, as
+$$
+\varphi(x) = \varphi\Big( \lim_{n \to \infty} x_n \Big) = \lim_{n \to \infty} \varphi(x_n) = \lim_{n \to \infty} x_{n+1} = x.
+$$
+Here we use that $\varphi$ is Lipschitz $\Rightarrow$ [uniformly continuous](#prp-lipschitz-uniform){.quarto-xref} $\Rightarrow$ continuous.
+
+Uniqueness: if $x, y$ are fixed points, $d(x,y) = d(\varphi(x), \varphi(y)) \leq k\, d(x,y)$ $\Rightarrow$ $d(x,y) = 0 \iff x = y$. [$\square$]{style="float: right;"}
+:::
+
+### Picard's theorem
+
+In Chapter 7, we proved a global version of [Picard's theorem](../Sequences-of-Functions/sequences-of-functions.qmd#thm-picard){.quarto-xref} by iterating directly. Here we prove a local version using the contraction mapping principle.
+
+We will consider the metric space $C([a,b])$ with $d(f,g) = \|f - g\|_\infty$. The metric space is complete as [uniformly Cauchy sequences](../Sequences-of-Functions/sequences-of-functions.qmd#prp-uniformly-cauchy){.quarto-xref} converge uniformly, which [preserves continuity](../Sequences-of-Functions/sequences-of-functions.qmd#prp-uniform-limit-continuous){.quarto-xref}, so the limit will also be in $C([a,b])$.
+
+Consider the ODE $\dfrac{dy}{dx} = F(x,y)$. Given $x_0, y_0$, we want $y = f(x)$ s.t. $f(x_0) = y_0$ and $f'(x) = F(x, f(x))$.
+
+::: {.remark}
+We have a starting point $(x_0, y_0)$ and also the slope at every point in the plane, and we want to try to retrieve the curve $f(x)$.
+:::
+
+::: {#exm-picard-ode}
+- $y' = y$, $y(0) = 1$. (Here $\frac{dy}{dx} = F(x,y) = y$, and $(0,1)$ is the starting point.) $\Rightarrow$ $y(x) = e^x$ works.
+- $y' = -2xy$, $y(0) = 1$ $\Rightarrow$ $y(x) = e^{-x^2}$.
+:::
+
+For the ODE, we will look for the solution in $C([a,b])$. We consider the following equation:
+$$
+f(x) = y_0 + \int_{x_0}^x F(t, f(t))\, dt.
+$$
+To solve the equation, only a continuous function is needed to generate a differentiable function (by [FTC II](../Riemann-Integral/riemann-integral.qmd#thm-ftc2){.quarto-xref}).
+
+::: {#thm-picard-local name="Picard"}
+Let $I, J \subseteq \mathbb{R}$ be closed and bounded intervals, and let $(x_0, y_0) \in I^\circ \times J^\circ$. Suppose $F : I \times J \to \mathbb{R}$ is continuous and Lipschitz in the second variable, i.e. $\exists\, L \in \mathbb{R}$ s.t. $|F(x,y) - F(x,z)| \leq L |y - z|$ $\forall y, z \in J$, $\forall x \in I$. Then, there exists an $h > 0$ s.t. $[x_0 - h, x_0 + h] \subseteq I$ and a unique differentiable function $f : [x_0 - h, x_0 + h] \to J \subseteq \mathbb{R}$ s.t. $f'(x) = F(x, f(x))$ and $f(x_0) = y_0$.
+:::
+
+::: {.proof}
+Assume $x_0 = 0$. As $I \times J$ is compact, and $F$ is continuous, $F$ is bounded. Thus, $\exists\, M > 0$ s.t. $|F(x,y)| \leq M$ $\forall (x,y) \in I \times J$.
+
+Pick $\alpha > 0$ s.t. $[-\alpha, \alpha] \subseteq I$, and $[y_0 - \alpha, y_0 + \alpha] \subseteq J$. Let
+$$
+h := \min\left( \alpha, \frac{\alpha}{M + L\alpha} \right).
+$$
+Then $h \leq \alpha$ (input), $Mh \leq \alpha$ (output), and $Lh < 1$ (contraction). Then, $[-h, h] \subseteq I$.
+
+Let $Y := \{ f \in C([-h,h]) : f([-h,h]) \subseteq J \}$. This gives the set of continuous functions where $F(x, f(x))$ is well defined.
+
+$Y$ is closed: Suppose $f_n \in Y$ and $f_n \xrightarrow{\text{unif}} f$ in $C([-h,h])$. Then, $\forall x \in [-h,h]$, $f_n(x) \in J$ and $f_n(x) \to f(x)$. Since $J$ is closed, $f(x) \in J$. Then, $f \in Y$, so $Y$ is closed. Thus, being a closed subset of a complete metric space, $Y$ is also complete. Let $d(f,g) = \|f - g\|_{[-h,h]}$ for $Y$.
+
+Define a mapping $T : Y \to C([-h,h])$ by
+$$
+T(f)(x) := y_0 + \int_0^x F(t, f(t))\, dt.
+$$
+Let $f \in Y$ and $|x| \leq h$. As $F$ is bounded by $M$,
+$$
+|T(f)(x) - y_0| = \left| \int_0^x F(t, f(t))\, dt \right| \leq |x| M \leq hM \leq \frac{\alpha M}{M + L\alpha} \leq \alpha.
+$$
+Thus, $T(f)([-h,h]) \subseteq [y_0 - \alpha, y_0 + \alpha] \subseteq J$, and $T(f) \in Y$ $\Rightarrow$ $T(Y) \subseteq Y$. Then, $T$ is a mapping $Y \to Y$.
+
+$T : Y \to Y$ is a contraction. For $t \in [-h,h]$, and $f, g \in Y$, we have
+$$
+|F(t, f(t)) - F(t, g(t))| \leq L |f(t) - g(t)| \leq L\, d(f,g).
+$$
+$\Rightarrow$ For $|x| \leq h$,
+$$
+\begin{aligned}
+|T(f)(x) - T(g)(x)| &= \left| \int_0^x \big( F(t, f(t)) - F(t, g(t)) \big)\, dt \right| \\
+&\leq |x|\, L\, d(f,g) \leq hL\, d(f,g) \leq \frac{L\alpha}{M + L\alpha}\, d(f,g).
+\end{aligned}
+$$
+Taking the supremum over $x \in [-h,h]$ gives
+$$
+d(T(f), T(g)) \leq \frac{L\alpha}{M + L\alpha}\, d(f,g),
+$$
+where $\frac{L\alpha}{M + L\alpha} < 1$.
+
+The [fixed point theorem](#thm-contraction-mapping){.quarto-xref} gives a unique $f \in Y$ s.t. $T(f) = f$. Then,
+$$
+f(x) = y_0 + \int_0^x F(t, f(t))\, dt.
+$$
+So $f(0) = y_0$, and by [FTC II](../Riemann-Integral/riemann-integral.qmd#thm-ftc2){.quarto-xref}, $f$ is differentiable and the derivative is $F(x, f(x))$.
+
+$\Rightarrow$ Thus, $f$ is the unique differentiable $f : [-h,h] \to J$ s.t. $f'(x) = F(x, f(x))$ and $f(0) = y_0$. [$\square$]{style="float: right;"}
+:::
