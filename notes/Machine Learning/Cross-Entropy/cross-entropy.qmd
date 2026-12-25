@@ -1,0 +1,89 @@
+---
+title: "Cross Entropy and KL Divergence"
+---
+
+## Surprise
+
+::: {#def-surprise name="Surprise"}
+The surprise of a state $s$ is $h(s)$. It is a function of the probability $p_s$ of the state,
+$$
+h(s) = f(p_s).
+$$
+:::
+
+We want $h$ to satisfy the following.
+
+- As $p_s \to 1$, $h(s) \to 0$.
+- Additivity of surprise: for independent states $s_1$ and $s_2$,
+  $$
+  h(s_1, s_2) = h(s_1) + h(s_2).
+  $$
+
+$\Rightarrow$
+$$
+h(s) = \log\left( \frac{1}{p_s} \right).
+$$
+
+## Entropy
+
+::: {#def-entropy name="Entropy"}
+Entropy is the expected surprise of the states in a distribution $P$,
+$$
+H(P) = \sum_s p_s \cdot h(s) = \sum_s p_s \log\left( \frac{1}{p_s} \right).
+$$
+:::
+
+::: {#exm-fair-coin name="Fair coin"}
+$$
+H(P) = 0.5 \times \ln\left( \frac{1}{0.5} \right) \times 2 = \ln 2 \approx 0.69.
+$$
+:::
+
+Higher entropy $\Rightarrow$ more inherent uncertainty.
+
+## Cross Entropy
+
+In reality, we have beliefs about the real world, which may be slightly inaccurate. For a random variable governed by a distribution $P$, we may believe in its model $Q$. So we have cross entropy (CE) for the expected surprise in this case.
+
+::: {#def-cross-entropy name="Cross entropy"}
+$$
+H(P,Q) = \sum_s \underbrace{p_s}_{\substack{\text{due to real-world} \\ \text{observation}}} \cdot \underbrace{\log\left( \frac{1}{q_s} \right)}_{\substack{\text{surprise from} \\ \text{our beliefs}}}
+$$
+:::
+
+There are two sources of surprise:
+
+- belief in the wrong model,
+- inherent uncertainty of the process.
+
+::: {.remark}
+- If $P = Q$, then $H(P,Q) = H(P)$.
+- $H(P,Q) \geq H(P)$.
+- It is asymmetrical: in general, $H(P,Q) \neq H(Q,P)$.
+:::
+
+::: {#exm-rigged-coin name="Rigged coin"}
+Let $P$ be a rigged coin with probabilities $(0.99,\ 0.01)$, and $Q$ a fair coin. Using the natural logarithm,
+$$
+\begin{aligned}
+H(P,Q) &= 0.99 \log\left( \frac{1}{0.5} \right) + 0.01 \log\left( \frac{1}{0.5} \right) \approx 0.7, \\
+H(Q,P) &= 0.5 \log\left( \frac{1}{0.99} \right) + 0.5 \log\left( \frac{1}{0.01} \right) \approx 2.3.
+\end{aligned}
+$$
+:::
+
+## KL Divergence
+
+We seek to minimize the uncertainty due to errors in our model. Thus, we try to remove the uncertainty inherent to $P$ itself, which is $H(P)$.
+
+::: {#def-kl-divergence name="KL divergence"}
+$$
+D_{KL}(P,Q) = H(P,Q) - H(P) = \sum_s p_s \log\left( \frac{p_s}{q_s} \right).
+$$
+:::
+
+Thus, KL divergence provides a loss function for machine learning models to learn a data distribution.
+
+::: {.remark}
+Minimizing KL divergence is also the same as minimizing cross entropy, since the entropy of the underlying distribution is constant.
+:::

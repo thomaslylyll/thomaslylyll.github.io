@@ -1,0 +1,62 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Machine Learning",
+    "section": "",
+    "text": "Contents\n\nCross Entropy and KL Divergence",
+    "crumbs": [
+      "Contents"
+    ]
+  },
+  {
+    "objectID": "Cross-Entropy/cross-entropy.html",
+    "href": "Cross-Entropy/cross-entropy.html",
+    "title": "1  Cross Entropy and KL Divergence",
+    "section": "",
+    "text": "1.1 Surprise\nWe want \\(h\\) to satisfy the following.\n\\(\\Rightarrow\\) \\[\nh(s) = \\log\\left( \\frac{1}{p_s} \\right).\n\\]",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Cross Entropy and KL Divergence</span>"
+    ]
+  },
+  {
+    "objectID": "Cross-Entropy/cross-entropy.html#surprise",
+    "href": "Cross-Entropy/cross-entropy.html#surprise",
+    "title": "1  Cross Entropy and KL Divergence",
+    "section": "",
+    "text": "Definition 1.1 (Surprise) The surprise of a state \\(s\\) is \\(h(s)\\). It is a function of the probability \\(p_s\\) of the state, \\[\nh(s) = f(p_s).\n\\]\n\n\n\nAs \\(p_s \\to 1\\), \\(h(s) \\to 0\\).\nAdditivity of surprise: for independent states \\(s_1\\) and \\(s_2\\), \\[\nh(s_1, s_2) = h(s_1) + h(s_2).\n\\]",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Cross Entropy and KL Divergence</span>"
+    ]
+  },
+  {
+    "objectID": "Cross-Entropy/cross-entropy.html#entropy",
+    "href": "Cross-Entropy/cross-entropy.html#entropy",
+    "title": "1  Cross Entropy and KL Divergence",
+    "section": "1.2 Entropy",
+    "text": "1.2 Entropy\n\nDefinition 1.2 (Entropy) Entropy is the expected surprise of the states in a distribution \\(P\\), \\[\nH(P) = \\sum_s p_s \\cdot h(s) = \\sum_s p_s \\log\\left( \\frac{1}{p_s} \\right).\n\\]\n\n\nExample 1.3 (Fair coin) \\[\nH(P) = 0.5 \\times \\ln\\left( \\frac{1}{0.5} \\right) \\times 2 = \\ln 2 \\approx 0.69.\n\\]\n\nHigher entropy \\(\\Rightarrow\\) more inherent uncertainty.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Cross Entropy and KL Divergence</span>"
+    ]
+  },
+  {
+    "objectID": "Cross-Entropy/cross-entropy.html#cross-entropy",
+    "href": "Cross-Entropy/cross-entropy.html#cross-entropy",
+    "title": "1  Cross Entropy and KL Divergence",
+    "section": "1.3 Cross Entropy",
+    "text": "1.3 Cross Entropy\nIn reality, we have beliefs about the real world, which may be slightly inaccurate. For a random variable governed by a distribution \\(P\\), we may believe in its model \\(Q\\). So we have cross entropy (CE) for the expected surprise in this case.\n\nDefinition 1.4 (Cross entropy) \\[\nH(P,Q) = \\sum_s \\underbrace{p_s}_{\\substack{\\text{due to real-world} \\\\ \\text{observation}}} \\cdot \\underbrace{\\log\\left( \\frac{1}{q_s} \\right)}_{\\substack{\\text{surprise from} \\\\ \\text{our beliefs}}}\n\\]\n\nThere are two sources of surprise:\n\nbelief in the wrong model,\ninherent uncertainty of the process.\n\n\nRemark. \n\nIf \\(P = Q\\), then \\(H(P,Q) = H(P)\\).\n\\(H(P,Q) \\geq H(P)\\).\nIt is asymmetrical: in general, \\(H(P,Q) \\neq H(Q,P)\\).\n\n\n\nExample 1.5 (Rigged coin) Let \\(P\\) be a rigged coin with probabilities \\((0.99,\\ 0.01)\\), and \\(Q\\) a fair coin. Using the natural logarithm, \\[\n\\begin{aligned}\nH(P,Q) &= 0.99 \\log\\left( \\frac{1}{0.5} \\right) + 0.01 \\log\\left( \\frac{1}{0.5} \\right) \\approx 0.7, \\\\\nH(Q,P) &= 0.5 \\log\\left( \\frac{1}{0.99} \\right) + 0.5 \\log\\left( \\frac{1}{0.01} \\right) \\approx 2.3.\n\\end{aligned}\n\\]",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Cross Entropy and KL Divergence</span>"
+    ]
+  },
+  {
+    "objectID": "Cross-Entropy/cross-entropy.html#kl-divergence",
+    "href": "Cross-Entropy/cross-entropy.html#kl-divergence",
+    "title": "1  Cross Entropy and KL Divergence",
+    "section": "1.4 KL Divergence",
+    "text": "1.4 KL Divergence\nWe seek to minimize the uncertainty due to errors in our model. Thus, we try to remove the uncertainty inherent to \\(P\\) itself, which is \\(H(P)\\).\n\nDefinition 1.6 (KL divergence) \\[\nD_{KL}(P,Q) = H(P,Q) - H(P) = \\sum_s p_s \\log\\left( \\frac{p_s}{q_s} \\right).\n\\]\n\nThus, KL divergence provides a loss function for machine learning models to learn a data distribution.\n\nRemark. Minimizing KL divergence is also the same as minimizing cross entropy, since the entropy of the underlying distribution is constant.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Cross Entropy and KL Divergence</span>"
+    ]
+  }
+]
