@@ -4,8 +4,6 @@ title: "Matrix Calculus"
 
 We combine multivariable calculus with linear algebra.
 
-## Partial Derivatives
-
 For the partial derivative $\dfrac{\partial f}{\partial x}$, we treat the other variables, such as $y, z$, as constant.
 
 ::: {#def-gradient name="Gradient"}
@@ -16,7 +14,7 @@ $$
 
 Up to now, the mappings are still only dealing with scalar values, i.e. vector calculus.
 
-## Matrix Calculus
+## Jacobian
 
 We now consider the derivatives of many functions.
 
@@ -39,7 +37,7 @@ $$
 This is the numerator layout. The denominator layout is its transpose.
 :::
 
-## Generalization of the Jacobian
+### Generalization of the Jacobian
 
 Let $\vec{x}$ be a vertical $n \times 1$ vector. Then, we combine multiple parameters into $\vec{x}$.
 

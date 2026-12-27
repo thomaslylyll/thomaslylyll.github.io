@@ -169,21 +169,22 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#partial-derivatives" id="toc-partial-derivatives" class="nav-link active" data-scroll-target="#partial-derivatives"><span class="header-section-number">2.1</span> Partial Derivatives</a></li>
-  <li><a href="#matrix-calculus" id="toc-matrix-calculus" class="nav-link" data-scroll-target="#matrix-calculus"><span class="header-section-number">2.2</span> Matrix Calculus</a></li>
-  <li><a href="#generalization-of-the-jacobian" id="toc-generalization-of-the-jacobian" class="nav-link" data-scroll-target="#generalization-of-the-jacobian"><span class="header-section-number">2.3</span> Generalization of the Jacobian</a></li>
-  <li><a href="#element-wise-binary-operations" id="toc-element-wise-binary-operations" class="nav-link" data-scroll-target="#element-wise-binary-operations"><span class="header-section-number">2.4</span> Element-wise Binary Operations</a>
+  <li><a href="#jacobian" id="toc-jacobian" class="nav-link active" data-scroll-target="#jacobian"><span class="header-section-number">2.1</span> Jacobian</a>
   <ul class="collapse">
-  <li><a href="#diagonal-jacobians" id="toc-diagonal-jacobians" class="nav-link" data-scroll-target="#diagonal-jacobians"><span class="header-section-number">2.4.1</span> Diagonal Jacobians</a></li>
-  <li><a href="#common-results" id="toc-common-results" class="nav-link" data-scroll-target="#common-results"><span class="header-section-number">2.4.2</span> Common results</a></li>
+  <li><a href="#generalization-of-the-jacobian" id="toc-generalization-of-the-jacobian" class="nav-link" data-scroll-target="#generalization-of-the-jacobian"><span class="header-section-number">2.1.1</span> Generalization of the Jacobian</a></li>
   </ul></li>
-  <li><a href="#scalar-expansion" id="toc-scalar-expansion" class="nav-link" data-scroll-target="#scalar-expansion"><span class="header-section-number">2.5</span> Scalar Expansion</a></li>
-  <li><a href="#vector-sum-reduction" id="toc-vector-sum-reduction" class="nav-link" data-scroll-target="#vector-sum-reduction"><span class="header-section-number">2.6</span> Vector Sum Reduction</a></li>
-  <li><a href="#chain-rules" id="toc-chain-rules" class="nav-link" data-scroll-target="#chain-rules"><span class="header-section-number">2.7</span> Chain Rules</a>
+  <li><a href="#element-wise-binary-operations" id="toc-element-wise-binary-operations" class="nav-link" data-scroll-target="#element-wise-binary-operations"><span class="header-section-number">2.2</span> Element-wise Binary Operations</a>
   <ul class="collapse">
-  <li><a href="#single-variable-chain-rule" id="toc-single-variable-chain-rule" class="nav-link" data-scroll-target="#single-variable-chain-rule"><span class="header-section-number">2.7.1</span> Single-variable chain rule</a></li>
-  <li><a href="#single-variable-total-derivative-chain-rule" id="toc-single-variable-total-derivative-chain-rule" class="nav-link" data-scroll-target="#single-variable-total-derivative-chain-rule"><span class="header-section-number">2.7.2</span> Single-variable total-derivative chain rule</a></li>
-  <li><a href="#vector-chain-rule" id="toc-vector-chain-rule" class="nav-link" data-scroll-target="#vector-chain-rule"><span class="header-section-number">2.7.3</span> Vector chain rule</a></li>
+  <li><a href="#diagonal-jacobians" id="toc-diagonal-jacobians" class="nav-link" data-scroll-target="#diagonal-jacobians"><span class="header-section-number">2.2.1</span> Diagonal Jacobians</a></li>
+  <li><a href="#common-results" id="toc-common-results" class="nav-link" data-scroll-target="#common-results"><span class="header-section-number">2.2.2</span> Common results</a></li>
+  </ul></li>
+  <li><a href="#scalar-expansion" id="toc-scalar-expansion" class="nav-link" data-scroll-target="#scalar-expansion"><span class="header-section-number">2.3</span> Scalar Expansion</a></li>
+  <li><a href="#vector-sum-reduction" id="toc-vector-sum-reduction" class="nav-link" data-scroll-target="#vector-sum-reduction"><span class="header-section-number">2.4</span> Vector Sum Reduction</a></li>
+  <li><a href="#chain-rules" id="toc-chain-rules" class="nav-link" data-scroll-target="#chain-rules"><span class="header-section-number">2.5</span> Chain Rules</a>
+  <ul class="collapse">
+  <li><a href="#single-variable-chain-rule" id="toc-single-variable-chain-rule" class="nav-link" data-scroll-target="#single-variable-chain-rule"><span class="header-section-number">2.5.1</span> Single-variable chain rule</a></li>
+  <li><a href="#single-variable-total-derivative-chain-rule" id="toc-single-variable-total-derivative-chain-rule" class="nav-link" data-scroll-target="#single-variable-total-derivative-chain-rule"><span class="header-section-number">2.5.2</span> Single-variable total-derivative chain rule</a></li>
+  <li><a href="#vector-chain-rule" id="toc-vector-chain-rule" class="nav-link" data-scroll-target="#vector-chain-rule"><span class="header-section-number">2.5.3</span> Vector chain rule</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -211,8 +212,6 @@ window.Quarto = {
 
 
 <p>We combine multivariable calculus with linear algebra.</p>
-<section id="partial-derivatives" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="partial-derivatives"><span class="header-section-number">2.1</span> Partial Derivatives</h2>
 <p>For the partial derivative <span class="math inline">\(\dfrac{\partial f}{\partial x}\)</span>, we treat the other variables, such as <span class="math inline">\(y, z\)</span>, as constant.</p>
 <div id="def-gradient" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2.1 (Gradient)</strong></span> <span class="math display">\[
@@ -220,9 +219,8 @@ window.Quarto = {
 \]</span></p>
 </div>
 <p>Up to now, the mappings are still only dealing with scalar values, i.e.&nbsp;vector calculus.</p>
-</section>
-<section id="matrix-calculus" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="matrix-calculus"><span class="header-section-number">2.2</span> Matrix Calculus</h2>
+<section id="jacobian" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="jacobian"><span class="header-section-number">2.1</span> Jacobian</h2>
 <p>We now consider the derivatives of many functions.</p>
 <div id="exm-two-gradients" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2.2 (Gradients of two functions)</strong></span> Let <span class="math inline">\(f(x,y) = 3x^2 y\)</span> and <span class="math inline">\(g(x,y) = 2x + y^8\)</span>. <span class="math inline">\(\Rightarrow\)</span> <span class="math display">\[
@@ -238,9 +236,8 @@ J = \begin{bmatrix} \nabla f \\ \nabla g \end{bmatrix} = \begin{bmatrix} 6yx &am
 <div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>This is the numerator layout. The denominator layout is its transpose.</p>
 </div>
-</section>
-<section id="generalization-of-the-jacobian" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="generalization-of-the-jacobian"><span class="header-section-number">2.3</span> Generalization of the Jacobian</h2>
+<section id="generalization-of-the-jacobian" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="generalization-of-the-jacobian"><span class="header-section-number">2.1.1</span> Generalization of the Jacobian</h3>
 <p>Let <span class="math inline">\(\vec{x}\)</span> be a vertical <span class="math inline">\(n \times 1\)</span> vector. Then, we combine multiple parameters into <span class="math inline">\(\vec{x}\)</span>.</p>
 <p>We also combine the different scalar-valued functions into a vector. <span class="math inline">\(\vec{y} = \vec{f}(\vec{x})\)</span> is a vector of <span class="math inline">\(m\)</span> functions that each take <span class="math inline">\(n \ (= |\vec{x}|)\)</span> inputs, i.e. <span class="math display">\[
 y_1 = f_1(\vec{x}), \quad y_2 = f_2(\vec{x}), \quad \dots, \quad y_m = f_m(\vec{x}).
@@ -261,8 +258,9 @@ y_1 = f_1(\vec{x}), \quad y_2 = f_2(\vec{x}), \quad \dots, \quad y_m = f_m(\vec{
 \]</span> the identity matrix.</p>
 </div>
 </section>
-<section id="element-wise-binary-operations" class="level2" data-number="2.4">
-<h2 data-number="2.4" class="anchored" data-anchor-id="element-wise-binary-operations"><span class="header-section-number">2.4</span> Element-wise Binary Operations</h2>
+</section>
+<section id="element-wise-binary-operations" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="element-wise-binary-operations"><span class="header-section-number">2.2</span> Element-wise Binary Operations</h2>
 <p>These are operations that are applied to the first item of <em>each</em> vector to get the first item of the output, then the second, and so on.</p>
 <div id="def-element-wise" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2.5 (Element-wise binary operation)</strong></span> <span class="math display">\[
@@ -275,8 +273,8 @@ y_1 = f_1(\vec{x}), \quad y_2 = f_2(\vec{x}), \quad \dots, \quad y_m = f_m(\vec{
 <p>The Jacobians are <span class="math inline">\(J_{\vec{w}} = \dfrac{\partial \vec{y}}{\partial \vec{w}}\)</span> and <span class="math inline">\(J_{\vec{x}} = \dfrac{\partial \vec{y}}{\partial \vec{x}}\)</span>, where <span class="math display">\[
 J_{\vec{w}} = \begin{bmatrix} \frac{\partial}{\partial w_1} \left( f_1(\vec{w}) \bigcirc g_1(\vec{x}) \right) &amp; \cdots &amp; \frac{\partial}{\partial w_n} \left( f_1(\vec{w}) \bigcirc g_1(\vec{x}) \right) \\[5pt] \vdots &amp; \ddots &amp; \vdots \\[5pt] \frac{\partial}{\partial w_1} \left( f_n(\vec{w}) \bigcirc g_n(\vec{x}) \right) &amp; \cdots &amp; \frac{\partial}{\partial w_n} \left( f_n(\vec{w}) \bigcirc g_n(\vec{x}) \right) \end{bmatrix},
 \]</span> and similarly for <span class="math inline">\(J_{\vec{x}}\)</span>.</p>
-<section id="diagonal-jacobians" class="level3" data-number="2.4.1">
-<h3 data-number="2.4.1" class="anchored" data-anchor-id="diagonal-jacobians"><span class="header-section-number">2.4.1</span> Diagonal Jacobians</h3>
+<section id="diagonal-jacobians" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="diagonal-jacobians"><span class="header-section-number">2.2.1</span> Diagonal Jacobians</h3>
 <p>The Jacobian <span class="math inline">\(J_{\vec{w}}\)</span> is diagonal when <span class="math display">\[
 \frac{\partial}{\partial w_j} \left( f_i(\vec{w}) \bigcirc g_i(\vec{x}) \right) = 0 \quad (j \neq i).
 \]</span> This happens when <span class="math inline">\(f_i, g_i\)</span> are constant with respect to <span class="math inline">\(w_j\)</span>.</p>
@@ -297,8 +295,8 @@ y_i = f_i(w_i) + g_i(x_i) = w_i + x_i.
 \]</span></p>
 </div>
 </section>
-<section id="common-results" class="level3" data-number="2.4.2">
-<h3 data-number="2.4.2" class="anchored" data-anchor-id="common-results"><span class="header-section-number">2.4.2</span> Common results</h3>
+<section id="common-results" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="common-results"><span class="header-section-number">2.2.2</span> Common results</h3>
 <ul>
 <li>Addition: <span class="math display">\[
 \frac{\partial (\vec{w} + \vec{x})}{\partial \vec{w}} = \operatorname{diag}\left( \dots, \ \frac{\partial (w_i + x_i)}{\partial w_i}, \ \dots \right) = I.
@@ -318,8 +316,8 @@ y_i = f_i(w_i) + g_i(x_i) = w_i + x_i.
 </div>
 </section>
 </section>
-<section id="scalar-expansion" class="level2" data-number="2.5">
-<h2 data-number="2.5" class="anchored" data-anchor-id="scalar-expansion"><span class="header-section-number">2.5</span> Scalar Expansion</h2>
+<section id="scalar-expansion" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="scalar-expansion"><span class="header-section-number">2.3</span> Scalar Expansion</h2>
 <p>Multiplying or adding scalars to vectors involves <em>implicit</em> expanding of the scalar to a vector (e.g.&nbsp;<span class="math inline">\(z\)</span> to <span class="math inline">\(\vec{1}z\)</span>), followed by a binary operation. So <span class="math display">\[
 \frac{\partial \vec{y}}{\partial \vec{x}} = \operatorname{diag}\left( \dots, \ \frac{\partial}{\partial x_i} \left( f_i(x_i) \bigcirc g_i(z) \right), \ \dots \right),
 \]</span> since it is an element-wise operation.</p>
@@ -332,8 +330,8 @@ y_i = f_i(w_i) + g_i(x_i) = w_i + x_i.
 \end{aligned}
 \]</span></p>
 </section>
-<section id="vector-sum-reduction" class="level2" data-number="2.6">
-<h2 data-number="2.6" class="anchored" data-anchor-id="vector-sum-reduction"><span class="header-section-number">2.6</span> Vector Sum Reduction</h2>
+<section id="vector-sum-reduction" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="vector-sum-reduction"><span class="header-section-number">2.4</span> Vector Sum Reduction</h2>
 <p>Let <span class="math display">\[
 y = \operatorname{sum}(\vec{f}(\vec{x})) = \sum_{i=1}^n f_i(\vec{x}).
 \]</span> Then <span class="math display">\[
@@ -363,11 +361,11 @@ y = \operatorname{sum}(\vec{f}(\vec{x})) = \sum_{i=1}^n f_i(\vec{x}).
 \]</span></p>
 </div>
 </section>
-<section id="chain-rules" class="level2" data-number="2.7">
-<h2 data-number="2.7" class="anchored" data-anchor-id="chain-rules"><span class="header-section-number">2.7</span> Chain Rules</h2>
+<section id="chain-rules" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="chain-rules"><span class="header-section-number">2.5</span> Chain Rules</h2>
 <p>There are 3 different chain rules.</p>
-<section id="single-variable-chain-rule" class="level3" data-number="2.7.1">
-<h3 data-number="2.7.1" class="anchored" data-anchor-id="single-variable-chain-rule"><span class="header-section-number">2.7.1</span> Single-variable chain rule</h3>
+<section id="single-variable-chain-rule" class="level3" data-number="2.5.1">
+<h3 data-number="2.5.1" class="anchored" data-anchor-id="single-variable-chain-rule"><span class="header-section-number">2.5.1</span> Single-variable chain rule</h3>
 <div id="thm-chain-single" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2.9 (Single-variable chain rule)</strong></span> <span class="math display">\[
 \frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}.
@@ -375,8 +373,8 @@ y = \operatorname{sum}(\vec{f}(\vec{x})) = \sum_{i=1}^n f_i(\vec{x}).
 </div>
 <p>Use this when <span class="math inline">\(x\)</span> affects <span class="math inline">\(y\)</span> through a single data flow path.</p>
 </section>
-<section id="single-variable-total-derivative-chain-rule" class="level3" data-number="2.7.2">
-<h3 data-number="2.7.2" class="anchored" data-anchor-id="single-variable-total-derivative-chain-rule"><span class="header-section-number">2.7.2</span> Single-variable total-derivative chain rule</h3>
+<section id="single-variable-total-derivative-chain-rule" class="level3" data-number="2.5.2">
+<h3 data-number="2.5.2" class="anchored" data-anchor-id="single-variable-total-derivative-chain-rule"><span class="header-section-number">2.5.2</span> Single-variable total-derivative chain rule</h3>
 <div id="exm-total-sum" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2.10 (<span class="math inline">\(y = x + x^2\)</span>)</strong></span> Here <span class="math inline">\(x\)</span> affects <span class="math inline">\(y\)</span> through two paths.</p>
 <div style="text-align: center; margin: 1.2rem 0;">
@@ -425,8 +423,8 @@ u_1(x) = x^2, \quad u_2(x, u_1) = x \cdot u_1.
 \]</span></p>
 </div>
 </section>
-<section id="vector-chain-rule" class="level3" data-number="2.7.3">
-<h3 data-number="2.7.3" class="anchored" data-anchor-id="vector-chain-rule"><span class="header-section-number">2.7.3</span> Vector chain rule</h3>
+<section id="vector-chain-rule" class="level3" data-number="2.5.3">
+<h3 data-number="2.5.3" class="anchored" data-anchor-id="vector-chain-rule"><span class="header-section-number">2.5.3</span> Vector chain rule</h3>
 <div id="exm-vector-chain" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2.13 (Derivative of a vector function with respect to a scalar)</strong></span> Let <span class="math inline">\(\vec{y} = \vec{f}(x)\)</span>, where <span class="math display">\[
 \begin{bmatrix} y_1(x) \\ y_2(x) \end{bmatrix} = \begin{bmatrix} f_1(x) \\ f_2(x) \end{bmatrix} = \begin{bmatrix} \ln(x^2) \\ \sin(3x) \end{bmatrix}.
