@@ -9,6 +9,7 @@ book:
   chapters:
     - index.qmd
     - Cross-Entropy/cross-entropy.qmd
+    - Matrix-Calculus/matrix-calculus.qmd
   sidebar:
     style: docked
   page-footer:

@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Machine Learning",
     "section": "",
-    "text": "Contents\n\nCross Entropy and KL Divergence",
+    "text": "Contents\n\nCross Entropy and KL Divergence\nMatrix Calculus",
     "crumbs": [
       "Contents"
     ]
@@ -57,6 +57,86 @@
     "text": "1.4 KL Divergence\nWe seek to minimize the uncertainty due to errors in our model. Thus, we try to remove the uncertainty inherent to \\(P\\) itself, which is \\(H(P)\\).\n\nDefinition 1.6 (KL divergence) \\[\nD_{KL}(P,Q) = H(P,Q) - H(P) = \\sum_s p_s \\log\\left( \\frac{p_s}{q_s} \\right).\n\\]\n\nThus, KL divergence provides a loss function for machine learning models to learn a data distribution.\n\nRemark. Minimizing KL divergence is also the same as minimizing cross entropy, since the entropy of the underlying distribution is constant.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Cross Entropy and KL Divergence</span>"
+    ]
+  },
+  {
+    "objectID": "Matrix-Calculus/matrix-calculus.html",
+    "href": "Matrix-Calculus/matrix-calculus.html",
+    "title": "2  Matrix Calculus",
+    "section": "",
+    "text": "2.1 Partial Derivatives\nWe combine multivariable calculus with linear algebra.\nFor the partial derivative \\(\\dfrac{\\partial f}{\\partial x}\\), we treat the other variables, such as \\(y, z\\), as constant.\nUp to now, the mappings are still only dealing with scalar values, i.e. vector calculus.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Matrix Calculus</span>"
+    ]
+  },
+  {
+    "objectID": "Matrix-Calculus/matrix-calculus.html#partial-derivatives",
+    "href": "Matrix-Calculus/matrix-calculus.html#partial-derivatives",
+    "title": "2  Matrix Calculus",
+    "section": "",
+    "text": "Definition 2.1 (Gradient) \\[\n\\nabla f(x,y) = \\left[ \\frac{\\partial f}{\\partial x}, \\ \\frac{\\partial f}{\\partial y} \\right].\n\\]",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Matrix Calculus</span>"
+    ]
+  },
+  {
+    "objectID": "Matrix-Calculus/matrix-calculus.html#matrix-calculus",
+    "href": "Matrix-Calculus/matrix-calculus.html#matrix-calculus",
+    "title": "2  Matrix Calculus",
+    "section": "2.2 Matrix Calculus",
+    "text": "2.2 Matrix Calculus\nWe now consider the derivatives of many functions.\n\nExample 2.2 (Gradients of two functions) Let \\(f(x,y) = 3x^2 y\\) and \\(g(x,y) = 2x + y^8\\). \\(\\Rightarrow\\) \\[\n\\begin{aligned}\n\\nabla f &= \\left[ 6yx, \\ 3x^2 \\right], \\\\\n\\nabla g &= \\left[ 2, \\ 8y^7 \\right].\n\\end{aligned}\n\\]\n\nFor 2 functions, stacking the gradients gives the Jacobian: \\[\nJ = \\begin{bmatrix} \\nabla f \\\\ \\nabla g \\end{bmatrix} = \\begin{bmatrix} 6yx & 3x^2 \\\\ 2 & 8y^7 \\end{bmatrix}.\n\\]\n\nRemark. This is the numerator layout. The denominator layout is its transpose.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Matrix Calculus</span>"
+    ]
+  },
+  {
+    "objectID": "Matrix-Calculus/matrix-calculus.html#generalization-of-the-jacobian",
+    "href": "Matrix-Calculus/matrix-calculus.html#generalization-of-the-jacobian",
+    "title": "2  Matrix Calculus",
+    "section": "2.3 Generalization of the Jacobian",
+    "text": "2.3 Generalization of the Jacobian\nLet \\(\\vec{x}\\) be a vertical \\(n \\times 1\\) vector. Then, we combine multiple parameters into \\(\\vec{x}\\).\nWe also combine the different scalar-valued functions into a vector. \\(\\vec{y} = \\vec{f}(\\vec{x})\\) is a vector of \\(m\\) functions that each take \\(n \\ (= |\\vec{x}|)\\) inputs, i.e. \\[\ny_1 = f_1(\\vec{x}), \\quad y_2 = f_2(\\vec{x}), \\quad \\dots, \\quad y_m = f_m(\\vec{x}).\n\\]\nOften we have a scalar function result for each element of \\(\\vec{x}\\). Then, \\(n = m\\).\n\nDefinition 2.3 (Jacobian) \\[\n\\frac{\\partial \\vec{y}}{\\partial \\vec{x}} = \\begin{bmatrix} \\nabla f_1(\\vec{x}) \\\\ \\nabla f_2(\\vec{x}) \\\\ \\vdots \\\\ \\nabla f_m(\\vec{x}) \\end{bmatrix} = \\begin{bmatrix} \\frac{\\partial}{\\partial x_1} f_1(\\vec{x}) & \\frac{\\partial}{\\partial x_2} f_1(\\vec{x}) & \\cdots & \\frac{\\partial}{\\partial x_n} f_1(\\vec{x}) \\\\[5pt] \\frac{\\partial}{\\partial x_1} f_2(\\vec{x}) & & & \\vdots \\\\[5pt] \\vdots & & \\ddots & \\vdots \\\\[5pt] \\frac{\\partial}{\\partial x_1} f_m(\\vec{x}) & \\cdots & \\cdots & \\frac{\\partial}{\\partial x_n} f_m(\\vec{x}) \\end{bmatrix}.\n\\]\n\n\nExample 2.4 (Identity function) The Jacobian of the identity function \\(\\vec{f}(\\vec{x}) = \\vec{x}\\) (i.e. \\(f_i(\\vec{x}) = x_i\\)) is \\[\n\\begin{aligned}\n\\frac{\\partial \\vec{y}}{\\partial \\vec{x}} &= \\begin{bmatrix} \\frac{\\partial}{\\partial x_1} f_1(\\vec{x}) & \\frac{\\partial}{\\partial x_2} f_1(\\vec{x}) & \\cdots & \\frac{\\partial}{\\partial x_n} f_1(\\vec{x}) \\\\[5pt] \\vdots & \\ddots & & \\vdots \\\\[5pt] \\frac{\\partial}{\\partial x_1} f_n(\\vec{x}) & \\cdots & \\cdots & \\frac{\\partial}{\\partial x_n} f_n(\\vec{x}) \\end{bmatrix} \\\\\n&= \\begin{bmatrix} 1 & 0 & 0 & \\cdots & 0 \\\\ 0 & 1 & 0 & & \\vdots \\\\ 0 & 0 & 1 & & \\vdots \\\\ \\vdots & & & \\ddots & \\vdots \\\\ 0 & \\cdots & \\cdots & \\cdots & 1 \\end{bmatrix} \\\\\n&= I,\n\\end{aligned}\n\\] the identity matrix.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Matrix Calculus</span>"
+    ]
+  },
+  {
+    "objectID": "Matrix-Calculus/matrix-calculus.html#element-wise-binary-operations",
+    "href": "Matrix-Calculus/matrix-calculus.html#element-wise-binary-operations",
+    "title": "2  Matrix Calculus",
+    "section": "2.4 Element-wise Binary Operations",
+    "text": "2.4 Element-wise Binary Operations\nThese are operations that are applied to the first item of each vector to get the first item of the output, then the second, and so on.\n\nDefinition 2.5 (Element-wise binary operation) \\[\n\\vec{y} = \\vec{f}(\\vec{w}) \\bigcirc \\vec{g}(\\vec{x}),\n\\] with \\(m = n = |\\vec{y}| = |\\vec{w}| = |\\vec{x}|\\). Here \\(\\bigcirc\\) is the notation for element-wise binary operations.\n\n\\(\\Rightarrow\\) \\[\n\\begin{bmatrix} y_1 \\\\ \\vdots \\\\ y_n \\end{bmatrix} = \\begin{bmatrix} f_1(\\vec{w}) \\bigcirc g_1(\\vec{x}) \\\\ \\vdots \\\\ f_n(\\vec{w}) \\bigcirc g_n(\\vec{x}) \\end{bmatrix}.\n\\]\nThe Jacobians are \\(J_{\\vec{w}} = \\dfrac{\\partial \\vec{y}}{\\partial \\vec{w}}\\) and \\(J_{\\vec{x}} = \\dfrac{\\partial \\vec{y}}{\\partial \\vec{x}}\\), where \\[\nJ_{\\vec{w}} = \\begin{bmatrix} \\frac{\\partial}{\\partial w_1} \\left( f_1(\\vec{w}) \\bigcirc g_1(\\vec{x}) \\right) & \\cdots & \\frac{\\partial}{\\partial w_n} \\left( f_1(\\vec{w}) \\bigcirc g_1(\\vec{x}) \\right) \\\\[5pt] \\vdots & \\ddots & \\vdots \\\\[5pt] \\frac{\\partial}{\\partial w_1} \\left( f_n(\\vec{w}) \\bigcirc g_n(\\vec{x}) \\right) & \\cdots & \\frac{\\partial}{\\partial w_n} \\left( f_n(\\vec{w}) \\bigcirc g_n(\\vec{x}) \\right) \\end{bmatrix},\n\\] and similarly for \\(J_{\\vec{x}}\\).\n\n2.4.1 Diagonal Jacobians\nThe Jacobian \\(J_{\\vec{w}}\\) is diagonal when \\[\n\\frac{\\partial}{\\partial w_j} \\left( f_i(\\vec{w}) \\bigcirc g_i(\\vec{x}) \\right) = 0 \\quad (j \\neq i).\n\\] This happens when \\(f_i, g_i\\) are constant with respect to \\(w_j\\).\nWhen \\(\\vec{y}\\) is built from a purely element-wise operation, for each \\(i\\), \\(y_i = f_i(\\vec{w}) \\bigcirc g_i(\\vec{x})\\) only depends on \\(w_i\\) and \\(x_i\\). Thus, its partial derivative with respect to \\(w_j\\) is always \\(0\\).\nThus, under this element-wise diagonal condition, the diagonals are the only non-zero entries of the Jacobian: \\[\n\\begin{aligned}\n\\frac{\\partial \\vec{y}}{\\partial \\vec{w}} &= \\operatorname{diag}\\left( \\frac{\\partial}{\\partial w_1} \\left( f_1(w_1) \\bigcirc g_1(x_1) \\right), \\ \\frac{\\partial}{\\partial w_2} \\left( f_2(w_2) \\bigcirc g_2(x_2) \\right), \\ \\dots \\right), \\\\\n\\frac{\\partial \\vec{y}}{\\partial \\vec{x}} &= \\operatorname{diag}\\left( \\frac{\\partial}{\\partial x_1} \\left( f_1(w_1) \\bigcirc g_1(x_1) \\right), \\ \\frac{\\partial}{\\partial x_2} \\left( f_2(w_2) \\bigcirc g_2(x_2) \\right), \\ \\dots \\right).\n\\end{aligned}\n\\]\n\nExample 2.6 (Adding identity functions) For identity functions, \\(\\vec{f}(\\vec{w}) = \\vec{w}\\) and \\(\\vec{g}(\\vec{x}) = \\vec{x}\\), so \\[\ny_i = f_i(w_i) + g_i(x_i) = w_i + x_i.\n\\] \\(\\Rightarrow\\) \\[\n\\frac{\\partial y_i}{\\partial w_i} = 1, \\quad \\frac{\\partial y_i}{\\partial x_i} = 1, \\quad \\text{on the diagonals.}\n\\] \\(\\Rightarrow\\) \\[\n\\frac{\\partial (\\vec{w} + \\vec{x})}{\\partial \\vec{w}} = \\frac{\\partial (\\vec{w} + \\vec{x})}{\\partial \\vec{x}} = I.\n\\]\n\n\n\n2.4.2 Common results\n\nAddition: \\[\n\\frac{\\partial (\\vec{w} + \\vec{x})}{\\partial \\vec{w}} = \\operatorname{diag}\\left( \\dots, \\ \\frac{\\partial (w_i + x_i)}{\\partial w_i}, \\ \\dots \\right) = I.\n\\]\nSubtraction: \\[\n\\frac{\\partial (\\vec{w} - \\vec{x})}{\\partial \\vec{w}} = \\operatorname{diag}\\left( \\dots, \\ \\frac{\\partial (w_i - x_i)}{\\partial w_i}, \\ \\dots \\right) = I.\n\\]\nMultiplication (\\(\\otimes\\)): \\[\n\\frac{\\partial (\\vec{w} \\otimes \\vec{x})}{\\partial \\vec{w}} = \\operatorname{diag}\\left( \\dots, \\ \\frac{\\partial (w_i \\cdot x_i)}{\\partial w_i}, \\ \\dots \\right) = \\operatorname{diag}(\\vec{x}).\n\\]\nDivision (\\(\\oslash\\)): \\[\n\\frac{\\partial (\\vec{w} \\oslash \\vec{x})}{\\partial \\vec{w}} = \\operatorname{diag}\\left( \\dots, \\ \\frac{\\partial (w_i / x_i)}{\\partial w_i}, \\ \\dots \\right) = \\operatorname{diag}\\left( \\dots, \\ \\frac{1}{x_i}, \\ \\dots \\right).\n\\]\n\n\nRemark. The element-wise product is also called the Hadamard product.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Matrix Calculus</span>"
+    ]
+  },
+  {
+    "objectID": "Matrix-Calculus/matrix-calculus.html#scalar-expansion",
+    "href": "Matrix-Calculus/matrix-calculus.html#scalar-expansion",
+    "title": "2  Matrix Calculus",
+    "section": "2.5 Scalar Expansion",
+    "text": "2.5 Scalar Expansion\nMultiplying or adding scalars to vectors involves implicit expanding of the scalar to a vector (e.g. \\(z\\) to \\(\\vec{1}z\\)), followed by a binary operation. So \\[\n\\frac{\\partial \\vec{y}}{\\partial \\vec{x}} = \\operatorname{diag}\\left( \\dots, \\ \\frac{\\partial}{\\partial x_i} \\left( f_i(x_i) \\bigcirc g_i(z) \\right), \\ \\dots \\right),\n\\] since it is an element-wise operation.\nThus, \\[\n\\begin{aligned}\n\\frac{\\partial (\\vec{x} + z)}{\\partial \\vec{x}} &= \\operatorname{diag}\\left( \\dots, \\ \\frac{\\partial (x_i + z)}{\\partial x_i}, \\ \\dots \\right) = I, \\\\\n\\frac{\\partial (\\vec{x} + z)}{\\partial z} &= \\begin{bmatrix} \\frac{\\partial (x_1 + z)}{\\partial z} \\\\[5pt] \\vdots \\\\[5pt] \\frac{\\partial (x_n + z)}{\\partial z} \\end{bmatrix} = \\vec{1}, \\\\\n\\frac{\\partial (\\vec{x} z)}{\\partial \\vec{x}} &= \\operatorname{diag}(\\vec{1} z) = I z, \\\\\n\\frac{\\partial (\\vec{x} z)}{\\partial z} &= \\begin{bmatrix} \\frac{\\partial (x_1 \\cdot z)}{\\partial z} \\\\[5pt] \\vdots \\\\[5pt] \\frac{\\partial (x_n \\cdot z)}{\\partial z} \\end{bmatrix} = \\vec{x}.\n\\end{aligned}\n\\]",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Matrix Calculus</span>"
+    ]
+  },
+  {
+    "objectID": "Matrix-Calculus/matrix-calculus.html#vector-sum-reduction",
+    "href": "Matrix-Calculus/matrix-calculus.html#vector-sum-reduction",
+    "title": "2  Matrix Calculus",
+    "section": "2.6 Vector Sum Reduction",
+    "text": "2.6 Vector Sum Reduction\nLet \\[\ny = \\operatorname{sum}(\\vec{f}(\\vec{x})) = \\sum_{i=1}^n f_i(\\vec{x}).\n\\] Then \\[\n\\begin{aligned}\n\\frac{\\partial y}{\\partial \\vec{x}} &= \\left[ \\frac{\\partial y}{\\partial x_1}, \\ \\dots, \\ \\frac{\\partial y}{\\partial x_n} \\right] \\\\\n&= \\left[ \\frac{\\partial}{\\partial x_1} \\sum_i f_i(\\vec{x}), \\ \\dots, \\ \\frac{\\partial}{\\partial x_n} \\sum_i f_i(\\vec{x}) \\right] \\\\\n&= \\left[ \\sum_i \\frac{\\partial f_i(\\vec{x})}{\\partial x_1}, \\ \\dots, \\ \\sum_i \\frac{\\partial f_i(\\vec{x})}{\\partial x_n} \\right].\n\\end{aligned}\n\\]\n\nExample 2.7 (\\(y = \\operatorname{sum}(\\vec{x})\\)) Here \\(f_i(\\vec{x}) = x_i\\), so \\[\n\\nabla y = \\left[ \\sum_i \\frac{\\partial x_i}{\\partial x_1}, \\ \\dots, \\ \\sum_i \\frac{\\partial x_i}{\\partial x_n} \\right] = [1, 1, 1, \\dots, 1] = \\vec{1}^{\\,T}.\n\\]\n\n\nExample 2.8 (\\(y = \\operatorname{sum}(\\vec{x}z)\\)) Here \\(f_i(\\vec{x}, z) = x_i z\\), so \\[\n\\begin{aligned}\n\\frac{\\partial y}{\\partial \\vec{x}} &= \\left[ \\frac{\\partial}{\\partial x_1} x_1 z, \\ \\dots, \\ \\frac{\\partial}{\\partial x_n} x_n z \\right] \\\\\n&= [z, z, z, \\dots, z],\n\\end{aligned}\n\\] and \\[\n\\begin{aligned}\n\\frac{\\partial y}{\\partial z} &= \\frac{\\partial}{\\partial z} \\sum_{i=1}^n x_i z \\\\\n&= \\sum_i \\frac{\\partial}{\\partial z} x_i z \\\\\n&= \\operatorname{sum}(\\vec{x}).\n\\end{aligned}\n\\]",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Matrix Calculus</span>"
+    ]
+  },
+  {
+    "objectID": "Matrix-Calculus/matrix-calculus.html#chain-rules",
+    "href": "Matrix-Calculus/matrix-calculus.html#chain-rules",
+    "title": "2  Matrix Calculus",
+    "section": "2.7 Chain Rules",
+    "text": "2.7 Chain Rules\nThere are 3 different chain rules.\n\n2.7.1 Single-variable chain rule\n\nTheorem 2.9 (Single-variable chain rule) \\[\n\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx}.\n\\]\n\nUse this when \\(x\\) affects \\(y\\) through a single data flow path.\n\n\n2.7.2 Single-variable total-derivative chain rule\n\nExample 2.10 (\\(y = x + x^2\\)) Here \\(x\\) affects \\(y\\) through two paths.\n\n\n  \n    \n  \n  \n    x\n    square\n    u₁(x)\n    x\n    +\n    y = u₂(x, u₁)\n  \n  \n    \n    \n    \n    \n  \n\n\n\\(\\Rightarrow\\) the total derivative is \\[\n\\frac{dy}{dx} = \\frac{\\partial f(x)}{\\partial x} = \\frac{\\partial u_2(x, u_1)}{\\partial x} = \\frac{\\partial u_2}{\\partial x} \\frac{\\partial x}{\\partial x} + \\frac{\\partial u_2}{\\partial u_1} \\frac{\\partial u_1}{\\partial x} = 1 + 2x.\n\\]\n\n\nTheorem 2.11 (Single-variable total-derivative chain rule) In general, \\[\n\\frac{\\partial f(x, u_1, \\dots, u_n)}{\\partial x} = \\frac{\\partial f}{\\partial x} + \\frac{\\partial f}{\\partial u_1} \\frac{\\partial u_1}{\\partial x} + \\frac{\\partial f}{\\partial u_2} \\frac{\\partial u_2}{\\partial x} + \\cdots + \\frac{\\partial f}{\\partial u_n} \\frac{\\partial u_n}{\\partial x},\n\\] or, writing \\(u_{n+1} = x\\), \\[\n\\frac{\\partial f(u_1, \\dots, u_{n+1})}{\\partial x} = \\sum_{i=1}^{n+1} \\frac{\\partial f}{\\partial u_i} \\frac{\\partial u_i}{\\partial x}.\n\\]\n\n\nExample 2.12 (\\(y = x \\cdot x^2\\)) Let \\[\nu_1(x) = x^2, \\quad u_2(x, u_1) = x \\cdot u_1.\n\\] \\(\\Rightarrow\\) \\[\n\\frac{\\partial u_1}{\\partial x} = 2x, \\quad \\frac{\\partial u_2}{\\partial x} = u_1, \\quad \\frac{\\partial u_2}{\\partial u_1} = x.\n\\] \\(\\Rightarrow\\) \\[\n\\begin{aligned}\n\\frac{dy}{dx} &= \\frac{\\partial u_2}{\\partial x} + \\frac{\\partial u_2}{\\partial u_1} \\frac{\\partial u_1}{\\partial x} \\\\\n&= u_1 + x \\cdot 2x \\\\\n&= 3x^2.\n\\end{aligned}\n\\]\n\n\n\n2.7.3 Vector chain rule\n\nExample 2.13 (Derivative of a vector function with respect to a scalar) Let \\(\\vec{y} = \\vec{f}(x)\\), where \\[\n\\begin{bmatrix} y_1(x) \\\\ y_2(x) \\end{bmatrix} = \\begin{bmatrix} f_1(x) \\\\ f_2(x) \\end{bmatrix} = \\begin{bmatrix} \\ln(x^2) \\\\ \\sin(3x) \\end{bmatrix}.\n\\] Let \\[\n\\begin{bmatrix} g_1(x) \\\\ g_2(x) \\end{bmatrix} = \\begin{bmatrix} x^2 \\\\ 3x \\end{bmatrix}, \\quad \\begin{bmatrix} f_1(\\vec{g}) \\\\ f_2(\\vec{g}) \\end{bmatrix} = \\begin{bmatrix} \\ln(g_1) \\\\ \\sin(g_2) \\end{bmatrix}.\n\\] Then, \\(\\vec{y} = \\vec{f}(\\vec{g}(x))\\). Using the previous rule on each entry, \\[\n\\frac{\\partial \\vec{y}}{\\partial x} = \\begin{bmatrix} \\frac{\\partial f_1(\\vec{g})}{\\partial x} \\\\[5pt] \\frac{\\partial f_2(\\vec{g})}{\\partial x} \\end{bmatrix} = \\begin{bmatrix} \\frac{1}{g_1} \\cdot 2x + 0 \\\\[5pt] 0 + \\cos(g_2) \\cdot 3 \\end{bmatrix} = \\begin{bmatrix} \\frac{2}{x} \\\\[5pt] 3\\cos(3x) \\end{bmatrix}.\n\\]\n\nAbstraction: \\[\n\\begin{aligned}\n\\begin{bmatrix} \\frac{\\partial f_1}{\\partial g_1} \\frac{\\partial g_1}{\\partial x} + \\frac{\\partial f_1}{\\partial g_2} \\frac{\\partial g_2}{\\partial x} \\\\[5pt] \\frac{\\partial f_2}{\\partial g_1} \\frac{\\partial g_1}{\\partial x} + \\frac{\\partial f_2}{\\partial g_2} \\frac{\\partial g_2}{\\partial x} \\end{bmatrix} &= \\begin{bmatrix} \\frac{\\partial f_1}{\\partial g_1} & \\frac{\\partial f_1}{\\partial g_2} \\\\[5pt] \\frac{\\partial f_2}{\\partial g_1} & \\frac{\\partial f_2}{\\partial g_2} \\end{bmatrix} \\begin{bmatrix} \\frac{\\partial g_1}{\\partial x} \\\\[5pt] \\frac{\\partial g_2}{\\partial x} \\end{bmatrix} \\\\\n&= \\frac{\\partial \\vec{f}}{\\partial \\vec{g}} \\cdot \\frac{\\partial \\vec{g}}{\\partial x}.\n\\end{aligned}\n\\] \\(\\Rightarrow\\) the product of Jacobians!\n\nTheorem 2.14 (Vector chain rule) \\[\n\\frac{\\partial}{\\partial x} \\vec{f}(\\vec{g}(x)) = \\frac{\\partial \\vec{f}}{\\partial \\vec{g}} \\cdot \\frac{\\partial \\vec{g}}{\\partial x},\n\\] and for multiple parameters \\(\\vec{x}\\), \\[\n\\frac{\\partial}{\\partial \\vec{x}} \\vec{f}(\\vec{g}(\\vec{x})) = \\frac{\\partial \\vec{f}}{\\partial \\vec{g}} \\cdot \\frac{\\partial \\vec{g}}{\\partial \\vec{x}},\n\\] with the Jacobian \\(\\dfrac{\\partial \\vec{g}}{\\partial \\vec{x}}\\) being a matrix instead of a vector.\n\n\nRemark. Dimensions: if \\(|\\vec{f}| = m\\), \\(|\\vec{g}| = k\\) and \\(|\\vec{x}| = n\\), the result has dimension \\(m \\times n\\) (from \\(m \\times k\\) multiplied by \\(k \\times n\\)).\n\n\n\n\nShapes of the Jacobians in the chain rule. Bold letters are vectors. From Terence Parr and Jeremy Howard, The Matrix Calculus You Need For Deep Learning.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Matrix Calculus</span>"
     ]
   }
 ]
