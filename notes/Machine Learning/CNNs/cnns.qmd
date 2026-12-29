@@ -1,0 +1,259 @@
+---
+title: "Convolutional Neural Networks"
+---
+
+## Architecture
+
+### Layers
+
+#### Convolution layer {.unnumbered}
+
+- Match the depth of the input data (e.g. 3 channels for images in RGB).
+- Slide across, dot product + bias.
+
+$\Rightarrow$ We get one activation map per filter.
+
+$\Rightarrow$ The depth of the next layer is equal to the number of filters applied to the previous layer.
+
+#### Pooling layer {.unnumbered}
+
+- Filter with a stride (size of step).
+- E.g. max pooling, average pooling.
+- Consolidates the height and width dimensions.
+
+#### Normalization layer {.unnumbered}
+
+Learn parameters that let us scale/shift the input data.
+
+1. Normalize the input data (standard normal).
+2. Scale/shift using the learnt parameters.
+
+::: {#exm-layernorm name="LayerNorm"}
+Let $x$ be $N \times D$, where $N$ is the number of samples, each of dimension $D$.
+
+- We calculate the statistics per sample: $\mu, \sigma$ are $N \times 1$, i.e. over the dimensions of each sample.
+- The learnt parameters $\gamma, \beta$ are instead per feature (dimension): $1 \times D$.
+
+$\Rightarrow$
+$$
+y = \gamma \, \frac{x - \mu}{\sigma} + \beta.
+$$
+:::
+
+Other normalization layers:
+
+- BatchNorm: over $N$, $H$ and $W$, for each *channel*.
+- LayerNorm: over $C$, $H$ and $W$, for each *sample*.
+- InstanceNorm: over $H, W$ only.
+- GroupNorm.
+
+![Normalization layers, with $N$ the samples, $C$ the channels, and $H, W$ the height and width. The blue entries are normalized together. From Wu and He, [Group Normalization](https://arxiv.org/abs/1803.08494) (2018).](normalization-layers.png){style="mix-blend-mode: multiply;" fig-alt="Four cubes with axes N, C and (H, W), showing in blue which entries are normalized together in Batch Norm, Layer Norm, Instance Norm and Group Norm"}
+
+#### Dropout {.unnumbered}
+
+Regularization during training.
+
+$\Rightarrow$ Randomly zero out neurons during each forward pass with a probability $p$, e.g. $p = 0.5, 0.25$.
+
+Intuition:
+
+a. Forces the network to learn redundant representations.
+b. Mimics training a large ensemble of models.
+
+At test time, we do not use dropout. However, we need to scale the magnitude of the output by $1 - p$, the probability of keeping a neuron.
+
+Backpropagation: similar to zeroed values in ReLU, the backpropagation will not have gradients at the dropped nodes.
+
+### Activation Functions
+
+These introduce non-linearities.
+
+#### Sigmoid {.unnumbered}
+
+$$
+\sigma(x) = \frac{1}{1 + e^{-x}}.
+$$
+
+- However, large positive and negative values kill the gradients easily during backpropagation.
+
+#### ReLU {.unnumbered}
+
+$$
+f(x) = \max(0, x).
+$$
+
+- Converges faster than sigmoid and is easier to calculate.
+- However, negative values still have no gradient.
+
+#### GELU (Gaussian Error Linear Unit) {.unnumbered}
+
+$$
+f(x) = x \cdot \Phi(x),
+$$
+where $\Phi$ is the CDF of $N(0,1)$.
+
+- Smoother behavior around $0$.
+- Converges to ReLU at the extremes.
+
+Others: SiLU, ELU, leaky ReLU, ...
+
+Activations are generally placed after linear operators.
+
+### CNN Architectures
+
+#### Basic {.unnumbered}
+
+AlexNet (2012, 8 layers):
+
+- conv -- pool -- conv -- pool -- conv -- conv -- conv -- pool -- FC $\times\, 3$ -- softmax, where FC is a fully connected layer.
+
+VGG (2014, 19 layers):
+
+- Why $3 \times 3$ convolutions? Consider the effective receptive field of three $3 \times 3$ convolution layers (stride 1). We add 2 each layer, so it is $7 \times 7$.
+- However, three $3 \times 3$ convolutions have more non-linearities, while having fewer parameters: for $C$ channels,
+  $$
+  3 \times 3^2 C^2 \quad \text{vs.} \quad 7^2 C^2.
+  $$
+
+#### Deeper {.unnumbered}
+
+ResNet (2015, 152 layers):
+
+Empirical finding: a 56-layer CNN has a *higher* training and test error than a 20-layer CNN.
+
+- Not due to overfitting!
+- This may be due to more difficult *optimization* for deeper models.
+
+Intuition for larger models:
+
+- The representational power should be at least as good.
+- If we replace the extra depth with identity functions, we should have the same effect as the shallower model.
+
+$\Rightarrow$ Solution: we use the network layers to fit a residual mapping instead of directly trying to fit a desired underlying mapping.
+
+::: {#def-residual-block name="Residual block"}
+Let
+$$
+H(x) = F(x) + x,
+$$
+where $F(x)$ and $x$ need the same dimensions.
+:::
+
+```{=html}
+<div style="text-align: center; margin: 1.2rem 0;">
+<svg viewBox="0 0 460 150" width="460" role="img" aria-label="Residual block: x goes through conv, ReLU and conv to give F(x), the identity x is added to give H(x), followed by ReLU" style="font-family: inherit; font-size: 14px; max-width: 100%; height: auto;">
+  <defs>
+    <marker id="cnn-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2b2925"/></marker>
+  </defs>
+  <g fill="rgba(61,95,128,0.12)" stroke="#2b2925">
+    <rect x="80" y="42" width="60" height="32" rx="4"/>
+    <rect x="200" y="42" width="60" height="32" rx="4"/>
+    <circle cx="330" cy="58" r="12" fill="none"/>
+  </g>
+  <g fill="#2b2925" text-anchor="middle">
+    <text x="26" y="63" font-style="italic">x</text>
+    <text x="110" y="63">conv</text>
+    <text x="230" y="63">conv</text>
+    <text x="330" y="63">+</text>
+    <text x="170" y="50" style="font-size: 12px;">ReLU</text>
+    <text x="170" y="24"><tspan font-style="italic">F</tspan>(<tspan font-style="italic">x</tspan>)</text>
+    <text x="330" y="34"><tspan font-style="italic">H</tspan>(<tspan font-style="italic">x</tspan>)</text>
+    <text x="376" y="50" style="font-size: 12px;">ReLU</text>
+    <text x="178" y="140">identity <tspan font-style="italic">x</tspan></text>
+  </g>
+  <g stroke="#2b2925" fill="none" marker-end="url(#cnn-arrow)">
+    <line x1="38" y1="58" x2="78" y2="58"/>
+    <line x1="140" y1="58" x2="198" y2="58"/>
+    <line x1="260" y1="58" x2="316" y2="58"/>
+    <line x1="342" y1="58" x2="420" y2="58"/>
+    <path d="M26 72 C 26 140, 330 140, 330 72"/>
+  </g>
+</svg>
+</div>
+```
+
+$\Rightarrow$ This allows the bypassing of the convolution layers by learning small values.
+
+$\Rightarrow$ Also, now we are essentially learning
+$$
+F(x) = H(x) - x,
+$$
+which is the *residual*.
+
+These residual blocks thus help with the optimization, and avoid local minima.
+
+Other architecture:
+
+- Stack residual blocks.
+- Periodically, double the number of filters and downsample spatially with stride 2. This makes the channels deeper and the other dimensions smaller, leading to a final vector for classification.
+
+### Weight Initialization
+
+- Too small: the activations of later layers vanish.
+- Too large: later layers have exploding activations.
+
+$\Rightarrow$ How do we find the optimal initialization?
+
+::: {#def-kaiming name="Kaiming initialization"}
+When using ReLU, initialize the weights with standard deviation
+$$
+\sqrt{\frac{2}{D_{\text{in}}}},
+$$
+where $D_{\text{in}}$ is the input dimension of the layer.
+:::
+
+## Training
+
+### Data Preprocessing
+
+Centre and scale each channel.
+
+### Data Augmentation
+
+- Training: add some kind of randomness.
+- Testing: average out the randomness.
+
+We transform the images for the same label. This increases the size of the dataset.
+
+Examples:
+
+- Horizontal flipping
+- Random crops and scales (also see test-time augmentation)
+- Color jitter
+- Cutout
+
+### Transfer Learning
+
+Used when data is limited.
+
+For trained models, the final vector before the output is already close for similar outputs. Thus, we could utilize these vectors for other tasks.
+
+$\Rightarrow$
+
+1. Train on ImageNet.
+2. Then, on the new dataset:
+    - On a smaller dataset, only train the final FC layer, and freeze the previous layers.
+    - On larger datasets, we can finetune everything.
+
+PyTorch and Hugging Face have pretrained models to choose from.
+
+### Hyperparameters
+
+To make sure the model is correct:
+
+- Try to overfit on a small sample.
+- Find a learning rate that makes the loss go down (e.g. $10^{-1}, 10^{-2}, \dots, 10^{-5}$).
+
+Steps for debugging and tuning:
+
+1. Check the initial loss.
+2. Overfit a small sample.
+3. Find a learning rate that makes the loss go down.
+4. Coarse grid of hyperparameters, about 1--5 epochs.
+5. Refine the grid, train longer.
+6. Look at the loss and accuracy curves.
+    - Overfitting $\Rightarrow$ get more data or increase regularization.
+
+::: {.remark}
+Random layout is better than grid layout for hyperparameter search, since the more important hyperparameter has more sampled points.
+:::

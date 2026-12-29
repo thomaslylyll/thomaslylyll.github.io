@@ -10,6 +10,7 @@ book:
     - index.qmd
     - Cross-Entropy/cross-entropy.qmd
     - Matrix-Calculus/matrix-calculus.qmd
+    - CNNs/cnns.qmd
   sidebar:
     style: docked
   page-footer:

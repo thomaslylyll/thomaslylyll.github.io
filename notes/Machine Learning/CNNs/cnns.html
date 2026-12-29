@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Convolutional Neural Networks – Machine Learning</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../Matrix-Calculus/matrix-calculus.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-4e53ae900c1b057c5051123e6d4b2ab7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../CNNs/cnns.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Convolutional Neural Networks</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Machine Learning</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Contents</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Cross-Entropy/cross-entropy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Cross Entropy and KL Divergence</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Matrix-Calculus/matrix-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Matrix Calculus</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../CNNs/cnns.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Convolutional Neural Networks</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#architecture" id="toc-architecture" class="nav-link active" data-scroll-target="#architecture"><span class="header-section-number">3.1</span> Architecture</a>
+  <ul class="collapse">
+  <li><a href="#layers" id="toc-layers" class="nav-link" data-scroll-target="#layers"><span class="header-section-number">3.1.1</span> Layers</a></li>
+  <li><a href="#activation-functions" id="toc-activation-functions" class="nav-link" data-scroll-target="#activation-functions"><span class="header-section-number">3.1.2</span> Activation Functions</a></li>
+  <li><a href="#cnn-architectures" id="toc-cnn-architectures" class="nav-link" data-scroll-target="#cnn-architectures"><span class="header-section-number">3.1.3</span> CNN Architectures</a></li>
+  <li><a href="#weight-initialization" id="toc-weight-initialization" class="nav-link" data-scroll-target="#weight-initialization"><span class="header-section-number">3.1.4</span> Weight Initialization</a></li>
+  </ul></li>
+  <li><a href="#training" id="toc-training" class="nav-link" data-scroll-target="#training"><span class="header-section-number">3.2</span> Training</a>
+  <ul class="collapse">
+  <li><a href="#data-preprocessing" id="toc-data-preprocessing" class="nav-link" data-scroll-target="#data-preprocessing"><span class="header-section-number">3.2.1</span> Data Preprocessing</a></li>
+  <li><a href="#data-augmentation" id="toc-data-augmentation" class="nav-link" data-scroll-target="#data-augmentation"><span class="header-section-number">3.2.2</span> Data Augmentation</a></li>
+  <li><a href="#transfer-learning" id="toc-transfer-learning" class="nav-link" data-scroll-target="#transfer-learning"><span class="header-section-number">3.2.3</span> Transfer Learning</a></li>
+  <li><a href="#hyperparameters" id="toc-hyperparameters" class="nav-link" data-scroll-target="#hyperparameters"><span class="header-section-number">3.2.4</span> Hyperparameters</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Convolutional Neural Networks</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="architecture" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="architecture"><span class="header-section-number">3.1</span> Architecture</h2>
+<section id="layers" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="layers"><span class="header-section-number">3.1.1</span> Layers</h3>
+<section id="convolution-layer" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="convolution-layer">Convolution layer</h4>
+<ul>
+<li>Match the depth of the input data (e.g.&nbsp;3 channels for images in RGB).</li>
+<li>Slide across, dot product + bias.</li>
+</ul>
+<p><span class="math inline">\(\Rightarrow\)</span> We get one activation map per filter.</p>
+<p><span class="math inline">\(\Rightarrow\)</span> The depth of the next layer is equal to the number of filters applied to the previous layer.</p>
+</section>
+<section id="pooling-layer" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="pooling-layer">Pooling layer</h4>
+<ul>
+<li>Filter with a stride (size of step).</li>
+<li>E.g. max pooling, average pooling.</li>
+<li>Consolidates the height and width dimensions.</li>
+</ul>
+</section>
+<section id="normalization-layer" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="normalization-layer">Normalization layer</h4>
+<p>Learn parameters that let us scale/shift the input data.</p>
+<ol type="1">
+<li>Normalize the input data (standard normal).</li>
+<li>Scale/shift using the learnt parameters.</li>
+</ol>
+<div id="exm-layernorm" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3.1 (LayerNorm)</strong></span> Let <span class="math inline">\(x\)</span> be <span class="math inline">\(N \times D\)</span>, where <span class="math inline">\(N\)</span> is the number of samples, each of dimension <span class="math inline">\(D\)</span>.</p>
+<ul>
+<li>We calculate the statistics per sample: <span class="math inline">\(\mu, \sigma\)</span> are <span class="math inline">\(N \times 1\)</span>, i.e.&nbsp;over the dimensions of each sample.</li>
+<li>The learnt parameters <span class="math inline">\(\gamma, \beta\)</span> are instead per feature (dimension): <span class="math inline">\(1 \times D\)</span>.</li>
+</ul>
+<p><span class="math inline">\(\Rightarrow\)</span> <span class="math display">\[
+y = \gamma \, \frac{x - \mu}{\sigma} + \beta.
+\]</span></p>
+</div>
+<p>Other normalization layers:</p>
+<ul>
+<li>BatchNorm: over <span class="math inline">\(N\)</span>, <span class="math inline">\(H\)</span> and <span class="math inline">\(W\)</span>, for each <em>channel</em>.</li>
+<li>LayerNorm: over <span class="math inline">\(C\)</span>, <span class="math inline">\(H\)</span> and <span class="math inline">\(W\)</span>, for each <em>sample</em>.</li>
+<li>InstanceNorm: over <span class="math inline">\(H, W\)</span> only.</li>
+<li>GroupNorm.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center" style="mix-blend-mode: multiply;">
+<figure class="figure">
+<p><img src="normalization-layers.png" class="img-fluid figure-img" alt="Four cubes with axes N, C and (H, W), showing in blue which entries are normalized together in Batch Norm, Layer Norm, Instance Norm and Group Norm"></p>
+<figcaption>Normalization layers, with <span class="math inline">\(N\)</span> the samples, <span class="math inline">\(C\)</span> the channels, and <span class="math inline">\(H, W\)</span> the height and width. The blue entries are normalized together. From Wu and He, <a href="https://arxiv.org/abs/1803.08494">Group Normalization</a> (2018).</figcaption>
+</figure>
+</div>
+</section>
+<section id="dropout" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="dropout">Dropout</h4>
+<p>Regularization during training.</p>
+<p><span class="math inline">\(\Rightarrow\)</span> Randomly zero out neurons during each forward pass with a probability <span class="math inline">\(p\)</span>, e.g.&nbsp;<span class="math inline">\(p = 0.5, 0.25\)</span>.</p>
+<p>Intuition:</p>
+<ol type="a">
+<li>Forces the network to learn redundant representations.</li>
+<li>Mimics training a large ensemble of models.</li>
+</ol>
+<p>At test time, we do not use dropout. However, we need to scale the magnitude of the output by <span class="math inline">\(1 - p\)</span>, the probability of keeping a neuron.</p>
+<p>Backpropagation: similar to zeroed values in ReLU, the backpropagation will not have gradients at the dropped nodes.</p>
+</section>
+</section>
+<section id="activation-functions" class="level3" data-number="3.1.2">
+<h3 data-number="3.1.2" class="anchored" data-anchor-id="activation-functions"><span class="header-section-number">3.1.2</span> Activation Functions</h3>
+<p>These introduce non-linearities.</p>
+<section id="sigmoid" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="sigmoid">Sigmoid</h4>
+<p><span class="math display">\[
+\sigma(x) = \frac{1}{1 + e^{-x}}.
+\]</span></p>
+<ul>
+<li>However, large positive and negative values kill the gradients easily during backpropagation.</li>
+</ul>
+</section>
+<section id="relu" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="relu">ReLU</h4>
+<p><span class="math display">\[
+f(x) = \max(0, x).
+\]</span></p>
+<ul>
+<li>Converges faster than sigmoid and is easier to calculate.</li>
+<li>However, negative values still have no gradient.</li>
+</ul>
+</section>
+<section id="gelu-gaussian-error-linear-unit" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="gelu-gaussian-error-linear-unit">GELU (Gaussian Error Linear Unit)</h4>
+<p><span class="math display">\[
+f(x) = x \cdot \Phi(x),
+\]</span> where <span class="math inline">\(\Phi\)</span> is the CDF of <span class="math inline">\(N(0,1)\)</span>.</p>
+<ul>
+<li>Smoother behavior around <span class="math inline">\(0\)</span>.</li>
+<li>Converges to ReLU at the extremes.</li>
+</ul>
+<p>Others: SiLU, ELU, leaky ReLU, …</p>
+<p>Activations are generally placed after linear operators.</p>
+</section>
+</section>
+<section id="cnn-architectures" class="level3" data-number="3.1.3">
+<h3 data-number="3.1.3" class="anchored" data-anchor-id="cnn-architectures"><span class="header-section-number">3.1.3</span> CNN Architectures</h3>
+<section id="basic" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="basic">Basic</h4>
+<p>AlexNet (2012, 8 layers):</p>
+<ul>
+<li>conv – pool – conv – pool – conv – conv – conv – pool – FC <span class="math inline">\(\times\, 3\)</span> – softmax, where FC is a fully connected layer.</li>
+</ul>
+<p>VGG (2014, 19 layers):</p>
+<ul>
+<li>Why <span class="math inline">\(3 \times 3\)</span> convolutions? Consider the effective receptive field of three <span class="math inline">\(3 \times 3\)</span> convolution layers (stride 1). We add 2 each layer, so it is <span class="math inline">\(7 \times 7\)</span>.</li>
+<li>However, three <span class="math inline">\(3 \times 3\)</span> convolutions have more non-linearities, while having fewer parameters: for <span class="math inline">\(C\)</span> channels, <span class="math display">\[
+3 \times 3^2 C^2 \quad \text{vs.} \quad 7^2 C^2.
+\]</span></li>
+</ul>
+</section>
+<section id="deeper" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="deeper">Deeper</h4>
+<p>ResNet (2015, 152 layers):</p>
+<p>Empirical finding: a 56-layer CNN has a <em>higher</em> training and test error than a 20-layer CNN.</p>
+<ul>
+<li>Not due to overfitting!</li>
+<li>This may be due to more difficult <em>optimization</em> for deeper models.</li>
+</ul>
+<p>Intuition for larger models:</p>
+<ul>
+<li>The representational power should be at least as good.</li>
+<li>If we replace the extra depth with identity functions, we should have the same effect as the shallower model.</li>
+</ul>
+<p><span class="math inline">\(\Rightarrow\)</span> Solution: we use the network layers to fit a residual mapping instead of directly trying to fit a desired underlying mapping.</p>
+<div id="def-residual-block" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3.2 (Residual block)</strong></span> Let <span class="math display">\[
+H(x) = F(x) + x,
+\]</span> where <span class="math inline">\(F(x)\)</span> and <span class="math inline">\(x\)</span> need the same dimensions.</p>
+</div>
+<div style="text-align: center; margin: 1.2rem 0;">
+<svg viewbox="0 0 460 150" width="460" role="img" aria-label="Residual block: x goes through conv, ReLU and conv to give F(x), the identity x is added to give H(x), followed by ReLU" style="font-family: inherit; font-size: 14px; max-width: 100%; height: auto;">
+  <defs>
+    <marker id="cnn-arrow" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2b2925"></path></marker>
+  </defs>
+  <g fill="rgba(61,95,128,0.12)" stroke="#2b2925">
+    <rect x="80" y="42" width="60" height="32" rx="4"></rect>
+    <rect x="200" y="42" width="60" height="32" rx="4"></rect>
+    <circle cx="330" cy="58" r="12" fill="none"></circle>
+  </g>
+  <g fill="#2b2925" text-anchor="middle">
+    <text x="26" y="63" font-style="italic">x</text>
+    <text x="110" y="63">conv</text>
+    <text x="230" y="63">conv</text>
+    <text x="330" y="63">+</text>
+    <text x="170" y="50" style="font-size: 12px;">ReLU</text>
+    <text x="170" y="24"><tspan font-style="italic">F</tspan>(<tspan font-style="italic">x</tspan>)</text>
+    <text x="330" y="34"><tspan font-style="italic">H</tspan>(<tspan font-style="italic">x</tspan>)</text>
+    <text x="376" y="50" style="font-size: 12px;">ReLU</text>
+    <text x="178" y="140">identity <tspan font-style="italic">x</tspan></text>
+  </g>
+  <g stroke="#2b2925" fill="none" marker-end="url(#cnn-arrow)">
+    <line x1="38" y1="58" x2="78" y2="58"></line>
+    <line x1="140" y1="58" x2="198" y2="58"></line>
+    <line x1="260" y1="58" x2="316" y2="58"></line>
+    <line x1="342" y1="58" x2="420" y2="58"></line>
+    <path d="M26 72 C 26 140, 330 140, 330 72"></path>
+  </g>
+</svg>
+</div>
+<p><span class="math inline">\(\Rightarrow\)</span> This allows the bypassing of the convolution layers by learning small values.</p>
+<p><span class="math inline">\(\Rightarrow\)</span> Also, now we are essentially learning <span class="math display">\[
+F(x) = H(x) - x,
+\]</span> which is the <em>residual</em>.</p>
+<p>These residual blocks thus help with the optimization, and avoid local minima.</p>
+<p>Other architecture:</p>
+<ul>
+<li>Stack residual blocks.</li>
+<li>Periodically, double the number of filters and downsample spatially with stride 2. This makes the channels deeper and the other dimensions smaller, leading to a final vector for classification.</li>
+</ul>
+</section>
+</section>
+<section id="weight-initialization" class="level3" data-number="3.1.4">
+<h3 data-number="3.1.4" class="anchored" data-anchor-id="weight-initialization"><span class="header-section-number">3.1.4</span> Weight Initialization</h3>
+<ul>
+<li>Too small: the activations of later layers vanish.</li>
+<li>Too large: later layers have exploding activations.</li>
+</ul>
+<p><span class="math inline">\(\Rightarrow\)</span> How do we find the optimal initialization?</p>
+<div id="def-kaiming" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3.3 (Kaiming initialization)</strong></span> When using ReLU, initialize the weights with standard deviation <span class="math display">\[
+\sqrt{\frac{2}{D_{\text{in}}}},
+\]</span> where <span class="math inline">\(D_{\text{in}}\)</span> is the input dimension of the layer.</p>
+</div>
+</section>
+</section>
+<section id="training" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="training"><span class="header-section-number">3.2</span> Training</h2>
+<section id="data-preprocessing" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="data-preprocessing"><span class="header-section-number">3.2.1</span> Data Preprocessing</h3>
+<p>Centre and scale each channel.</p>
+</section>
+<section id="data-augmentation" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="data-augmentation"><span class="header-section-number">3.2.2</span> Data Augmentation</h3>
+<ul>
+<li>Training: add some kind of randomness.</li>
+<li>Testing: average out the randomness.</li>
+</ul>
+<p>We transform the images for the same label. This increases the size of the dataset.</p>
+<p>Examples:</p>
+<ul>
+<li>Horizontal flipping</li>
+<li>Random crops and scales (also see test-time augmentation)</li>
+<li>Color jitter</li>
+<li>Cutout</li>
+</ul>
+</section>
+<section id="transfer-learning" class="level3" data-number="3.2.3">
+<h3 data-number="3.2.3" class="anchored" data-anchor-id="transfer-learning"><span class="header-section-number">3.2.3</span> Transfer Learning</h3>
+<p>Used when data is limited.</p>
+<p>For trained models, the final vector before the output is already close for similar outputs. Thus, we could utilize these vectors for other tasks.</p>
+<p><span class="math inline">\(\Rightarrow\)</span></p>
+<ol type="1">
+<li>Train on ImageNet.</li>
+<li>Then, on the new dataset:
+<ul>
+<li>On a smaller dataset, only train the final FC layer, and freeze the previous layers.</li>
+<li>On larger datasets, we can finetune everything.</li>
+</ul></li>
+</ol>
+<p>PyTorch and Hugging Face have pretrained models to choose from.</p>
+</section>
+<section id="hyperparameters" class="level3" data-number="3.2.4">
+<h3 data-number="3.2.4" class="anchored" data-anchor-id="hyperparameters"><span class="header-section-number">3.2.4</span> Hyperparameters</h3>
+<p>To make sure the model is correct:</p>
+<ul>
+<li>Try to overfit on a small sample.</li>
+<li>Find a learning rate that makes the loss go down (e.g.&nbsp;<span class="math inline">\(10^{-1}, 10^{-2}, \dots, 10^{-5}\)</span>).</li>
+</ul>
+<p>Steps for debugging and tuning:</p>
+<ol type="1">
+<li>Check the initial loss.</li>
+<li>Overfit a small sample.</li>
+<li>Find a learning rate that makes the loss go down.</li>
+<li>Coarse grid of hyperparameters, about 1–5 epochs.</li>
+<li>Refine the grid, train longer.</li>
+<li>Look at the loss and accuracy curves.
+<ul>
+<li>Overfitting <span class="math inline">\(\Rightarrow\)</span> get more data or increase regularization.</li>
+</ul></li>
+</ol>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>Random layout is better than grid layout for hyperparameter search, since the more important hyperparameter has more sampled points.</p>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../Matrix-Calculus/matrix-calculus.html" class="pagination-link" aria-label="Matrix Calculus">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Matrix Calculus</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><a href="https://thomaslylyll.github.io/">Thomas’ homepage</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

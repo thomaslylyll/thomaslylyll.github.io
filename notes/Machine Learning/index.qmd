@@ -8,5 +8,6 @@ toc: false
 
 1. [Cross Entropy and KL Divergence](Cross-Entropy/cross-entropy.qmd)
 2. [Matrix Calculus](Matrix-Calculus/matrix-calculus.qmd)
+3. [Convolutional Neural Networks](CNNs/cnns.qmd)
 
 :::
