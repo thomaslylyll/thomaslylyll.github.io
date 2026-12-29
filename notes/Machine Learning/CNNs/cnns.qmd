@@ -2,24 +2,24 @@
 title: "Convolutional Neural Networks"
 ---
 
-## Architecture
+## Building Blocks
 
-### Layers
+### Convolution and Pooling
 
 #### Convolution layer {.unnumbered}
 
 - Match the depth of the input data (e.g. 3 channels for images in RGB).
-- Slide across, dot product + bias.
+- At each spatial position, compute the dot product between the filter and the corresponding input patch, then add a bias.
 
-$\Rightarrow$ We get one activation map per filter.
-
-$\Rightarrow$ The depth of the next layer is equal to the number of filters applied to the previous layer.
+Each filter produces one activation map. Consequently, the number of output channels equals the number of filters in the convolutional layer.
 
 #### Pooling layer {.unnumbered}
 
 - Filter with a stride (size of step).
 - E.g. max pooling, average pooling.
 - Consolidates the height and width dimensions.
+
+### Normalization and Dropout
 
 #### Normalization layer {.unnumbered}
 
@@ -34,10 +34,11 @@ Let $x$ be $N \times D$, where $N$ is the number of samples, each of dimension $
 - We calculate the statistics per sample: $\mu, \sigma$ are $N \times 1$, i.e. over the dimensions of each sample.
 - The learnt parameters $\gamma, \beta$ are instead per feature (dimension): $1 \times D$.
 
-$\Rightarrow$
+The normalized output is given by
 $$
-y = \gamma \, \frac{x - \mu}{\sigma} + \beta.
+y = \gamma \odot \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}} + \beta,
 $$
+where $\epsilon$ is a small constant that avoids division by zero.
 :::
 
 Other normalization layers:
@@ -53,16 +54,16 @@ Other normalization layers:
 
 Regularization during training.
 
-$\Rightarrow$ Randomly zero out neurons during each forward pass, where $p$ is the probability of keeping a neuron, e.g. $p = 0.5, 0.75$.
+**Implementation.** During each training forward pass, independently zero out activations with probability $1 - p$, where $p$ is the retention probability, e.g. $p = 0.5, 0.75$.
 
-Intuition:
+**Intuition.**
 
-a. Forces the network to learn redundant representations.
+a. Forces the network to learn redundant representations, and discourages excessive reliance on individual neurons.
 b. Mimics training a large ensemble of models.
 
 At test time, we do not use dropout. However, we need to scale the magnitude of the output by $p$.
 
-Backpropagation: similar to zeroed values in ReLU, the backpropagation will not have gradients at the dropped nodes.
+**Backpropagation.** Similar to zeroed values in ReLU, the backpropagation will not have gradients at the dropped nodes.
 
 ### Activation Functions
 
@@ -99,9 +100,9 @@ Others: SiLU, ELU, leaky ReLU, ...
 
 Activations are generally placed after linear operators.
 
-### CNN Architectures
+## Evolution of CNN Architectures
 
-#### Basic {.unnumbered}
+### AlexNet and VGG
 
 AlexNet (2012, 8 layers):
 
@@ -111,15 +112,15 @@ VGG (2014, 19 layers):
 
 - conv $\times\, 2$ -- pool -- conv $\times\, 2$ -- pool -- conv $\times\, 4$ -- pool -- conv $\times\, 4$ -- pool -- conv $\times\, 4$ -- pool -- FC $\times\, 3$ -- softmax.
 
-Intuition:
+**Intuition.**
 
-- Why $3 \times 3$ convolutions? Consider the effective receptive field of three $3 \times 3$ convolution layers (stride 1). We add 2 each layer, so it is $7 \times 7$.
+- Why stack $3 \times 3$ convolutions? With a stride of 1, each additional $3 \times 3$ convolution increases the receptive field by 2 in each spatial dimension. Thus, three consecutive $3 \times 3$ convolutions achieve the same theoretical receptive field as a single $7 \times 7$ convolution.
 - However, three $3 \times 3$ convolutions have more non-linearities, while having fewer parameters: for $C$ channels,
   $$
   3 \times 3^2 C^2 \quad \text{vs.} \quad 7^2 C^2.
   $$
 
-#### Deeper {.unnumbered}
+### ResNet
 
 ResNet (2015, 152 layers):
 
@@ -128,12 +129,12 @@ Empirical finding: a 56-layer CNN has a *higher* training and test error than a 
 - Not due to overfitting!
 - This may be due to more difficult *optimization* for deeper models.
 
-Intuition for larger models:
+**Intuition for larger models.**
 
-- The representational power should be at least as good.
+- In principle, the deeper network should be able to represent any function learned by the shallower network by learning identity mappings in the additional layers. The higher training error therefore suggests an optimization difficulty. This phenomenon is known as the *degradation problem*.
 - If we replace the extra depth with identity functions, we should have the same effect as the shallower model.
 
-$\Rightarrow$ Solution: we use the network layers to fit a residual mapping instead of directly trying to fit a desired underlying mapping.
+**Solution.** Introduce a shortcut connection so that the network learns a residual mapping $F(x)$, with the desired mapping given by $H(x) = F(x) + x$.
 
 ::: {#def-residual-block name="Residual block"}
 Let
@@ -176,13 +177,11 @@ where $F(x)$ and $x$ need the same dimensions.
 </div>
 ```
 
-$\Rightarrow$ This allows the bypassing of the convolution layers by learning small values.
-
-$\Rightarrow$ Also, now we are essentially learning
+**Intuition.** The convolutional layers now learn the *residual*
 $$
-F(x) = H(x) - x,
+F(x) = H(x) - x.
 $$
-which is the *residual*.
+If the desired mapping is the identity, the network simply needs to learn $F(x) = 0$.
 
 These residual blocks thus help with the optimization, and avoid local minima.
 
@@ -191,12 +190,14 @@ Other architecture:
 - Stack residual blocks.
 - Periodically, double the number of filters and downsample spatially with stride 2. This makes the channels deeper and the other dimensions smaller, leading to a final vector for classification.
 
+## Training
+
 ### Weight Initialization
 
 - Too small: the activations of later layers vanish.
 - Too large: later layers have exploding activations.
 
-$\Rightarrow$ How do we find the optimal initialization?
+*How should we initialize the weights to preserve the variance of activations across layers?*
 
 ::: {#def-kaiming name="Kaiming initialization"}
 When using ReLU, initialize the weights with standard deviation
@@ -206,13 +207,13 @@ $$
 where $D_{\text{in}}$ is the input dimension of the layer.
 :::
 
-## Training
+### Data Preprocessing and Augmentation
 
-### Data Preprocessing
+#### Data preprocessing {.unnumbered}
 
 Centre and scale each channel.
 
-### Data Augmentation
+#### Data augmentation {.unnumbered}
 
 - Training: add some kind of randomness.
 - Testing: average out the randomness.
@@ -230,18 +231,21 @@ Examples:
 
 Used when data is limited.
 
+Pretrained networks often learn feature representations that transfer well to related tasks.
+
 For trained models, the final vector before the output is already close for similar outputs. Thus, we could utilize these vectors for other tasks.
 
-$\Rightarrow$
+**Typical procedure**
 
-1. Train on ImageNet.
-2. Then, on the new dataset:
-    - On a smaller dataset, only train the final FC layer, and freeze the previous layers.
-    - On larger datasets, we can finetune everything.
+1. Pretrain a model on a large dataset such as ImageNet.
+2. Replace the final classification layer.
+3. Adapt the model to the target dataset.
+    - **Small dataset:** Freeze the backbone and train the new classification layer.
+    - **Large dataset:** Fine-tune the entire network.
 
 PyTorch and Hugging Face have pretrained models to choose from.
 
-### Hyperparameters
+### Hyperparameter Tuning
 
 To make sure the model is correct:
 

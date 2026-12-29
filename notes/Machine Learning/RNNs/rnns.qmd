@@ -2,7 +2,7 @@
 title: "Recurrent Neural Networks"
 ---
 
-## Past Training Advancements
+## Advances in Neural Network Training
 
 Large neural networks were difficult to train. Solutions:
 
@@ -24,22 +24,24 @@ Always use *matrices* rather than for loops.
 
 ### Parameter Initialization
 
-- Use small random values.
-
-  $\Rightarrow$ Avoid the symmetries of zero matrices.
+- Initialize weights with small random values to break symmetry between neurons. Otherwise, identically initialized neurons may receive identical gradients and learn identical features.
 - Layer normalization helps with easier initialization too.
 
 ### Optimizers
 
 - Plain SGD usually works fine, but requires hand-tuning the learning rate.
-- Adaptive optimizers scale the adjustment to individual parameters by an accumulated gradient, e.g. Adam, NAdamW (better for word vectors).
+- Adaptive optimizers adjust the effective learning rate of each parameter based on past gradients, e.g. Adam, NAdamW (better for word vectors).
 
 ## Language Models
 
 ::: {#def-language-modeling name="Language modeling"}
 Language modeling is the task of predicting what word comes next.
 
-$\Rightarrow$ Given a sequence of words $x^{(1)}, \dots, x^{(t)}$, we compute the probability distribution of the next word $x^{(t+1)}$, which is in the vocabulary $V$.
+Formally, given a sequence of words $x^{(1)}, \dots, x^{(t)}$, a language model estimates the conditional distribution
+$$
+\mathbb{P}\left[ x^{(t+1)} \mid x^{(1)}, \dots, x^{(t)} \right]
+$$
+over the vocabulary $V$.
 :::
 
 Thus, the language model assigns probabilities to all pieces of text through the chain rule:
@@ -49,7 +51,7 @@ $$
 
 ### *n*-gram Language Models
 
-These are pre-deep learning.
+$n$-gram models predate the widespread adoption of deep learning.
 
 ::: {#def-n-gram name="$n$-gram"}
 An $n$-gram is a chunk of $n$ consecutive words. Here, $n$ is the length of the word sequence used, including the word we predict.
@@ -59,7 +61,7 @@ An $n$-gram is a chunk of $n$ consecutive words. Here, $n$ is the length of the 
 
 Issues:
 
-- We discard previous context which could have been useful.
+- The Markov assumption discards potentially useful information beyond the preceding $n-1$ words.
 - Also, lots of words may not have appeared in the corpus.
     - Sparsity problem 1: a probability of $0$ makes many calculations equal to $0$.
     - Sparsity problem 2: the denominator (the conditional event) might have probability $0$.
@@ -67,7 +69,7 @@ Issues:
 
 These problems occur *more* as the size of $n$ increases.
 
-$\Rightarrow$ Usually, 5-grams were used at most.
+In practice, these limitations often restricted traditional language models to relatively small values of $n$, typically between 3 and 5.
 
 #### Generating text {.unnumbered}
 
@@ -77,14 +79,16 @@ We can generate text with $n$-gram models, using random sampling.
 
 #### Fixed-window neural language model {.unnumbered}
 
-Words (one-hot vectors) $\to$ concatenate embeddings $\to$ hidden layer $\to$ softmax to predict the distribution.
+$$
+\text{One-hot vectors} \to \text{Embeddings} \to \text{Concatenation} \to \text{Hidden layer} \to \text{Softmax}
+$$
 
 - Fixed-window was similar to $n$-grams.
 - People were more focused on scale.
 
 Improvements:
 
-- No sparsity and storage problems.
+- Learned embeddings allow the model to generalize to unseen word sequences without explicitly storing $n$-gram counts, thus avoiding the sparsity and storage problems.
 
 Issues:
 
@@ -93,7 +97,7 @@ Issues:
 
 #### Recurrent neural networks {.unnumbered}
 
-One set of weights that are applied successively in time.
+The same set of weights is applied at every time step.
 
 ::: {#exm-simple-rnn name="Simple RNN"}
 - Words are one-hot vectors $x^{(t)} \in \mathbb{R}^{|V|}$.
@@ -120,8 +124,8 @@ Improvements:
 
 Issues:
 
-- Slow computation, due to sequentiality.
-- In practice, it is difficult to access information from long ago.
+- Sequential dependencies limit parallelization across time steps.
+- In practice, RNNs struggle to retain information over long sequences.
 
 #### Training {.unnumbered}
 
@@ -136,20 +140,18 @@ J^{(t)}(\theta) &= CE\left( y^{(t)}, \hat{y}^{(t)} \right) \\
 \end{aligned}
 $$
 
-$\Rightarrow$
+Averaging over all prediction steps gives the overall objective
 $$
 J(\theta) = \frac{1}{T} \sum_{t=1}^{T} J^{(t)}(\theta).
 $$
 
-Cost: however, the calculation is quite expensive.
+**Computational cost.** Processing an entire corpus sequentially is computationally expensive. For efficiency, we split the corpus into shorter sequences and process multiple sequences in parallel as a minibatch.
 
-$\Rightarrow$ We can cut the training dataset into segments.
+**Backpropagation through time (BPTT)**
 
-$\Rightarrow$ The segments can then be vectorized.
+*How do we differentiate $J^{(t)}$ with respect to $W_h$, given that the same weight matrix is reused at every time step?*
 
-Backpropagation: what is the derivative of $J^{(t)}(\theta)$ with respect to $W_h$, which is repeated?
-
-$\Rightarrow$ It is the *sum*!
+By the multivariable chain rule, we sum the gradient contributions from every occurrence of $W_h$ in the unrolled computational graph.
 $$
 \frac{\partial J^{(t)}}{\partial W_h} = \sum_{i=1}^{t} \left. \frac{\partial J^{(t)}}{\partial W_h} \right|_{(i)}.
 $$
