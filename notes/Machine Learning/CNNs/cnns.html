@@ -269,13 +269,13 @@ y = \gamma \, \frac{x - \mu}{\sigma} + \beta.
 <section id="dropout" class="level4 unnumbered">
 <h4 class="unnumbered anchored" data-anchor-id="dropout">Dropout</h4>
 <p>Regularization during training.</p>
-<p><span class="math inline">\(\Rightarrow\)</span> Randomly zero out neurons during each forward pass with a probability <span class="math inline">\(p\)</span>, e.g.&nbsp;<span class="math inline">\(p = 0.5, 0.25\)</span>.</p>
+<p><span class="math inline">\(\Rightarrow\)</span> Randomly zero out neurons during each forward pass, where <span class="math inline">\(p\)</span> is the probability of keeping a neuron, e.g.&nbsp;<span class="math inline">\(p = 0.5, 0.75\)</span>.</p>
 <p>Intuition:</p>
 <ol type="a">
 <li>Forces the network to learn redundant representations.</li>
 <li>Mimics training a large ensemble of models.</li>
 </ol>
-<p>At test time, we do not use dropout. However, we need to scale the magnitude of the output by <span class="math inline">\(1 - p\)</span>, the probability of keeping a neuron.</p>
+<p>At test time, we do not use dropout. However, we need to scale the magnitude of the output by <span class="math inline">\(p\)</span>.</p>
 <p>Backpropagation: similar to zeroed values in ReLU, the backpropagation will not have gradients at the dropped nodes.</p>
 </section>
 </section>
@@ -323,6 +323,10 @@ f(x) = x \cdot \Phi(x),
 <li>conv – pool – conv – pool – conv – conv – conv – pool – FC <span class="math inline">\(\times\, 3\)</span> – softmax, where FC is a fully connected layer.</li>
 </ul>
 <p>VGG (2014, 19 layers):</p>
+<ul>
+<li>conv <span class="math inline">\(\times\, 2\)</span> – pool – conv <span class="math inline">\(\times\, 2\)</span> – pool – conv <span class="math inline">\(\times\, 4\)</span> – pool – conv <span class="math inline">\(\times\, 4\)</span> – pool – conv <span class="math inline">\(\times\, 4\)</span> – pool – FC <span class="math inline">\(\times\, 3\)</span> – softmax.</li>
+</ul>
+<p>Intuition:</p>
 <ul>
 <li>Why <span class="math inline">\(3 \times 3\)</span> convolutions? Consider the effective receptive field of three <span class="math inline">\(3 \times 3\)</span> convolution layers (stride 1). We add 2 each layer, so it is <span class="math inline">\(7 \times 7\)</span>.</li>
 <li>However, three <span class="math inline">\(3 \times 3\)</span> convolutions have more non-linearities, while having fewer parameters: for <span class="math inline">\(C\)</span> channels, <span class="math display">\[

@@ -53,14 +53,14 @@ Other normalization layers:
 
 Regularization during training.
 
-$\Rightarrow$ Randomly zero out neurons during each forward pass with a probability $p$, e.g. $p = 0.5, 0.25$.
+$\Rightarrow$ Randomly zero out neurons during each forward pass, where $p$ is the probability of keeping a neuron, e.g. $p = 0.5, 0.75$.
 
 Intuition:
 
 a. Forces the network to learn redundant representations.
 b. Mimics training a large ensemble of models.
 
-At test time, we do not use dropout. However, we need to scale the magnitude of the output by $1 - p$, the probability of keeping a neuron.
+At test time, we do not use dropout. However, we need to scale the magnitude of the output by $p$.
 
 Backpropagation: similar to zeroed values in ReLU, the backpropagation will not have gradients at the dropped nodes.
 
@@ -108,6 +108,10 @@ AlexNet (2012, 8 layers):
 - conv -- pool -- conv -- pool -- conv -- conv -- conv -- pool -- FC $\times\, 3$ -- softmax, where FC is a fully connected layer.
 
 VGG (2014, 19 layers):
+
+- conv $\times\, 2$ -- pool -- conv $\times\, 2$ -- pool -- conv $\times\, 4$ -- pool -- conv $\times\, 4$ -- pool -- conv $\times\, 4$ -- pool -- FC $\times\, 3$ -- softmax.
+
+Intuition:
 
 - Why $3 \times 3$ convolutions? Consider the effective receptive field of three $3 \times 3$ convolution layers (stride 1). We add 2 each layer, so it is $7 \times 7$.
 - However, three $3 \times 3$ convolutions have more non-linearities, while having fewer parameters: for $C$ channels,
