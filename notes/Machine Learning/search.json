@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Machine Learning",
     "section": "",
-    "text": "Contents\n\nCross Entropy and KL Divergence\nMatrix Calculus\nConvolutional Neural Networks",
+    "text": "Contents\n\nCross Entropy and KL Divergence\nMatrix Calculus\nConvolutional Neural Networks\nRecurrent Neural Networks",
     "crumbs": [
       "Contents"
     ]
@@ -147,6 +147,36 @@
     "text": "3.2 Training\n\n3.2.1 Data Preprocessing\nCentre and scale each channel.\n\n\n3.2.2 Data Augmentation\n\nTraining: add some kind of randomness.\nTesting: average out the randomness.\n\nWe transform the images for the same label. This increases the size of the dataset.\nExamples:\n\nHorizontal flipping\nRandom crops and scales (also see test-time augmentation)\nColor jitter\nCutout\n\n\n\n3.2.3 Transfer Learning\nUsed when data is limited.\nFor trained models, the final vector before the output is already close for similar outputs. Thus, we could utilize these vectors for other tasks.\n\\(\\Rightarrow\\)\n\nTrain on ImageNet.\nThen, on the new dataset:\n\nOn a smaller dataset, only train the final FC layer, and freeze the previous layers.\nOn larger datasets, we can finetune everything.\n\n\nPyTorch and Hugging Face have pretrained models to choose from.\n\n\n3.2.4 Hyperparameters\nTo make sure the model is correct:\n\nTry to overfit on a small sample.\nFind a learning rate that makes the loss go down (e.g. \\(10^{-1}, 10^{-2}, \\dots, 10^{-5}\\)).\n\nSteps for debugging and tuning:\n\nCheck the initial loss.\nOverfit a small sample.\nFind a learning rate that makes the loss go down.\nCoarse grid of hyperparameters, about 1–5 epochs.\nRefine the grid, train longer.\nLook at the loss and accuracy curves.\n\nOverfitting \\(\\Rightarrow\\) get more data or increase regularization.\n\n\n\nRemark. Random layout is better than grid layout for hyperparameter search, since the more important hyperparameter has more sampled points.",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Convolutional Neural Networks</span>"
+    ]
+  },
+  {
+    "objectID": "RNNs/rnns.html",
+    "href": "RNNs/rnns.html",
+    "title": "4  Recurrent Neural Networks",
+    "section": "",
+    "text": "4.1 Past Training Advancements\nLarge neural networks were difficult to train. Solutions:",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Recurrent Neural Networks</span>"
+    ]
+  },
+  {
+    "objectID": "RNNs/rnns.html#past-training-advancements",
+    "href": "RNNs/rnns.html#past-training-advancements",
+    "title": "4  Recurrent Neural Networks",
+    "section": "",
+    "text": "4.1.1 Regularization\nManipulate the parameters of the models, e.g. L2 loss on the parameter weights.\n\nClassic view: regularization avoids overfitting.\nModern view: regularization produces models that generalize well, and we don’t care about overfitting in huge models.\n\nE.g. dropout:\n\nImplementation: random mask + Hadamard product, during training.\nImproves the flexibility of the model, and also mimics an ensemble (see Dropout in CNNs).\n\n\n\n4.1.2 Vectorization\nAlways use matrices rather than for loops.\n\n\n4.1.3 Parameter Initialization\n\nUse small random values.\n\\(\\Rightarrow\\) Avoid the symmetries of zero matrices.\nLayer normalization helps with easier initialization too.\n\n\n\n4.1.4 Optimizers\n\nPlain SGD usually works fine, but requires hand-tuning the learning rate.\nAdaptive optimizers scale the adjustment to individual parameters by an accumulated gradient, e.g. Adam, NAdamW (better for word vectors).",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Recurrent Neural Networks</span>"
+    ]
+  },
+  {
+    "objectID": "RNNs/rnns.html#language-models",
+    "href": "RNNs/rnns.html#language-models",
+    "title": "4  Recurrent Neural Networks",
+    "section": "4.2 Language Models",
+    "text": "4.2 Language Models\n\nDefinition 4.1 (Language modeling) Language modeling is the task of predicting what word comes next.\n\\(\\Rightarrow\\) Given a sequence of words \\(x^{(1)}, \\dots, x^{(t)}\\), we compute the probability distribution of the next word \\(x^{(t+1)}\\), which is in the vocabulary \\(V\\).\n\nThus, the language model assigns probabilities to all pieces of text through the chain rule: \\[\n\\mathbb{P}\\left[ x^{(1)}, \\dots, x^{(T)} \\right] = \\mathbb{P}\\left[ x^{(1)} \\right] \\cdot \\mathbb{P}\\left[ x^{(2)} \\mid x^{(1)} \\right] \\cdots \\mathbb{P}\\left[ x^{(T)} \\mid x^{(T-1)}, \\dots, x^{(1)} \\right].\n\\]\n\n4.2.1 n-gram Language Models\nThese are pre-deep learning.\n\nDefinition 4.2 (\\(n\\)-gram) An \\(n\\)-gram is a chunk of \\(n\\) consecutive words. Here, \\(n\\) is the length of the word sequence used, including the word we predict.\n\nMarkov assumption: \\(x^{(t+1)}\\) depends only on the preceding \\(n-1\\) words, and we get the probabilities through counting in a large corpus of text.\nIssues:\n\nWe discard previous context which could have been useful.\nAlso, lots of words may not have appeared in the corpus.\n\nSparsity problem 1: a probability of \\(0\\) makes many calculations equal to \\(0\\).\nSparsity problem 2: the denominator (the conditional event) might have probability \\(0\\).\n\nStorage problem: a higher \\(n\\) or a larger corpus means more storage is needed.\n\nThese problems occur more as the size of \\(n\\) increases.\n\\(\\Rightarrow\\) Usually, 5-grams were used at most.\n\nGenerating text\nWe can generate text with \\(n\\)-gram models, using random sampling.\n\n\n\n4.2.2 Neural Language Models\n\nFixed-window neural language model\nWords (one-hot vectors) \\(\\to\\) concatenate embeddings \\(\\to\\) hidden layer \\(\\to\\) softmax to predict the distribution.\n\nFixed-window was similar to \\(n\\)-grams.\nPeople were more focused on scale.\n\nImprovements:\n\nNo sparsity and storage problems.\n\nIssues:\n\nThe window is still small.\nNo symmetry: different positions have different weights.\n\n\n\nRecurrent neural networks\nOne set of weights that are applied successively in time.\n\nExample 4.3 (Simple RNN)  \n\nWords are one-hot vectors \\(x^{(t)} \\in \\mathbb{R}^{|V|}\\).\nGenerate embeddings: \\[\ne^{(t)} = E \\, x^{(t)}.\n\\]\nHidden states: \\(h^{(0)}\\) is the initial hidden state. Each subsequent hidden state uses the sum of \\(W_h\\) times the previous hidden state and \\(W_e\\) times its corresponding word embedding: \\[\nh^{(t)} = \\sigma\\left( W_h h^{(t-1)} + W_e e^{(t)} + b_1 \\right).\n\\]\nPrediction: \\[\n\\hat{y}^{(t)} = \\operatorname{softmax}\\left( U h^{(t)} + b_2 \\right).\n\\]\n\n\nImprovements:\n\nCan process any input length.\nLong context is incorporated.\nThe model size doesn’t increase for a long input context.\nSymmetry: the weights are the same in all locations.\n\nIssues:\n\nSlow computation, due to sequentiality.\nIn practice, it is difficult to access information from long ago.\n\n\n\nTraining\n\nUse a large training corpus.\nCompute the output distribution for each step, and apply cross entropy as the loss function:\n\n\\[\n\\begin{aligned}\nJ^{(t)}(\\theta) &= CE\\left( y^{(t)}, \\hat{y}^{(t)} \\right) \\\\\n&= -\\sum_{w \\in V} y_w^{(t)} \\log \\hat{y}_w^{(t)} \\\\\n&= -\\log \\hat{y}^{(t)}_{x^{(t+1)}} \\qquad \\text{(since } y_w^{(t)} \\text{ is either } 1 \\text{ or } 0\\text{)}.\n\\end{aligned}\n\\]\n\\(\\Rightarrow\\) \\[\nJ(\\theta) = \\frac{1}{T} \\sum_{t=1}^{T} J^{(t)}(\\theta).\n\\]\nCost: however, the calculation is quite expensive.\n\\(\\Rightarrow\\) We can cut the training dataset into segments.\n\\(\\Rightarrow\\) The segments can then be vectorized.\nBackpropagation: what is the derivative of \\(J^{(t)}(\\theta)\\) with respect to \\(W_h\\), which is repeated?\n\\(\\Rightarrow\\) It is the sum! \\[\n\\frac{\\partial J^{(t)}}{\\partial W_h} = \\sum_{i=1}^{t} \\left. \\frac{\\partial J^{(t)}}{\\partial W_h} \\right|_{(i)}.\n\\]\n\nWe apply the chain rule and notice that \\[\n\\frac{\\partial W_h |_{(i)}}{\\partial W_h} = 1.\n\\]\nWe can truncate this backpropagation through time for efficiency.\n\n\n\nText generation\nRepeated sampling:\n\nFeed in a start of sentence symbol &lt;s&gt;.\nUse the generated hidden state to generate a word, which becomes the next input.\nStop when &lt;/s&gt; is generated.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Recurrent Neural Networks</span>"
     ]
   }
 ]
