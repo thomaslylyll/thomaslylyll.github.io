@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>5&nbsp; Seq2Seq – Machine Learning</title>
+<title>5&nbsp; LSTMs and Sequence-to-Sequence Models – Machine Learning</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -116,7 +116,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Seq2Seq/seq2seq.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Seq2Seq</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../LSTMs/lstms.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">LSTMs and Sequence-to-Sequence Models</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -173,8 +173,8 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Seq2Seq/seq2seq.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Seq2Seq</span></span></a>
+  <a href="../LSTMs/lstms.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">LSTMs and Sequence-to-Sequence Models</span></span></a>
   </div>
 </li>
     </ul>
@@ -187,15 +187,20 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#evaluation-of-a-language-model" id="toc-evaluation-of-a-language-model" class="nav-link active" data-scroll-target="#evaluation-of-a-language-model"><span class="header-section-number">5.1</span> Evaluation of a Language Model</a></li>
-  <li><a href="#problem-with-rnns" id="toc-problem-with-rnns" class="nav-link" data-scroll-target="#problem-with-rnns"><span class="header-section-number">5.2</span> Problem with RNNs</a>
+  <li><a href="#language-model-evaluation" id="toc-language-model-evaluation" class="nav-link active" data-scroll-target="#language-model-evaluation"><span class="header-section-number">5.1</span> Language Model Evaluation</a></li>
+  <li><a href="#vanishing-and-exploding-gradients" id="toc-vanishing-and-exploding-gradients" class="nav-link" data-scroll-target="#vanishing-and-exploding-gradients"><span class="header-section-number">5.2</span> Vanishing and Exploding Gradients</a></li>
+  <li><a href="#long-short-term-memory-lstm" id="toc-long-short-term-memory-lstm" class="nav-link" data-scroll-target="#long-short-term-memory-lstm"><span class="header-section-number">5.3</span> Long Short-Term Memory (LSTM)</a>
   <ul class="collapse">
-  <li><a href="#vanishing-and-exploding-gradients" id="toc-vanishing-and-exploding-gradients" class="nav-link" data-scroll-target="#vanishing-and-exploding-gradients"><span class="header-section-number">5.2.1</span> Vanishing and Exploding Gradients</a></li>
+  <li><a href="#gating-mechanisms" id="toc-gating-mechanisms" class="nav-link" data-scroll-target="#gating-mechanisms"><span class="header-section-number">5.3.1</span> Gating Mechanisms</a></li>
+  <li><a href="#state-updates" id="toc-state-updates" class="nav-link" data-scroll-target="#state-updates"><span class="header-section-number">5.3.2</span> State Updates</a></li>
+  <li><a href="#intuition" id="toc-intuition" class="nav-link" data-scroll-target="#intuition"><span class="header-section-number">5.3.3</span> Intuition</a></li>
   </ul></li>
-  <li><a href="#lstms" id="toc-lstms" class="nav-link" data-scroll-target="#lstms"><span class="header-section-number">5.3</span> LSTMs</a></li>
-  <li><a href="#bidirectional-rnns-lstms" id="toc-bidirectional-rnns-lstms" class="nav-link" data-scroll-target="#bidirectional-rnns-lstms"><span class="header-section-number">5.4</span> Bidirectional RNNs (LSTMs)</a></li>
-  <li><a href="#multi-layer-rnns" id="toc-multi-layer-rnns" class="nav-link" data-scroll-target="#multi-layer-rnns"><span class="header-section-number">5.5</span> Multi-layer RNNs</a></li>
-  <li><a href="#neural-machine-translation" id="toc-neural-machine-translation" class="nav-link" data-scroll-target="#neural-machine-translation"><span class="header-section-number">5.6</span> Neural Machine Translation</a></li>
+  <li><a href="#other-rnn-lstm-models" id="toc-other-rnn-lstm-models" class="nav-link" data-scroll-target="#other-rnn-lstm-models"><span class="header-section-number">5.4</span> Other RNN (LSTM) Models</a>
+  <ul class="collapse">
+  <li><a href="#bidirectional-rnns-lstms" id="toc-bidirectional-rnns-lstms" class="nav-link" data-scroll-target="#bidirectional-rnns-lstms"><span class="header-section-number">5.4.1</span> Bidirectional RNNs (LSTMs)</a></li>
+  <li><a href="#multi-layer-rnns" id="toc-multi-layer-rnns" class="nav-link" data-scroll-target="#multi-layer-rnns"><span class="header-section-number">5.4.2</span> Multi-layer RNNs</a></li>
+  <li><a href="#neural-machine-translation" id="toc-neural-machine-translation" class="nav-link" data-scroll-target="#neural-machine-translation"><span class="header-section-number">5.4.3</span> Neural Machine Translation</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -204,7 +209,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Seq2Seq</span></h1>
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">LSTMs and Sequence-to-Sequence Models</span></h1>
 </div>
 
 
@@ -221,8 +226,8 @@ window.Quarto = {
 </header>
 
 
-<section id="evaluation-of-a-language-model" class="level2" data-number="5.1">
-<h2 data-number="5.1" class="anchored" data-anchor-id="evaluation-of-a-language-model"><span class="header-section-number">5.1</span> Evaluation of a Language Model</h2>
+<section id="language-model-evaluation" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="language-model-evaluation"><span class="header-section-number">5.1</span> Language Model Evaluation</h2>
 <p>Given a new piece of unseen text, test the model on predicting the text.</p>
 <div id="def-perplexity" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5.1 (Perplexity)</strong></span> Perplexity is the geometric mean of the reciprocal of the probability of each word given the previous ones: <span class="math display">\[
@@ -235,10 +240,8 @@ window.Quarto = {
 </div>
 <p>Perplexity is also equal to the exponential of the <a href="../Cross-Entropy/cross-entropy.html#cross-entropy">cross entropy</a> loss.</p>
 </section>
-<section id="problem-with-rnns" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="problem-with-rnns"><span class="header-section-number">5.2</span> Problem with RNNs</h2>
-<section id="vanishing-and-exploding-gradients" class="level3" data-number="5.2.1">
-<h3 data-number="5.2.1" class="anchored" data-anchor-id="vanishing-and-exploding-gradients"><span class="header-section-number">5.2.1</span> Vanishing and Exploding Gradients</h3>
+<section id="vanishing-and-exploding-gradients" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="vanishing-and-exploding-gradients"><span class="header-section-number">5.2</span> Vanishing and Exploding Gradients</h2>
 <p>Example: <span class="math display">\[
 \frac{\partial J^{(4)}}{\partial h^{(1)}} = \frac{\partial J^{(4)}}{\partial h^{(4)}} \times \underbrace{\frac{\partial h^{(4)}}{\partial h^{(3)}} \times \frac{\partial h^{(3)}}{\partial h^{(2)}} \times \frac{\partial h^{(2)}}{\partial h^{(1)}}}.
 \]</span></p>
@@ -248,9 +251,10 @@ window.Quarto = {
 &amp;= \frac{\partial J^{(i)}(\theta)}{\partial h^{(i)}} \, W_h^{\ell}, \qquad \ell = i - j.
 \end{aligned}
 \]</span></p>
+<p>For the simplified linear RNN, let <span class="math inline">\(\lambda_i\)</span> be the eigenvalues of <span class="math inline">\(W_h\)</span>.</p>
 <ul>
-<li>If all eigenvalues of <span class="math inline">\(W_h\)</span> are <span class="math inline">\(&lt; 1\)</span>, then <span class="math inline">\(W_h^{\ell}\)</span> gets smaller and smaller.</li>
-<li>If an eigenvalue is <span class="math inline">\(&gt; 1\)</span>, then <span class="math inline">\(W_h^{\ell}\)</span> gets larger and larger.</li>
+<li>If <span class="math inline">\(\max_i |\lambda_i| &lt; 1\)</span>, then <span class="math inline">\(W_h^{\ell} \to 0\)</span>.</li>
+<li>If <span class="math inline">\(\max_i |\lambda_i| &gt; 1\)</span>, then <span class="math inline">\(W_h^{\ell}\)</span> grows unboundedly in norm, potentially causing exploding gradients.</li>
 </ul>
 <p>Thus, vanishing/exploding gradients occur.</p>
 <p>Vanishing gradients:</p>
@@ -265,42 +269,46 @@ window.Quarto = {
 <p>In summary, it is currently too difficult for the RNN to learn to preserve information over many timesteps. The hidden state is constantly being rewritten.</p>
 <p>Thus, we wish to add memory to the RNN.</p>
 </section>
-</section>
-<section id="lstms" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="lstms"><span class="header-section-number">5.3</span> LSTMs</h2>
-<p>Long Short-Term Memory RNNs: we want to make the “short-term memory” of the RNNs longer.</p>
+<section id="long-short-term-memory-lstm" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="long-short-term-memory-lstm"><span class="header-section-number">5.3</span> Long Short-Term Memory (LSTM)</h2>
+<p><strong>Motivation.</strong> Vanilla RNNs continually overwrite their hidden states, making it difficult to preserve information over long sequences. LSTMs introduce a separate cell state to address this problem.</p>
+<p>At each timestep, an LSTM maintains two states.</p>
 <ul>
-<li>The cell state <span class="math inline">\(c^{(t)}\)</span> is the long-term memory that carries information across time.</li>
+<li>Cell state <span class="math inline">\(c^{(t)}\)</span>: carries information across timesteps.</li>
+<li>Hidden state <span class="math inline">\(h^{(t)}\)</span>: exposes selected information from the cell state.</li>
 </ul>
-<section id="gating-vectors" class="level4 unnumbered">
-<h4 class="unnumbered anchored" data-anchor-id="gating-vectors">Gating vectors</h4>
-<p>We calculate 3 gating vectors, with entries in <span class="math inline">\((0, 1)\)</span>:</p>
+<section id="gating-mechanisms" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="gating-mechanisms"><span class="header-section-number">5.3.1</span> Gating Mechanisms</h3>
+<p>We calculate 3 gating vectors, with entries in <span class="math inline">\((0, 1)\)</span>. Each gate has its own learnable parameters <span class="math inline">\(W, U, b\)</span>.</p>
 <ul>
-<li>Forget gate: what is kept from the previous state. <span class="math display">\[
+<li><strong>Forget gate.</strong> Controls how much previous memory to retain. <span class="math display">\[
 f^{(t)} = \sigma\left( W_f h^{(t-1)} + U_f x^{(t)} + b_f \right).
 \]</span></li>
-<li>Input gate: how much new information to write to the <em>cell</em>. <span class="math display">\[
+<li><strong>Input gate.</strong> Controls how much new information to store. <span class="math display">\[
 i^{(t)} = \sigma\left( W_i h^{(t-1)} + U_i x^{(t)} + b_i \right).
 \]</span></li>
-<li>Output gate: how much of the <em>cell</em> to write to the hidden state. <span class="math display">\[
+<li><strong>Output gate.</strong> Controls how much stored information to expose. <span class="math display">\[
 o^{(t)} = \sigma\left( W_o h^{(t-1)} + U_o x^{(t)} + b_o \right).
 \]</span></li>
 </ul>
 </section>
-<section id="updating" class="level4 unnumbered">
-<h4 class="unnumbered anchored" data-anchor-id="updating">Updating</h4>
+<section id="state-updates" class="level3" data-number="5.3.2">
+<h3 data-number="5.3.2" class="anchored" data-anchor-id="state-updates"><span class="header-section-number">5.3.2</span> State Updates</h3>
 <ul>
 <li>New cell content: <span class="math display">\[
 \tilde{c}^{(t)} = \tanh\left( W_c h^{(t-1)} + U_c x^{(t)} + b_c \right).
 \]</span></li>
 <li>Cell state: <span class="math display">\[
-c^{(t)} = f^{(t)} \odot c^{(t-1)} + \underbrace{i^{(t)} \odot \tilde{c}^{(t)}}_{\text{how much to attend to new updates}}.
+c^{(t)} = \underbrace{f^{(t)} \odot c^{(t-1)}}_{\text{Retained memory}} + \underbrace{i^{(t)} \odot \tilde{c}^{(t)}}_{\text{New information}}.
 \]</span></li>
 <li>Hidden state: <span class="math display">\[
 h^{(t)} = o^{(t)} \odot \tanh\left( c^{(t)} \right).
 \]</span></li>
 </ul>
-<p>The use of <em>addition</em> in the cell state allows for better preservation of memory than multiplication in the hidden state in previous RNNs.</p>
+</section>
+<section id="intuition" class="level3" data-number="5.3.3">
+<h3 data-number="5.3.3" class="anchored" data-anchor-id="intuition"><span class="header-section-number">5.3.3</span> Intuition</h3>
+<p>The additive update provides a direct path for information and gradients to propagate through the cell state. When the forget gate is close to <span class="math inline">\(1\)</span> and the input gate is close to <span class="math inline">\(0\)</span>, the previous cell state is approximately preserved.</p>
 <p><strong>Comment on vanishing/exploding gradients.</strong> It also occurs in other situations for other neural networks (e.g.&nbsp;CNNs), and so other solutions also exist. An example is <em>residual connections</em> (see <a href="../CNNs/cnns.html#resnet">ResNet</a> in CNNs):</p>
 <ul>
 <li>ResNet</li>
@@ -310,12 +318,14 @@ h^{(t)} = o^{(t)} \odot \tanh\left( c^{(t)} \right).
 <p><strong>Comment on machine translation.</strong> We can use an RNN to generate sentences <em>conditioned</em> on the source (e.g.&nbsp;audio input, source sentence).</p>
 </section>
 </section>
-<section id="bidirectional-rnns-lstms" class="level2" data-number="5.4">
-<h2 data-number="5.4" class="anchored" data-anchor-id="bidirectional-rnns-lstms"><span class="header-section-number">5.4</span> Bidirectional RNNs (LSTMs)</h2>
+<section id="other-rnn-lstm-models" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="other-rnn-lstm-models"><span class="header-section-number">5.4</span> Other RNN (LSTM) Models</h2>
+<section id="bidirectional-rnns-lstms" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="bidirectional-rnns-lstms"><span class="header-section-number">5.4.1</span> Bidirectional RNNs (LSTMs)</h3>
 <p>Run a forward LSTM, then another backward LSTM, then <em>concatenate</em> the hidden states.</p>
 </section>
-<section id="multi-layer-rnns" class="level2" data-number="5.5">
-<h2 data-number="5.5" class="anchored" data-anchor-id="multi-layer-rnns"><span class="header-section-number">5.5</span> Multi-layer RNNs</h2>
+<section id="multi-layer-rnns" class="level3" data-number="5.4.2">
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="multi-layer-rnns"><span class="header-section-number">5.4.2</span> Multi-layer RNNs</h3>
 <p>We layer RNN layers on top of each other.</p>
 <div style="text-align: center; margin: 1.2rem 0;">
 <svg viewbox="0 0 400 260" width="400" role="img" aria-label="Multi-layer RNN: the input words feed into RNN layer 1, whose hidden states feed into layer 2, then layer 3, while each layer also runs from left to right" style="font-family: inherit; font-size: 14px; max-width: 100%; height: auto;">
@@ -356,8 +366,8 @@ h^{(t)} = o^{(t)} \odot \tanh\left( c^{(t)} \right).
 </svg>
 </div>
 </section>
-<section id="neural-machine-translation" class="level2" data-number="5.6">
-<h2 data-number="5.6" class="anchored" data-anchor-id="neural-machine-translation"><span class="header-section-number">5.6</span> Neural Machine Translation</h2>
+<section id="neural-machine-translation" class="level3" data-number="5.4.3">
+<h3 data-number="5.4.3" class="anchored" data-anchor-id="neural-machine-translation"><span class="header-section-number">5.4.3</span> Neural Machine Translation</h3>
 <p>Sequence-to-sequence model (seq2seq):</p>
 <ul>
 <li>Encoder RNN (LSTM) to run on the source sentence.</li>
@@ -367,6 +377,7 @@ h^{(t)} = o^{(t)} \odot \tanh\left( c^{(t)} \right).
 <p><strong>Training.</strong> We do backpropagation on the entire encoder-decoder system.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

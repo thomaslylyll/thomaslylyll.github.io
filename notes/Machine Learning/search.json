@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Machine Learning",
     "section": "",
-    "text": "Contents\n\nCross Entropy and KL Divergence\nMatrix Calculus\nConvolutional Neural Networks\nRecurrent Neural Networks\nSeq2Seq",
+    "text": "Contents\n\nCross Entropy and KL Divergence\nMatrix Calculus\nConvolutional Neural Networks\nRecurrent Neural Networks\nLSTMs and Sequence-to-Sequence Models",
     "crumbs": [
       "Contents"
     ]
@@ -190,73 +190,53 @@
     ]
   },
   {
-    "objectID": "Seq2Seq/seq2seq.html",
-    "href": "Seq2Seq/seq2seq.html",
-    "title": "5  Seq2Seq",
+    "objectID": "LSTMs/lstms.html",
+    "href": "LSTMs/lstms.html",
+    "title": "5  LSTMs and Sequence-to-Sequence Models",
     "section": "",
-    "text": "5.1 Evaluation of a Language Model\nGiven a new piece of unseen text, test the model on predicting the text.\nPerplexity is also equal to the exponential of the cross entropy loss.",
+    "text": "5.1 Language Model Evaluation\nGiven a new piece of unseen text, test the model on predicting the text.\nPerplexity is also equal to the exponential of the cross entropy loss.",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Seq2Seq</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>LSTMs and Sequence-to-Sequence Models</span>"
     ]
   },
   {
-    "objectID": "Seq2Seq/seq2seq.html#evaluation-of-a-language-model",
-    "href": "Seq2Seq/seq2seq.html#evaluation-of-a-language-model",
-    "title": "5  Seq2Seq",
+    "objectID": "LSTMs/lstms.html#language-model-evaluation",
+    "href": "LSTMs/lstms.html#language-model-evaluation",
+    "title": "5  LSTMs and Sequence-to-Sequence Models",
     "section": "",
     "text": "Definition 5.1 (Perplexity) Perplexity is the geometric mean of the reciprocal of the probability of each word given the previous ones: \\[\n\\begin{aligned}\n\\text{perplexity} &= \\prod_{t=1}^{T} \\left( \\frac{1}{\\mathbb{P}\\left[ x^{(t+1)} \\mid x^{(t)}, \\dots, x^{(1)} \\right]} \\right)^{\\frac{1}{T}} \\\\\n&= \\exp\\left( \\frac{1}{T} \\sum_{t=1}^{T} -\\log \\hat{y}^{(t)}_{x^{(t+1)}} \\right) \\\\\n&= \\exp\\left( J(\\theta) \\right).\n\\end{aligned}\n\\]",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Seq2Seq</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>LSTMs and Sequence-to-Sequence Models</span>"
     ]
   },
   {
-    "objectID": "Seq2Seq/seq2seq.html#problem-with-rnns",
-    "href": "Seq2Seq/seq2seq.html#problem-with-rnns",
-    "title": "5  Seq2Seq",
-    "section": "5.2 Problem with RNNs",
-    "text": "5.2 Problem with RNNs\n\n5.2.1 Vanishing and Exploding Gradients\nExample: \\[\n\\frac{\\partial J^{(4)}}{\\partial h^{(1)}} = \\frac{\\partial J^{(4)}}{\\partial h^{(4)}} \\times \\underbrace{\\frac{\\partial h^{(4)}}{\\partial h^{(3)}} \\times \\frac{\\partial h^{(3)}}{\\partial h^{(2)}} \\times \\frac{\\partial h^{(2)}}{\\partial h^{(1)}}}.\n\\]\nIn general, assuming \\(\\sigma\\) is the identity function, \\[\n\\begin{aligned}\n\\frac{\\partial J^{(i)}(\\theta)}{\\partial h^{(j)}} &= \\frac{\\partial J^{(i)}(\\theta)}{\\partial h^{(i)}} \\cdot \\prod_{j &lt; t \\leq i} \\frac{\\partial h^{(t)}}{\\partial h^{(t-1)}} \\\\\n&= \\frac{\\partial J^{(i)}(\\theta)}{\\partial h^{(i)}} \\, W_h^{\\ell}, \\qquad \\ell = i - j.\n\\end{aligned}\n\\]\n\nIf all eigenvalues of \\(W_h\\) are \\(&lt; 1\\), then \\(W_h^{\\ell}\\) gets smaller and smaller.\nIf an eigenvalue is \\(&gt; 1\\), then \\(W_h^{\\ell}\\) gets larger and larger.\n\nThus, vanishing/exploding gradients occur.\nVanishing gradients:\n\nGradient signal from far away is lost, so long range dependencies are hard to learn.\n\nExploding gradients:\n\nSteps of SGD may be too large.\nSolvable by gradient clipping though.\n\nIn summary, it is currently too difficult for the RNN to learn to preserve information over many timesteps. The hidden state is constantly being rewritten.\nThus, we wish to add memory to the RNN.",
+    "objectID": "LSTMs/lstms.html#vanishing-and-exploding-gradients",
+    "href": "LSTMs/lstms.html#vanishing-and-exploding-gradients",
+    "title": "5  LSTMs and Sequence-to-Sequence Models",
+    "section": "5.2 Vanishing and Exploding Gradients",
+    "text": "5.2 Vanishing and Exploding Gradients\nExample: \\[\n\\frac{\\partial J^{(4)}}{\\partial h^{(1)}} = \\frac{\\partial J^{(4)}}{\\partial h^{(4)}} \\times \\underbrace{\\frac{\\partial h^{(4)}}{\\partial h^{(3)}} \\times \\frac{\\partial h^{(3)}}{\\partial h^{(2)}} \\times \\frac{\\partial h^{(2)}}{\\partial h^{(1)}}}.\n\\]\nIn general, assuming \\(\\sigma\\) is the identity function, \\[\n\\begin{aligned}\n\\frac{\\partial J^{(i)}(\\theta)}{\\partial h^{(j)}} &= \\frac{\\partial J^{(i)}(\\theta)}{\\partial h^{(i)}} \\cdot \\prod_{j &lt; t \\leq i} \\frac{\\partial h^{(t)}}{\\partial h^{(t-1)}} \\\\\n&= \\frac{\\partial J^{(i)}(\\theta)}{\\partial h^{(i)}} \\, W_h^{\\ell}, \\qquad \\ell = i - j.\n\\end{aligned}\n\\]\nFor the simplified linear RNN, let \\(\\lambda_i\\) be the eigenvalues of \\(W_h\\).\n\nIf \\(\\max_i |\\lambda_i| &lt; 1\\), then \\(W_h^{\\ell} \\to 0\\).\nIf \\(\\max_i |\\lambda_i| &gt; 1\\), then \\(W_h^{\\ell}\\) grows unboundedly in norm, potentially causing exploding gradients.\n\nThus, vanishing/exploding gradients occur.\nVanishing gradients:\n\nGradient signal from far away is lost, so long range dependencies are hard to learn.\n\nExploding gradients:\n\nSteps of SGD may be too large.\nSolvable by gradient clipping though.\n\nIn summary, it is currently too difficult for the RNN to learn to preserve information over many timesteps. The hidden state is constantly being rewritten.\nThus, we wish to add memory to the RNN.",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Seq2Seq</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>LSTMs and Sequence-to-Sequence Models</span>"
     ]
   },
   {
-    "objectID": "Seq2Seq/seq2seq.html#lstms",
-    "href": "Seq2Seq/seq2seq.html#lstms",
-    "title": "5  Seq2Seq",
-    "section": "5.3 LSTMs",
-    "text": "5.3 LSTMs\nLong Short-Term Memory RNNs: we want to make the “short-term memory” of the RNNs longer.\n\nThe cell state \\(c^{(t)}\\) is the long-term memory that carries information across time.\n\n\nGating vectors\nWe calculate 3 gating vectors, with entries in \\((0, 1)\\):\n\nForget gate: what is kept from the previous state. \\[\nf^{(t)} = \\sigma\\left( W_f h^{(t-1)} + U_f x^{(t)} + b_f \\right).\n\\]\nInput gate: how much new information to write to the cell. \\[\ni^{(t)} = \\sigma\\left( W_i h^{(t-1)} + U_i x^{(t)} + b_i \\right).\n\\]\nOutput gate: how much of the cell to write to the hidden state. \\[\no^{(t)} = \\sigma\\left( W_o h^{(t-1)} + U_o x^{(t)} + b_o \\right).\n\\]\n\n\n\nUpdating\n\nNew cell content: \\[\n\\tilde{c}^{(t)} = \\tanh\\left( W_c h^{(t-1)} + U_c x^{(t)} + b_c \\right).\n\\]\nCell state: \\[\nc^{(t)} = f^{(t)} \\odot c^{(t-1)} + \\underbrace{i^{(t)} \\odot \\tilde{c}^{(t)}}_{\\text{how much to attend to new updates}}.\n\\]\nHidden state: \\[\nh^{(t)} = o^{(t)} \\odot \\tanh\\left( c^{(t)} \\right).\n\\]\n\nThe use of addition in the cell state allows for better preservation of memory than multiplication in the hidden state in previous RNNs.\nComment on vanishing/exploding gradients. It also occurs in other situations for other neural networks (e.g. CNNs), and so other solutions also exist. An example is residual connections (see ResNet in CNNs):\n\nResNet\nDenseNet\nHighwayNet\n\nComment on machine translation. We can use an RNN to generate sentences conditioned on the source (e.g. audio input, source sentence).",
+    "objectID": "LSTMs/lstms.html#long-short-term-memory-lstm",
+    "href": "LSTMs/lstms.html#long-short-term-memory-lstm",
+    "title": "5  LSTMs and Sequence-to-Sequence Models",
+    "section": "5.3 Long Short-Term Memory (LSTM)",
+    "text": "5.3 Long Short-Term Memory (LSTM)\nMotivation. Vanilla RNNs continually overwrite their hidden states, making it difficult to preserve information over long sequences. LSTMs introduce a separate cell state to address this problem.\nAt each timestep, an LSTM maintains two states.\n\nCell state \\(c^{(t)}\\): carries information across timesteps.\nHidden state \\(h^{(t)}\\): exposes selected information from the cell state.\n\n\n5.3.1 Gating Mechanisms\nWe calculate 3 gating vectors, with entries in \\((0, 1)\\). Each gate has its own learnable parameters \\(W, U, b\\).\n\nForget gate. Controls how much previous memory to retain. \\[\nf^{(t)} = \\sigma\\left( W_f h^{(t-1)} + U_f x^{(t)} + b_f \\right).\n\\]\nInput gate. Controls how much new information to store. \\[\ni^{(t)} = \\sigma\\left( W_i h^{(t-1)} + U_i x^{(t)} + b_i \\right).\n\\]\nOutput gate. Controls how much stored information to expose. \\[\no^{(t)} = \\sigma\\left( W_o h^{(t-1)} + U_o x^{(t)} + b_o \\right).\n\\]\n\n\n\n5.3.2 State Updates\n\nNew cell content: \\[\n\\tilde{c}^{(t)} = \\tanh\\left( W_c h^{(t-1)} + U_c x^{(t)} + b_c \\right).\n\\]\nCell state: \\[\nc^{(t)} = \\underbrace{f^{(t)} \\odot c^{(t-1)}}_{\\text{Retained memory}} + \\underbrace{i^{(t)} \\odot \\tilde{c}^{(t)}}_{\\text{New information}}.\n\\]\nHidden state: \\[\nh^{(t)} = o^{(t)} \\odot \\tanh\\left( c^{(t)} \\right).\n\\]\n\n\n\n5.3.3 Intuition\nThe additive update provides a direct path for information and gradients to propagate through the cell state. When the forget gate is close to \\(1\\) and the input gate is close to \\(0\\), the previous cell state is approximately preserved.\nComment on vanishing/exploding gradients. It also occurs in other situations for other neural networks (e.g. CNNs), and so other solutions also exist. An example is residual connections (see ResNet in CNNs):\n\nResNet\nDenseNet\nHighwayNet\n\nComment on machine translation. We can use an RNN to generate sentences conditioned on the source (e.g. audio input, source sentence).",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Seq2Seq</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>LSTMs and Sequence-to-Sequence Models</span>"
     ]
   },
   {
-    "objectID": "Seq2Seq/seq2seq.html#bidirectional-rnns-lstms",
-    "href": "Seq2Seq/seq2seq.html#bidirectional-rnns-lstms",
-    "title": "5  Seq2Seq",
-    "section": "5.4 Bidirectional RNNs (LSTMs)",
-    "text": "5.4 Bidirectional RNNs (LSTMs)\nRun a forward LSTM, then another backward LSTM, then concatenate the hidden states.",
+    "objectID": "LSTMs/lstms.html#other-rnn-lstm-models",
+    "href": "LSTMs/lstms.html#other-rnn-lstm-models",
+    "title": "5  LSTMs and Sequence-to-Sequence Models",
+    "section": "5.4 Other RNN (LSTM) Models",
+    "text": "5.4 Other RNN (LSTM) Models\n\n5.4.1 Bidirectional RNNs (LSTMs)\nRun a forward LSTM, then another backward LSTM, then concatenate the hidden states.\n\n\n5.4.2 Multi-layer RNNs\nWe layer RNN layers on top of each other.\n\n\n  \n    \n  \n  \n    \n    \n    \n    \n    \n    \n  \n  \n    RNN layer 3\n    RNN layer 2\n    RNN layer 1\n    input\n    the\n    movie\n    ...\n  \n  \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n  \n\n\n\n\n5.4.3 Neural Machine Translation\nSequence-to-sequence model (seq2seq):\n\nEncoder RNN (LSTM) to run on the source sentence.\nDecoder RNN (LSTM) to generate the target sentence, conditioned on the final encoding.\n\nThe idea generalizes as an encoder-decoder model.\nTraining. We do backpropagation on the entire encoder-decoder system.",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Seq2Seq</span>"
-    ]
-  },
-  {
-    "objectID": "Seq2Seq/seq2seq.html#multi-layer-rnns",
-    "href": "Seq2Seq/seq2seq.html#multi-layer-rnns",
-    "title": "5  Seq2Seq",
-    "section": "5.5 Multi-layer RNNs",
-    "text": "5.5 Multi-layer RNNs\nWe layer RNN layers on top of each other.\n\n\n  \n    \n  \n  \n    \n    \n    \n    \n    \n    \n  \n  \n    RNN layer 3\n    RNN layer 2\n    RNN layer 1\n    input\n    the\n    movie\n    ...",
-    "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Seq2Seq</span>"
-    ]
-  },
-  {
-    "objectID": "Seq2Seq/seq2seq.html#neural-machine-translation",
-    "href": "Seq2Seq/seq2seq.html#neural-machine-translation",
-    "title": "5  Seq2Seq",
-    "section": "5.6 Neural Machine Translation",
-    "text": "5.6 Neural Machine Translation\nSequence-to-sequence model (seq2seq):\n\nEncoder RNN (LSTM) to run on the source sentence.\nDecoder RNN (LSTM) to generate the target sentence, conditioned on the final encoding.\n\nThe idea generalizes as an encoder-decoder model.\nTraining. We do backpropagation on the entire encoder-decoder system.",
-    "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Seq2Seq</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>LSTMs and Sequence-to-Sequence Models</span>"
     ]
   }
 ]

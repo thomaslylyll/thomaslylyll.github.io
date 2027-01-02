@@ -1,8 +1,8 @@
 ---
-title: "Seq2Seq"
+title: "LSTMs and Sequence-to-Sequence Models"
 ---
 
-## Evaluation of a Language Model
+## Language Model Evaluation
 
 Given a new piece of unseen text, test the model on predicting the text.
 
@@ -19,9 +19,7 @@ $$
 
 Perplexity is also equal to the exponential of the [cross entropy](../Cross-Entropy/cross-entropy.qmd#cross-entropy) loss.
 
-## Problem with RNNs
-
-### Vanishing and Exploding Gradients
+## Vanishing and Exploding Gradients
 
 Example:
 $$
@@ -36,8 +34,10 @@ $$
 \end{aligned}
 $$
 
-- If all eigenvalues of $W_h$ are $< 1$, then $W_h^{\ell}$ gets smaller and smaller.
-- If an eigenvalue is $> 1$, then $W_h^{\ell}$ gets larger and larger.
+For the simplified linear RNN, let $\lambda_i$ be the eigenvalues of $W_h$.
+
+- If $\max_i |\lambda_i| < 1$, then $W_h^{\ell} \to 0$.
+- If $\max_i |\lambda_i| > 1$, then $W_h^{\ell}$ grows unboundedly in norm, potentially causing exploding gradients.
 
 Thus, vanishing/exploding gradients occur.
 
@@ -54,30 +54,33 @@ In summary, it is currently too difficult for the RNN to learn to preserve infor
 
 Thus, we wish to add memory to the RNN.
 
-## LSTMs
+## Long Short-Term Memory (LSTM)
 
-Long Short-Term Memory RNNs: we want to make the "short-term memory" of the RNNs longer.
+**Motivation.** Vanilla RNNs continually overwrite their hidden states, making it difficult to preserve information over long sequences. LSTMs introduce a separate cell state to address this problem.
 
-- The cell state $c^{(t)}$ is the long-term memory that carries information across time.
+At each timestep, an LSTM maintains two states.
 
-#### Gating vectors {.unnumbered}
+- Cell state $c^{(t)}$: carries information across timesteps.
+- Hidden state $h^{(t)}$: exposes selected information from the cell state.
 
-We calculate 3 gating vectors, with entries in $(0, 1)$:
+### Gating Mechanisms
 
-- Forget gate: what is kept from the previous state.
+We calculate 3 gating vectors, with entries in $(0, 1)$. Each gate has its own learnable parameters $W, U, b$.
+
+- **Forget gate.** Controls how much previous memory to retain.
   $$
   f^{(t)} = \sigma\left( W_f h^{(t-1)} + U_f x^{(t)} + b_f \right).
   $$
-- Input gate: how much new information to write to the *cell*.
+- **Input gate.** Controls how much new information to store.
   $$
   i^{(t)} = \sigma\left( W_i h^{(t-1)} + U_i x^{(t)} + b_i \right).
   $$
-- Output gate: how much of the *cell* to write to the hidden state.
+- **Output gate.** Controls how much stored information to expose.
   $$
   o^{(t)} = \sigma\left( W_o h^{(t-1)} + U_o x^{(t)} + b_o \right).
   $$
 
-#### Updating {.unnumbered}
+### State Updates
 
 - New cell content:
   $$
@@ -85,14 +88,16 @@ We calculate 3 gating vectors, with entries in $(0, 1)$:
   $$
 - Cell state:
   $$
-  c^{(t)} = f^{(t)} \odot c^{(t-1)} + \underbrace{i^{(t)} \odot \tilde{c}^{(t)}}_{\text{how much to attend to new updates}}.
+  c^{(t)} = \underbrace{f^{(t)} \odot c^{(t-1)}}_{\text{Retained memory}} + \underbrace{i^{(t)} \odot \tilde{c}^{(t)}}_{\text{New information}}.
   $$
 - Hidden state:
   $$
   h^{(t)} = o^{(t)} \odot \tanh\left( c^{(t)} \right).
   $$
 
-The use of *addition* in the cell state allows for better preservation of memory than multiplication in the hidden state in previous RNNs.
+### Intuition
+
+The additive update provides a direct path for information and gradients to propagate through the cell state. When the forget gate is close to $1$ and the input gate is close to $0$, the previous cell state is approximately preserved.
 
 **Comment on vanishing/exploding gradients.** It also occurs in other situations for other neural networks (e.g. CNNs), and so other solutions also exist. An example is *residual connections* (see [ResNet](../CNNs/cnns.qmd#resnet) in CNNs):
 
@@ -102,11 +107,13 @@ The use of *addition* in the cell state allows for better preservation of memory
 
 **Comment on machine translation.** We can use an RNN to generate sentences *conditioned* on the source (e.g. audio input, source sentence).
 
-## Bidirectional RNNs (LSTMs)
+## Other RNN (LSTM) Models
+
+### Bidirectional RNNs (LSTMs)
 
 Run a forward LSTM, then another backward LSTM, then *concatenate* the hidden states.
 
-## Multi-layer RNNs
+### Multi-layer RNNs
 
 We layer RNN layers on top of each other.
 
@@ -151,7 +158,7 @@ We layer RNN layers on top of each other.
 </div>
 ```
 
-## Neural Machine Translation
+### Neural Machine Translation
 
 Sequence-to-sequence model (seq2seq):
 

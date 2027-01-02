@@ -10,6 +10,6 @@ toc: false
 2. [Matrix Calculus](Matrix-Calculus/matrix-calculus.qmd)
 3. [Convolutional Neural Networks](CNNs/cnns.qmd)
 4. [Recurrent Neural Networks](RNNs/rnns.qmd)
-5. [Seq2Seq](Seq2Seq/seq2seq.qmd)
+5. [LSTMs and Sequence-to-Sequence Models](LSTMs/lstms.qmd)
 
 :::
