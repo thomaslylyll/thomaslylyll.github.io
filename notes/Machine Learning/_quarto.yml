@@ -12,6 +12,7 @@ book:
     - Matrix-Calculus/matrix-calculus.qmd
     - CNNs/cnns.qmd
     - RNNs/rnns.qmd
+    - Seq2Seq/seq2seq.qmd
   sidebar:
     style: docked
   page-footer:

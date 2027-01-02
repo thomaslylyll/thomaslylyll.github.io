@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Machine Learning",
     "section": "",
-    "text": "Contents\n\nCross Entropy and KL Divergence\nMatrix Calculus\nConvolutional Neural Networks\nRecurrent Neural Networks",
+    "text": "Contents\n\nCross Entropy and KL Divergence\nMatrix Calculus\nConvolutional Neural Networks\nRecurrent Neural Networks\nSeq2Seq",
     "crumbs": [
       "Contents"
     ]
@@ -187,6 +187,76 @@
     "text": "4.2 Language Models\n\nDefinition 4.1 (Language modeling) Language modeling is the task of predicting what word comes next.\nFormally, given a sequence of words \\(x^{(1)}, \\dots, x^{(t)}\\), a language model estimates the conditional distribution \\[\n\\mathbb{P}\\left[ x^{(t+1)} \\mid x^{(1)}, \\dots, x^{(t)} \\right]\n\\] over the vocabulary \\(V\\).\n\nThus, the language model assigns probabilities to all pieces of text through the chain rule: \\[\n\\mathbb{P}\\left[ x^{(1)}, \\dots, x^{(T)} \\right] = \\mathbb{P}\\left[ x^{(1)} \\right] \\cdot \\mathbb{P}\\left[ x^{(2)} \\mid x^{(1)} \\right] \\cdots \\mathbb{P}\\left[ x^{(T)} \\mid x^{(T-1)}, \\dots, x^{(1)} \\right].\n\\]\n\n4.2.1 n-gram Language Models\n\\(n\\)-gram models predate the widespread adoption of deep learning.\n\nDefinition 4.2 (\\(n\\)-gram) An \\(n\\)-gram is a chunk of \\(n\\) consecutive words. Here, \\(n\\) is the length of the word sequence used, including the word we predict.\n\nMarkov assumption: \\(x^{(t+1)}\\) depends only on the preceding \\(n-1\\) words, and we get the probabilities through counting in a large corpus of text.\nIssues:\n\nThe Markov assumption discards potentially useful information beyond the preceding \\(n-1\\) words.\nAlso, lots of words may not have appeared in the corpus.\n\nSparsity problem 1: a probability of \\(0\\) makes many calculations equal to \\(0\\).\nSparsity problem 2: the denominator (the conditional event) might have probability \\(0\\).\n\nStorage problem: a higher \\(n\\) or a larger corpus means more storage is needed.\n\nThese problems occur more as the size of \\(n\\) increases.\nIn practice, these limitations often restricted traditional language models to relatively small values of \\(n\\), typically between 3 and 5.\n\nGenerating text\nWe can generate text with \\(n\\)-gram models, using random sampling.\n\n\n\n4.2.2 Neural Language Models\n\nFixed-window neural language model\n\\[\n\\text{One-hot vectors} \\to \\text{Embeddings} \\to \\text{Concatenation} \\to \\text{Hidden layer} \\to \\text{Softmax}\n\\]\n\nFixed-window was similar to \\(n\\)-grams.\nPeople were more focused on scale.\n\nImprovements:\n\nLearned embeddings allow the model to generalize to unseen word sequences without explicitly storing \\(n\\)-gram counts, thus avoiding the sparsity and storage problems.\n\nIssues:\n\nThe window is still small.\nNo symmetry: different positions have different weights.\n\n\n\nRecurrent neural networks\nThe same set of weights is applied at every time step.\n\nExample 4.3 (Simple RNN)  \n\nWords are one-hot vectors \\(x^{(t)} \\in \\mathbb{R}^{|V|}\\).\nGenerate embeddings: \\[\ne^{(t)} = E \\, x^{(t)}.\n\\]\nHidden states: \\(h^{(0)}\\) is the initial hidden state. Each subsequent hidden state uses the sum of \\(W_h\\) times the previous hidden state and \\(W_e\\) times its corresponding word embedding: \\[\nh^{(t)} = \\sigma\\left( W_h h^{(t-1)} + W_e e^{(t)} + b_1 \\right).\n\\]\nPrediction: \\[\n\\hat{y}^{(t)} = \\operatorname{softmax}\\left( U h^{(t)} + b_2 \\right).\n\\]\n\n\nImprovements:\n\nCan process any input length.\nLong context is incorporated.\nThe model size doesn’t increase for a long input context.\nSymmetry: the weights are the same in all locations.\n\nIssues:\n\nSequential dependencies limit parallelization across time steps.\nIn practice, RNNs struggle to retain information over long sequences.\n\n\n\nTraining\n\nUse a large training corpus.\nCompute the output distribution for each step, and apply cross entropy as the loss function:\n\n\\[\n\\begin{aligned}\nJ^{(t)}(\\theta) &= CE\\left( y^{(t)}, \\hat{y}^{(t)} \\right) \\\\\n&= -\\sum_{w \\in V} y_w^{(t)} \\log \\hat{y}_w^{(t)} \\\\\n&= -\\log \\hat{y}^{(t)}_{x^{(t+1)}} \\qquad \\text{(since } y_w^{(t)} \\text{ is either } 1 \\text{ or } 0\\text{)}.\n\\end{aligned}\n\\]\nAveraging over all prediction steps gives the overall objective \\[\nJ(\\theta) = \\frac{1}{T} \\sum_{t=1}^{T} J^{(t)}(\\theta).\n\\]\nComputational cost. Processing an entire corpus sequentially is computationally expensive. For efficiency, we split the corpus into shorter sequences and process multiple sequences in parallel as a minibatch.\nBackpropagation through time (BPTT)\nHow do we differentiate \\(J^{(t)}\\) with respect to \\(W_h\\), given that the same weight matrix is reused at every time step?\nBy the multivariable chain rule, we sum the gradient contributions from every occurrence of \\(W_h\\) in the unrolled computational graph. \\[\n\\frac{\\partial J^{(t)}}{\\partial W_h} = \\sum_{i=1}^{t} \\left. \\frac{\\partial J^{(t)}}{\\partial W_h} \\right|_{(i)}.\n\\]\n\nWe apply the chain rule and notice that \\[\n\\frac{\\partial W_h |_{(i)}}{\\partial W_h} = 1.\n\\]\nWe can truncate this backpropagation through time for efficiency.\n\n\n\nText generation\nRepeated sampling:\n\nFeed in a start of sentence symbol &lt;s&gt;.\nUse the generated hidden state to generate a word, which becomes the next input.\nStop when &lt;/s&gt; is generated.",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Recurrent Neural Networks</span>"
+    ]
+  },
+  {
+    "objectID": "Seq2Seq/seq2seq.html",
+    "href": "Seq2Seq/seq2seq.html",
+    "title": "5  Seq2Seq",
+    "section": "",
+    "text": "5.1 Evaluation of a Language Model\nGiven a new piece of unseen text, test the model on predicting the text.\nPerplexity is also equal to the exponential of the cross entropy loss.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Seq2Seq</span>"
+    ]
+  },
+  {
+    "objectID": "Seq2Seq/seq2seq.html#evaluation-of-a-language-model",
+    "href": "Seq2Seq/seq2seq.html#evaluation-of-a-language-model",
+    "title": "5  Seq2Seq",
+    "section": "",
+    "text": "Definition 5.1 (Perplexity) Perplexity is the geometric mean of the reciprocal of the probability of each word given the previous ones: \\[\n\\begin{aligned}\n\\text{perplexity} &= \\prod_{t=1}^{T} \\left( \\frac{1}{\\mathbb{P}\\left[ x^{(t+1)} \\mid x^{(t)}, \\dots, x^{(1)} \\right]} \\right)^{\\frac{1}{T}} \\\\\n&= \\exp\\left( \\frac{1}{T} \\sum_{t=1}^{T} -\\log \\hat{y}^{(t)}_{x^{(t+1)}} \\right) \\\\\n&= \\exp\\left( J(\\theta) \\right).\n\\end{aligned}\n\\]",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Seq2Seq</span>"
+    ]
+  },
+  {
+    "objectID": "Seq2Seq/seq2seq.html#problem-with-rnns",
+    "href": "Seq2Seq/seq2seq.html#problem-with-rnns",
+    "title": "5  Seq2Seq",
+    "section": "5.2 Problem with RNNs",
+    "text": "5.2 Problem with RNNs\n\n5.2.1 Vanishing and Exploding Gradients\nExample: \\[\n\\frac{\\partial J^{(4)}}{\\partial h^{(1)}} = \\frac{\\partial J^{(4)}}{\\partial h^{(4)}} \\times \\underbrace{\\frac{\\partial h^{(4)}}{\\partial h^{(3)}} \\times \\frac{\\partial h^{(3)}}{\\partial h^{(2)}} \\times \\frac{\\partial h^{(2)}}{\\partial h^{(1)}}}.\n\\]\nIn general, assuming \\(\\sigma\\) is the identity function, \\[\n\\begin{aligned}\n\\frac{\\partial J^{(i)}(\\theta)}{\\partial h^{(j)}} &= \\frac{\\partial J^{(i)}(\\theta)}{\\partial h^{(i)}} \\cdot \\prod_{j &lt; t \\leq i} \\frac{\\partial h^{(t)}}{\\partial h^{(t-1)}} \\\\\n&= \\frac{\\partial J^{(i)}(\\theta)}{\\partial h^{(i)}} \\, W_h^{\\ell}, \\qquad \\ell = i - j.\n\\end{aligned}\n\\]\n\nIf all eigenvalues of \\(W_h\\) are \\(&lt; 1\\), then \\(W_h^{\\ell}\\) gets smaller and smaller.\nIf an eigenvalue is \\(&gt; 1\\), then \\(W_h^{\\ell}\\) gets larger and larger.\n\nThus, vanishing/exploding gradients occur.\nVanishing gradients:\n\nGradient signal from far away is lost, so long range dependencies are hard to learn.\n\nExploding gradients:\n\nSteps of SGD may be too large.\nSolvable by gradient clipping though.\n\nIn summary, it is currently too difficult for the RNN to learn to preserve information over many timesteps. The hidden state is constantly being rewritten.\nThus, we wish to add memory to the RNN.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Seq2Seq</span>"
+    ]
+  },
+  {
+    "objectID": "Seq2Seq/seq2seq.html#lstms",
+    "href": "Seq2Seq/seq2seq.html#lstms",
+    "title": "5  Seq2Seq",
+    "section": "5.3 LSTMs",
+    "text": "5.3 LSTMs\nLong Short-Term Memory RNNs: we want to make the “short-term memory” of the RNNs longer.\n\nThe cell state \\(c^{(t)}\\) is the long-term memory that carries information across time.\n\n\nGating vectors\nWe calculate 3 gating vectors, with entries in \\((0, 1)\\):\n\nForget gate: what is kept from the previous state. \\[\nf^{(t)} = \\sigma\\left( W_f h^{(t-1)} + U_f x^{(t)} + b_f \\right).\n\\]\nInput gate: how much new information to write to the cell. \\[\ni^{(t)} = \\sigma\\left( W_i h^{(t-1)} + U_i x^{(t)} + b_i \\right).\n\\]\nOutput gate: how much of the cell to write to the hidden state. \\[\no^{(t)} = \\sigma\\left( W_o h^{(t-1)} + U_o x^{(t)} + b_o \\right).\n\\]\n\n\n\nUpdating\n\nNew cell content: \\[\n\\tilde{c}^{(t)} = \\tanh\\left( W_c h^{(t-1)} + U_c x^{(t)} + b_c \\right).\n\\]\nCell state: \\[\nc^{(t)} = f^{(t)} \\odot c^{(t-1)} + \\underbrace{i^{(t)} \\odot \\tilde{c}^{(t)}}_{\\text{how much to attend to new updates}}.\n\\]\nHidden state: \\[\nh^{(t)} = o^{(t)} \\odot \\tanh\\left( c^{(t)} \\right).\n\\]\n\nThe use of addition in the cell state allows for better preservation of memory than multiplication in the hidden state in previous RNNs.\nComment on vanishing/exploding gradients. It also occurs in other situations for other neural networks (e.g. CNNs), and so other solutions also exist. An example is residual connections (see ResNet in CNNs):\n\nResNet\nDenseNet\nHighwayNet\n\nComment on machine translation. We can use an RNN to generate sentences conditioned on the source (e.g. audio input, source sentence).",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Seq2Seq</span>"
+    ]
+  },
+  {
+    "objectID": "Seq2Seq/seq2seq.html#bidirectional-rnns-lstms",
+    "href": "Seq2Seq/seq2seq.html#bidirectional-rnns-lstms",
+    "title": "5  Seq2Seq",
+    "section": "5.4 Bidirectional RNNs (LSTMs)",
+    "text": "5.4 Bidirectional RNNs (LSTMs)\nRun a forward LSTM, then another backward LSTM, then concatenate the hidden states.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Seq2Seq</span>"
+    ]
+  },
+  {
+    "objectID": "Seq2Seq/seq2seq.html#multi-layer-rnns",
+    "href": "Seq2Seq/seq2seq.html#multi-layer-rnns",
+    "title": "5  Seq2Seq",
+    "section": "5.5 Multi-layer RNNs",
+    "text": "5.5 Multi-layer RNNs\nWe layer RNN layers on top of each other.\n\n\n  \n    \n  \n  \n    \n    \n    \n    \n    \n    \n  \n  \n    RNN layer 3\n    RNN layer 2\n    RNN layer 1\n    input\n    the\n    movie\n    ...",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Seq2Seq</span>"
+    ]
+  },
+  {
+    "objectID": "Seq2Seq/seq2seq.html#neural-machine-translation",
+    "href": "Seq2Seq/seq2seq.html#neural-machine-translation",
+    "title": "5  Seq2Seq",
+    "section": "5.6 Neural Machine Translation",
+    "text": "5.6 Neural Machine Translation\nSequence-to-sequence model (seq2seq):\n\nEncoder RNN (LSTM) to run on the source sentence.\nDecoder RNN (LSTM) to generate the target sentence, conditioned on the final encoding.\n\nThe idea generalizes as an encoder-decoder model.\nTraining. We do backpropagation on the entire encoder-decoder system.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Seq2Seq</span>"
     ]
   }
 ]

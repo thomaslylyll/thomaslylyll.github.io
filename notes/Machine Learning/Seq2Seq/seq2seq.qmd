@@ -1,0 +1,163 @@
+---
+title: "Seq2Seq"
+---
+
+## Evaluation of a Language Model
+
+Given a new piece of unseen text, test the model on predicting the text.
+
+::: {#def-perplexity name="Perplexity"}
+Perplexity is the geometric mean of the reciprocal of the probability of each word given the previous ones:
+$$
+\begin{aligned}
+\text{perplexity} &= \prod_{t=1}^{T} \left( \frac{1}{\mathbb{P}\left[ x^{(t+1)} \mid x^{(t)}, \dots, x^{(1)} \right]} \right)^{\frac{1}{T}} \\
+&= \exp\left( \frac{1}{T} \sum_{t=1}^{T} -\log \hat{y}^{(t)}_{x^{(t+1)}} \right) \\
+&= \exp\left( J(\theta) \right).
+\end{aligned}
+$$
+:::
+
+Perplexity is also equal to the exponential of the [cross entropy](../Cross-Entropy/cross-entropy.qmd#cross-entropy) loss.
+
+## Problem with RNNs
+
+### Vanishing and Exploding Gradients
+
+Example:
+$$
+\frac{\partial J^{(4)}}{\partial h^{(1)}} = \frac{\partial J^{(4)}}{\partial h^{(4)}} \times \underbrace{\frac{\partial h^{(4)}}{\partial h^{(3)}} \times \frac{\partial h^{(3)}}{\partial h^{(2)}} \times \frac{\partial h^{(2)}}{\partial h^{(1)}}}.
+$$
+
+In general, assuming $\sigma$ is the identity function,
+$$
+\begin{aligned}
+\frac{\partial J^{(i)}(\theta)}{\partial h^{(j)}} &= \frac{\partial J^{(i)}(\theta)}{\partial h^{(i)}} \cdot \prod_{j < t \leq i} \frac{\partial h^{(t)}}{\partial h^{(t-1)}} \\
+&= \frac{\partial J^{(i)}(\theta)}{\partial h^{(i)}} \, W_h^{\ell}, \qquad \ell = i - j.
+\end{aligned}
+$$
+
+- If all eigenvalues of $W_h$ are $< 1$, then $W_h^{\ell}$ gets smaller and smaller.
+- If an eigenvalue is $> 1$, then $W_h^{\ell}$ gets larger and larger.
+
+Thus, vanishing/exploding gradients occur.
+
+Vanishing gradients:
+
+- Gradient signal from far away is lost, so long range dependencies are hard to learn.
+
+Exploding gradients:
+
+- Steps of SGD may be too large.
+- Solvable by gradient clipping though.
+
+In summary, it is currently too difficult for the RNN to learn to preserve information over many timesteps. The hidden state is constantly being rewritten.
+
+Thus, we wish to add memory to the RNN.
+
+## LSTMs
+
+Long Short-Term Memory RNNs: we want to make the "short-term memory" of the RNNs longer.
+
+- The cell state $c^{(t)}$ is the long-term memory that carries information across time.
+
+#### Gating vectors {.unnumbered}
+
+We calculate 3 gating vectors, with entries in $(0, 1)$:
+
+- Forget gate: what is kept from the previous state.
+  $$
+  f^{(t)} = \sigma\left( W_f h^{(t-1)} + U_f x^{(t)} + b_f \right).
+  $$
+- Input gate: how much new information to write to the *cell*.
+  $$
+  i^{(t)} = \sigma\left( W_i h^{(t-1)} + U_i x^{(t)} + b_i \right).
+  $$
+- Output gate: how much of the *cell* to write to the hidden state.
+  $$
+  o^{(t)} = \sigma\left( W_o h^{(t-1)} + U_o x^{(t)} + b_o \right).
+  $$
+
+#### Updating {.unnumbered}
+
+- New cell content:
+  $$
+  \tilde{c}^{(t)} = \tanh\left( W_c h^{(t-1)} + U_c x^{(t)} + b_c \right).
+  $$
+- Cell state:
+  $$
+  c^{(t)} = f^{(t)} \odot c^{(t-1)} + \underbrace{i^{(t)} \odot \tilde{c}^{(t)}}_{\text{how much to attend to new updates}}.
+  $$
+- Hidden state:
+  $$
+  h^{(t)} = o^{(t)} \odot \tanh\left( c^{(t)} \right).
+  $$
+
+The use of *addition* in the cell state allows for better preservation of memory than multiplication in the hidden state in previous RNNs.
+
+**Comment on vanishing/exploding gradients.** It also occurs in other situations for other neural networks (e.g. CNNs), and so other solutions also exist. An example is *residual connections* (see [ResNet](../CNNs/cnns.qmd#resnet) in CNNs):
+
+- ResNet
+- DenseNet
+- HighwayNet
+
+**Comment on machine translation.** We can use an RNN to generate sentences *conditioned* on the source (e.g. audio input, source sentence).
+
+## Bidirectional RNNs (LSTMs)
+
+Run a forward LSTM, then another backward LSTM, then *concatenate* the hidden states.
+
+## Multi-layer RNNs
+
+We layer RNN layers on top of each other.
+
+```{=html}
+<div style="text-align: center; margin: 1.2rem 0;">
+<svg viewBox="0 0 400 260" width="400" role="img" aria-label="Multi-layer RNN: the input words feed into RNN layer 1, whose hidden states feed into layer 2, then layer 3, while each layer also runs from left to right" style="font-family: inherit; font-size: 14px; max-width: 100%; height: auto;">
+  <defs>
+    <marker id="seq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2b2925"/></marker>
+  </defs>
+  <g fill="rgba(61,95,128,0.12)" stroke="#2b2925">
+    <rect x="153" y="20" width="34" height="44" rx="4"/>
+    <rect x="273" y="20" width="34" height="44" rx="4"/>
+    <rect x="153" y="90" width="34" height="44" rx="4"/>
+    <rect x="273" y="90" width="34" height="44" rx="4"/>
+    <rect x="153" y="160" width="34" height="44" rx="4"/>
+    <rect x="273" y="160" width="34" height="44" rx="4"/>
+  </g>
+  <g fill="#2b2925" text-anchor="middle">
+    <text x="52" y="47">RNN layer 3</text>
+    <text x="52" y="117">RNN layer 2</text>
+    <text x="52" y="187">RNN layer 1</text>
+    <text x="52" y="247">input</text>
+    <text x="170" y="247" font-style="italic">the</text>
+    <text x="290" y="247" font-style="italic">movie</text>
+    <text x="375" y="247">...</text>
+  </g>
+  <g stroke="#2b2925" fill="none" marker-end="url(#seq-arrow)">
+    <line x1="187" y1="42" x2="271" y2="42"/>
+    <line x1="170" y1="88" x2="170" y2="67"/>
+    <line x1="307" y1="42" x2="375" y2="42"/>
+    <line x1="290" y1="88" x2="290" y2="67"/>
+    <line x1="187" y1="112" x2="271" y2="112"/>
+    <line x1="170" y1="158" x2="170" y2="137"/>
+    <line x1="307" y1="112" x2="375" y2="112"/>
+    <line x1="290" y1="158" x2="290" y2="137"/>
+    <line x1="187" y1="182" x2="271" y2="182"/>
+    <line x1="170" y1="228" x2="170" y2="207"/>
+    <line x1="307" y1="182" x2="375" y2="182"/>
+    <line x1="290" y1="228" x2="290" y2="207"/>
+  </g>
+</svg>
+</div>
+```
+
+## Neural Machine Translation
+
+Sequence-to-sequence model (seq2seq):
+
+- Encoder RNN (LSTM) to run on the source sentence.
+- Decoder RNN (LSTM) to generate the target sentence, *conditioned* on the final encoding.
+
+The idea generalizes as an *encoder-decoder* model.
+
+**Training.** We do backpropagation on the entire encoder-decoder system.
